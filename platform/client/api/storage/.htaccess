@@ -1,0 +1,28 @@
+# -------------------------------------------------------
+# Protect /api/storage directory
+# Prevent direct access to logs, cache and payment files
+# -------------------------------------------------------
+
+# Disable directory listing
+Options -Indexes
+
+# Deny all public access
+<FilesMatch ".*">
+    Require all denied
+</FilesMatch>
+
+# Allow internal PHP scripts (if needed)
+<FilesMatch "\.(php)$">
+    Require all denied
+</FilesMatch>
+
+# Allow specific extensions if needed (for debugging)
+# <FilesMatch "\.(json|txt)$">
+#     Require all denied
+# </FilesMatch>
+
+# If the server uses older Apache syntax:
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

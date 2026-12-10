@@ -1,0 +1,35 @@
+# ================================
+# Isokoni API Rewrite Rules (FINAL)
+# ================================
+
+RewriteEngine On
+
+# PASS AUTHORIZATION HEADER TO PHP
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# ------------------------------------
+# GLOBAL CORS HEADERS
+# ------------------------------------
+<IfModule mod_headers.c>
+    Header always set Access-Control-Allow-Origin "*"
+    Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, PATCH, OPTIONS"
+    Header always set Access-Control-Allow-Headers "Content-Type, Authorization, X-Requested-With, X-Api-Key"
+</IfModule>
+
+# ------------------------------------
+# Handle OPTIONS (Flutter preflight)
+# ------------------------------------
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule ^ index.php [L]
+
+# ------------------------------------
+# Send ALL api requests to api/index.php
+# ------------------------------------
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# ------------------------------------
+# Force JSON
+# ------------------------------------
+AddType application/json .json

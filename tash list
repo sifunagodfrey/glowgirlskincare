@@ -1,0 +1,10 @@
+[33mf7ac84c[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m HEAD@{0}: commit: Deleted sms files
+[33m998debd[m[33m ([m[1;31morigin/main[m[33m)[m HEAD@{1}: commit: Bulk UI and logic changes
+[33m3cc6ae8[m HEAD@{2}: commit: Updated UI for admin, product and homepage
+[33m33a1af0[m HEAD@{3}: commit (merge): Merge branch 'dev' of https://github.com/sifunagodfrey/motorolastore
+[33ma608e2e[m HEAD@{4}: commit: Git Ignore update to add .env
+[33m83b2a0b[m HEAD@{5}: commit (merge): Merge branch 'dev' of https://github.com/sifunagodfrey/motorolastore
+[33ma3b3d0c[m HEAD@{6}: commit (merge): Merge branch 'dev' of https://github.com/sifunagodfrey/motorolastore
+[33mc700ca5[m HEAD@{7}: commit: Updated databa
+[33m4823c11[m HEAD@{8}: Branch: renamed refs/heads/main to refs/heads/main
+[33m4823c11[m HEAD@{10}: commit (initial): Initial commit

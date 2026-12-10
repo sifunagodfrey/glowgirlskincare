@@ -1,0 +1,12 @@
+User-agent: *
+Disallow: /*?*attr
+Disallow: /*?*category_id=
+Disallow: /*?*brand_id=
+Disallow: /*?*label_id=
+Disallow: /*?*price_range=
+Disallow: /*?*min_price=
+Disallow: /*?*max_price=
+Disallow: /*?*sort=
+Disallow: /*?*search=
+
+Sitemap: https://motorolastorekenya.co.ke/sitemap.xml

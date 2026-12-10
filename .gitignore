@@ -1,0 +1,30 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies and Composer credentials
+/vendor/
+/node_modules/
+/auth.json
+
+# Laravel and Vite generated files
+/public/build/
+/public/hot
+/public/storage
+/bootstrap/cache/*.php
+/storage/*.key
+/storage/pail
+
+# Logs and test caches
+*.log
+.phpunit.result.cache
+/.phpunit.cache/
+
+# Local editor and OS files
+/.fleet/
+/.idea/
+/.nova/
+/.zed/
+.DS_Store
+Thumbs.db
