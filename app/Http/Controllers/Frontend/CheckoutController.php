@@ -33,13 +33,13 @@ class CheckoutController extends Controller
     private function generateOrderCode(): string
     {
         $last   = DB::table('su_orders')
-            ->where('order_code', 'like', 'MSK%')
+            ->where('order_code', 'like', 'GGS%')
             ->orderByDesc('id')
             ->value('order_code');
         $suffix = $last ? substr($last, 3) : null;
         $next   = ($suffix && ctype_digit($suffix)) ? ((int) $suffix + 1) : 111000;
 
-        return 'MSK' . str_pad($next, 8, '0', STR_PAD_LEFT);
+        return 'GGS' . str_pad($next, 8, '0', STR_PAD_LEFT);
     }
 
     // ---------------

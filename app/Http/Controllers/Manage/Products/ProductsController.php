@@ -136,13 +136,13 @@ class ProductsController extends Controller
     private function generateSku(string $name): string
     {
         $last   = DB::table('su_products')
-            ->where('sku', 'like', 'MSK-%')
+            ->where('sku', 'like', 'GGS-%')
             ->orderByDesc('id')
             ->value('sku');
         $suffix = $last ? substr($last, 4) : null;
         $next   = ($suffix && ctype_digit($suffix)) ? ((int) $suffix + 1) : 111000;
 
-        return 'MSK-' . str_pad($next, 8, '0', STR_PAD_LEFT);
+        return 'GGS-' . str_pad($next, 8, '0', STR_PAD_LEFT);
     }
 
     // ---------------
@@ -152,13 +152,13 @@ class ProductsController extends Controller
     private function generateVariantSku(string $label): string
     {
         $last   = DB::table('su_product_variants')
-            ->where('sku', 'like', 'MSKV-%')
+            ->where('sku', 'like', 'GGSV-%')
             ->orderByDesc('id')
             ->value('sku');
         $suffix = $last ? substr($last, 5) : null;
         $next   = ($suffix && ctype_digit($suffix)) ? ((int) $suffix + 1) : 111000;
 
-        return 'MSKV-' . str_pad($next, 8, '0', STR_PAD_LEFT);
+        return 'GGSV-' . str_pad($next, 8, '0', STR_PAD_LEFT);
     }
 
     // ---------------
