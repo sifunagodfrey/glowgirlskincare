@@ -51,10 +51,10 @@
             <div aria-hidden="true" class="absolute inset-0 bg-[color:var(--secondary-color)] opacity-80 lg:opacity-100"></div>
 
             <div class="relative" aria-live="off" :aria-live="playing && !hovered && !focused ? 'off' : 'polite'" aria-atomic="true">
-                <h1 x-text="slides[active].title" class="line-clamp-2 break-words text-2xl font-extrabold leading-tight min-[420px]:text-[1.75rem] sm:text-3xl lg:min-h-[2lh] xl:min-h-0 xl:text-4xl 2xl:text-5xl">
+                <h1 x-text="slides[active].title" class="line-clamp-2 break-words text-2xl font-extrabold leading-tight text-center md:text-left min-[420px]:text-[1.75rem] sm:text-3xl lg:min-h-[2lh] xl:min-h-0 xl:text-4xl 2xl:text-5xl">
                     {{ $firstSlide['title'] }}
                 </h1>
-                <p x-text="slides[active].description" class="mt-2 line-clamp-3 max-w-md break-words text-sm leading-relaxed lg:mt-3 lg:min-h-[2lh] xl:text-base">
+                <p x-text="slides[active].description" class="mt-2 line-clamp-3 max-w-md break-words text-sm leading-relaxed text-center md:text-left lg:mt-3 lg:min-h-[2lh] xl:text-base">
                     {{ $firstSlide['description'] }}
                 </p>
             </div>
