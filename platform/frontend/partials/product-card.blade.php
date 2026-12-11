@@ -105,7 +105,7 @@
         @if ($pVariantLabel)
             <span class="mt-1 block text-xs text-muted">{{ $pVariantLabel }}</span>
         @endif
-        <span class="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm font-semibold text-text sm:text-base">
+        <span class="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm font-semibold text-primary sm:text-base">
             <span>
                 @if ($pSelling <= 0)
                     Price coming soon
