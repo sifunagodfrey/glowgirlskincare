@@ -5,15 +5,23 @@
     $summaryText = \App\Support\ProductSummary::text($summaryHtml);
     $productSeo = app(\App\Services\AiSeo\ProductStorefrontSeo::class);
     $seoMetadata = $productSeo->metadata($product);
-    $seoTitle = $seoMetadata['title'] ?? \App\Services\AiSeo\ProductMetaTitle::forProduct(null, $product->name);
+    $seoTitle = $seoMetadata['title'] ?? (\App\Services\AiSeo\ProductMetaTitle::forProduct(null, $product->name) . ' | Glowgirl Skincare');
+    $seoDescription = filled($seoMetadata['description'] ?? null)
+        ? $seoMetadata['description']
+        : ($summaryText !== ''
+            ? \Illuminate\Support\Str::limit($summaryText, 155, '…')
+            : 'Buy ' . $product->name . ' at Glowgirl Skincare in Kenya. Order online or message us on WhatsApp.');
+    $seoImage = $product->thumbnail
+        ? asset(str_starts_with($product->thumbnail, 'uploads/') ? $product->thumbnail
+            : 'uploads/products/images/' . $product->thumbnail)
+        : \App\Models\Core\Setting::siteBranding()['share_image'];
 @endphp
 
 @section('title', e($seoTitle))
-@section('meta_description', e($seoMetadata['description'] ?? ($summaryText !== '' ? $summaryText : $product->name)))
+@section('meta_description', e($seoDescription))
 @section('og_title', e($seoTitle))
-@section('og_description', e($seoMetadata['description'] ?? $summaryText))
-@section('og_image', $product->thumbnail ? asset(str_starts_with($product->thumbnail, 'uploads/') ? $product->thumbnail
-    : 'uploads/products/images/' . $product->thumbnail) : '')
+@section('og_description', e($seoDescription))
+@section('og_image', $seoImage)
 
     @push('styles')
         <style>
@@ -817,12 +825,12 @@
                         <div class="flex flex-col gap-3">
                             <template x-if="displayPrice > 0 && !isInCart">
                                 <button type="button" @click="addToCart" :disabled="!canAddToCart"
-                                    :class="canAddToCart ? 'bg-text hover:bg-primary' :
+                                    :class="canAddToCart ? 'bg-primary text-white hover:bg-primary-dark' :
                                         'cursor-not-allowed bg-gray-400 text-white opacity-70'"
                                     class="flex w-full items-center justify-center gap-2 rounded-full py-3.5 text-sm font-bold text-white transition">
                                     <i class="fas fa-spinner fa-spin" x-show="addingToCart"></i>
                                     <span
-                                        x-text="addingToCart ? 'Adding...' : (displayStock <= 0 ? 'Out of stock' : (({{ $product->is_variant ? 'true' : 'false' }} && !activeVariant) ? 'Select an option' : 'Add to cart'))"></span>
+                                        x-text="addingToCart ? 'Adding...' : (displayStock <= 0 ? 'Out of stock' : (({{ $product->is_variant ? 'true' : 'false' }} && !activeVariant) ? 'Select an option' : '+ Add to Cart'))"></span>
                                 </button>
                             </template>
                             <template x-if="isInCart">

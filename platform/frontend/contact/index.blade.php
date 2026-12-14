@@ -6,12 +6,12 @@
 {{-- ---------------
 -- SEO
 -- --------------- --}}
-@section('title', 'Contact Us | Glowgirl Skincare Kenya')
+@section('title', 'Contact Glowgirl Skincare | Nairobi Shops, WhatsApp & Support')
 @section('meta_description',
-    'Find Glowgirl Skincare Kenya’s contact details and directions to our Nairobi shop.')
+    'Questions about skincare or your order? Contact Glowgirl Skincare in Kenya, find our Nairobi shops, or message us on WhatsApp for quick help.')
 @section('meta_keywords', 'Glowgirl Skincare Kenya contact, support Glowgirl Skincare Kenya, Glowgirl Skincare Kenya customer care')
-@section('og_title', 'Contact Us | Glowgirl Skincare Kenya')
-@section('og_description', 'Questions about skincare or your order? Our team is ready to help.')
+@section('og_title', 'Contact Glowgirl Skincare | Nairobi Shops, WhatsApp & Support')
+@section('og_description', 'Questions about skincare or your order? Contact Glowgirl Skincare in Kenya, find our Nairobi shops, or message us on WhatsApp for quick help.')
 
 @section('og_image', \App\Models\Core\Setting::brandAsset('glowgirl-title-contact.webp'))
 

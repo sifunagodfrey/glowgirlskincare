@@ -1,7 +1,10 @@
 @extends('frontend.layouts.app')
 
-@section('title', 'All Categories | ' . config('app.name'))
-@section('meta_description', 'Browse every category at ' . config('app.name') . ' and find skincare for your routine.')
+@section('title', 'Shop Skincare by Category | Glowgirl Skincare')
+@section('meta_description', 'Browse cleansers, serums, moisturizers, masks and sun care. Find the right skincare for your routine and order online or on WhatsApp.')
+@section('og_title', 'Shop Skincare by Category | Glowgirl Skincare')
+@section('og_description', 'Browse cleansers, serums, moisturizers, masks and sun care. Find the right skincare for your routine and order online or on WhatsApp.')
+@section('og_image', \App\Models\Core\Setting::siteBranding()['share_image'])
 
 @section('content')
     <div class="border-b border-border">

@@ -6,12 +6,10 @@
 ------------------- --}}
 @extends('frontend.layouts.app')
 
-@section('title', isset($publishedSeo->meta_title) ? e($publishedSeo->meta_title) : $category['name'] . ' in Kenya | ' .
-    config('app.name'))
+@section('title', isset($publishedSeo->meta_title) ? e($publishedSeo->meta_title) : $category['name'] . ' in Kenya | Shop Online at Glowgirl Skincare')
 @section('meta_description', isset($publishedSeo->meta_description) ? e($publishedSeo->meta_description) :
     $seo['description'])
-@section('og_title', isset($publishedSeo->meta_title) ? e($publishedSeo->meta_title) : $category['name'] . ' | ' .
-    config('app.name'))
+@section('og_title', isset($publishedSeo->meta_title) ? e($publishedSeo->meta_title) : $category['name'] . ' in Kenya | Shop Online at Glowgirl Skincare')
 @section('og_description', isset($publishedSeo->meta_description) ? e($publishedSeo->meta_description) :
     $seo['description'])
 @section('og_image', $seo['image'])

@@ -58,7 +58,7 @@ class Category extends Model
 
         return $text !== ''
             ? Str::limit($text, 155, '…')
-            : 'Shop ' . $this->name . ' at Glowgirl Skincare Kenya.';
+            : 'Shop ' . $this->name . ' in Kenya at Glowgirl Skincare. Browse best sellers online or message us on WhatsApp to order.';
     }
 
     // Absolute URL for og:image, from the featured image

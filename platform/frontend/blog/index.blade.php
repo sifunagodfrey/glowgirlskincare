@@ -1,9 +1,10 @@
 @extends('frontend.layouts.app')
 
-@section('title', 'Blog - Glowgirl Skincare Kenya')
-@section('meta_description', 'Read the latest articles, guides, and wellness tips and updates from the Glowgirl Skincare Kenya team.')
-@section('og_title', 'Glowgirl Skincare Kenya Blog')
-@section('og_description', 'Read the latest articles, guides, and wellness tips and updates from the Glowgirl Skincare Kenya team.')
+@section('title', 'Skincare Blog | Tips, Guides & Routines | Glowgirl Skincare')
+@section('meta_description', 'Skincare tips, ingredient guides and routines for glowing, hydrated, sun-protected skin in Kenya, from the Glowgirl Skincare team.')
+@section('og_title', 'Skincare Blog | Tips, Guides & Routines | Glowgirl Skincare')
+@section('og_description', 'Skincare tips, ingredient guides and routines for glowing, hydrated, sun-protected skin in Kenya, from the Glowgirl Skincare team.')
+@section('og_image', \App\Models\Core\Setting::siteBranding()['share_image'])
 
 @section('content')
 

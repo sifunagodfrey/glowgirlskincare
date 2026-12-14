@@ -1,8 +1,9 @@
 @extends('frontend.layouts.app')
 
-@section('title', 'Glowgirl Skincare Kenya | Shop Skincare')
-@section('meta_description', 'Shop cleansers, serums, moisturizers, masks and sun care at Glowgirl Skincare Kenya.')
-@section('og_title', 'Glowgirl Skincare Kenya')
+@section('title', 'Glowgirl Skincare | Best in Healthy, Radiant & Sun-Protected Skin')
+@section('meta_description', 'Everyday skincare that delivers visible glow, hydration, and UV protection in Kenya. Browse best sellers online or message us on WhatsApp to order.')
+@section('og_title', 'Glowgirl Skincare | Best in Healthy, Radiant & Sun-Protected Skin')
+@section('og_description', 'Everyday skincare that delivers visible glow, hydration, and UV protection in Kenya. Browse best sellers online or message us on WhatsApp to order.')
 
 @php
     $asset = fn (string $image) => \App\Models\Core\Setting::brandAsset($image . '.webp');

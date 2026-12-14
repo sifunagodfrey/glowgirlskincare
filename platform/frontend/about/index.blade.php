@@ -1,7 +1,9 @@
 @extends('frontend.layouts.app')
 
-@section('title', $page?->meta_title ?: 'About Glowgirl Skincare Kenya')
-@section('meta_description', $page?->meta_description ?: 'Learn about Glowgirl Skincare Kenya and find our Nairobi shops.')
+@section('title', $page?->meta_title ?: 'About Glowgirl Skincare | Skincare for Glowing, Sun-Protected Skin')
+@section('meta_description', $page?->meta_description ?: 'Learn about Glowgirl Skincare, your Kenyan destination for glowing, hydrated and sun-protected skin, and find our shops in Nairobi.')
+@section('og_title', $page?->meta_title ?: 'About Glowgirl Skincare | Skincare for Glowing, Sun-Protected Skin')
+@section('og_description', $page?->meta_description ?: 'Learn about Glowgirl Skincare, your Kenyan destination for glowing, hydrated and sun-protected skin, and find our shops in Nairobi.')
 @section('og_image', \App\Models\Core\Setting::brandAsset('glowgirl-about.webp'))
 
 @section('content')
