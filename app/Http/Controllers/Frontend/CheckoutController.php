@@ -33,13 +33,13 @@ class CheckoutController extends Controller
     private function generateOrderCode(): string
     {
         $last   = DB::table('su_orders')
-            ->where('order_code', 'like', 'MSK%')
+            ->where('order_code', 'like', 'GGS%')
             ->orderByDesc('id')
             ->value('order_code');
         $suffix = $last ? substr($last, 3) : null;
         $next   = ($suffix && ctype_digit($suffix)) ? ((int) $suffix + 1) : 111000;
 
-        return 'MSK' . str_pad($next, 8, '0', STR_PAD_LEFT);
+        return 'GGS' . str_pad($next, 8, '0', STR_PAD_LEFT);
     }
 
     // ---------------
@@ -409,18 +409,11 @@ class CheckoutController extends Controller
         }
 
         // ---------------
-        // Only configured, active payment methods are offered. COD is limited
-        // to Nairobi County, and manual Till is shown only when its details exist.
+        // Only configured, active payment methods are offered. COD is available
+        // for all counties, and manual Till is shown only when its details exist.
         // ---------------
-        $countyName = DB::table('su_counties')->where('id', $checkout['county_id'])->value('name');
-        $isNairobiCounty = strcasecmp(trim((string) $countyName), 'Nairobi') === 0;
-
         $paymentMethods = PaymentMethod::active()->orderBy('id')->get()
-            ->reject(function ($method) use ($isNairobiCounty) {
-                if ($method->slug === 'cash_on_delivery' && ! $isNairobiCounty) {
-                    return true;
-                }
-
+            ->reject(function ($method) {
                 if ($method->slug === 'mpesa_till') {
                     $config = (array) ($method->config ?? []);
                     return trim((string) ($config['till_number'] ?? '')) === ''
@@ -487,14 +480,6 @@ class CheckoutController extends Controller
         if ($paymentMethod->slug === 'whatsapp' && ! \App\Models\Core\Setting::whatsappLink()) {
             return redirect()->route('frontend.checkout.payment')
                 ->with('error', 'Ordering on WhatsApp is not available right now. Please choose another payment method.');
-        }
-
-        // Enforce the Nairobi-only COD rule on the server, regardless of UI state.
-        $countyName = DB::table('su_counties')->where('id', $checkout['county_id'])->value('name');
-        if ($paymentMethod->slug === 'cash_on_delivery'
-            && strcasecmp(trim((string) $countyName), 'Nairobi') !== 0) {
-            return redirect()->route('frontend.checkout.payment')
-                ->with('error', 'Pay on Delivery is only available for deliveries within Nairobi County. Please choose another payment method.');
         }
 
         // Do not allow a mismatched or stale county/location pair into an order.

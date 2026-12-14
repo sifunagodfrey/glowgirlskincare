@@ -62,7 +62,7 @@
                 <div class="flex-1 min-w-[260px] flex flex-col gap-1">
                     <label class="text-xs font-semibold text-muted uppercase tracking-wide">Order Code</label>
                     <input type="text" x-model="orderCode" @keyup.enter="lookupOrder"
-                        placeholder="e.g. MSK20250707123045321"
+                        placeholder="e.g. GGS20250707123045321"
                         class="rounded-[12px] border border-border bg-white px-4 py-2.5 text-sm text-black outline-none focus:border-primary uppercase"
                         :class="{ 'border-red-400': lookupError }" />
                     <p x-show="lookupError" class="text-xs text-red-600" x-text="lookupError"></p>

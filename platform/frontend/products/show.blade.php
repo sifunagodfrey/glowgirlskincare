@@ -603,7 +603,7 @@
                                 </span>
                             @endif
                         </div>
-                        <h1 class="mt-2 text-2xl font-extrabold leading-snug text-text sm:text-3xl">{{ $product->name }}</h1>
+                        <h1 class="mt-2 text-2xl font-extrabold leading-snug text-primary sm:text-3xl">{{ $product->name }}</h1>
                         @include('frontend.products.partials.short-description', [
                             'class' => 'mt-2 text-sm text-muted',
                         ])

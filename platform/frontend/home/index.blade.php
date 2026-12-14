@@ -72,7 +72,7 @@
         @foreach ($productRails as $rail)
             <section aria-labelledby="home-{{ $rail['slug'] }}">
                 <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
-                    <h2 id="home-{{ $rail['slug'] }}" class="text-2xl font-bold text-text">{{ $rail['title'] }}</h2>
+                    <h2 id="home-{{ $rail['slug'] }}" class="text-2xl font-bold text-primary">{{ $rail['title'] }}</h2>
                     @if ($rail['products']->isNotEmpty())
                         <a href="{{ $rail['fromCategory'] ? $categoryUrl($rail['slug']) : $shopUrl }}"
                             class="text-sm font-semibold underline"
@@ -89,7 +89,7 @@
 
         <section aria-labelledby="home-arrivals">
             <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
-                <h2 id="home-arrivals" class="text-2xl font-bold text-text">New Arrivals</h2>
+                <h2 id="home-arrivals" class="text-2xl font-bold text-primary">New Arrivals</h2>
                 <a href="{{ route('frontend.products') }}" class="text-sm font-semibold underline">View all products</a>
             </div>
             @php
@@ -103,7 +103,7 @@
         </section>
 
         <section aria-labelledby="home-routine">
-            <h2 id="home-routine" class="mb-5 text-2xl font-bold text-text">Build Your Routine</h2>
+            <h2 id="home-routine" class="mb-5 text-2xl font-bold text-primary">Build Your Routine</h2>
             <div class="grid gap-5 sm:grid-cols-2">
                 <a href="{{ $shopUrl }}" class="group overflow-hidden rounded-xl border border-border">
                     <img src="{{ $asset('glowgirl-home-routine') }}" alt="Cleanser, serum, and moisturizer on a beige bathroom shelf"
