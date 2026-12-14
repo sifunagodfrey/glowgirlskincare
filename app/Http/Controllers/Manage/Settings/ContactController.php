@@ -25,6 +25,7 @@ class ContactController extends Controller
     private const FIELDS = [
         'contact_email'    => ['label' => 'Support Email',     'help' => 'Shown in the top bar, footer and contact page.'],
         'contact_phone'    => ['label' => 'Phone Number',      'help' => 'Shown in the top bar, footer and contact page.'],
+        'contact_phone_alt' => ['label' => 'Alternative Phone Number', 'help' => 'Optional. Shown next to the main phone number in the footer and contact details, separated by a |.'],
         'contact_whatsapp' => ['label' => 'WhatsApp Number',   'help' => 'International format without plus, e.g. 254758821800. Used for wa.me chat links.'],
         'contact_location_1_address' => ['label' => 'Address', 'help' => 'Leave blank to hide this location.'],
         'contact_location_1_map' => ['label' => 'Google Maps (optional)', 'help' => 'Paste a Google Maps link, embed code, or coordinates. Leave blank to use the address.'],
@@ -65,6 +66,7 @@ class ContactController extends Controller
         $validated = $request->validate([
             'contact_email'    => 'nullable|email|max:150',
             'contact_phone'    => 'nullable|string|max:30',
+            'contact_phone_alt' => 'nullable|string|max:30',
             'contact_whatsapp' => 'nullable|string|max:20|regex:/^[0-9 +]*$/',
             'contact_location_1_address' => 'nullable|string|max:500',
             'contact_location_1_map' => 'nullable|string|max:2000',

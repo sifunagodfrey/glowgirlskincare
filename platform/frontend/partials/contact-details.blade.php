@@ -3,7 +3,9 @@
         <li class="flex items-start gap-2">
             <i class="fas fa-location-dot mt-1 text-sm" aria-hidden="true"></i>
             <div>
-                <span class="block font-semibold">{{ $location['label'] }}</span>
+                @if ($showLocationLabels ?? true)
+                    <span class="block font-semibold">{{ $location['label'] }}</span>
+                @endif
                 <span class="block whitespace-pre-line">{{ $location['address'] }}</span>
             </div>
         </li>
@@ -11,7 +13,13 @@
     @if ($site['phone'])
         <li class="flex items-center gap-2">
             <i class="fas fa-phone text-sm" aria-hidden="true"></i>
-            <a href="{{ $site['phone_href'] }}" class="transition hover:text-primary">{{ $site['phone'] }}</a>
+            <span class="flex flex-wrap items-center gap-x-2">
+                <a href="{{ $site['phone_href'] }}" class="transition hover:text-primary">{{ $site['phone'] }}</a>
+                @if (!empty($site['phone_alt']))
+                    <span aria-hidden="true">|</span>
+                    <a href="{{ $site['phone_alt_href'] }}" class="transition hover:text-primary">{{ $site['phone_alt'] }}</a>
+                @endif
+            </span>
         </li>
     @endif
     @if (($showWhatsApp ?? true) && $site['whatsapp_url'])

@@ -541,6 +541,23 @@
                             <span class="absolute right-0 top-0 px-3 py-1 text-[10px] font-bold text-white"
                                 style="background-color: {{ $product->label->color_code ?? '#6b7280' }}">{{ $product->label->name }}</span>
                         @endif
+                        {{-- Wishlist + share: icon buttons on the image, left side --}}
+                        <div class="absolute left-3 top-12 z-10 flex flex-col gap-2">
+                            <button type="button" x-show="!isInCart" x-cloak @click="toggleWishlist()"
+                                :disabled="wishlistLoading || ({{ $product->is_variant ? 'true' : 'false' }} && !activeVariant)"
+                                :aria-pressed="isInWishlist"
+                                :aria-label="isInWishlist ? 'Saved to wishlist' : 'Add to wishlist'"
+                                :title="isInWishlist ? 'Saved to wishlist' : 'Add to wishlist'"
+                                :class="isInWishlist ? 'text-red-500' : 'text-muted hover:text-red-500'"
+                                class="grid h-10 w-10 place-items-center rounded-full border border-border bg-white/95 shadow-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-60">
+                                <i :class="isInWishlist ? 'fas fa-heart' : 'far fa-heart'" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" aria-label="Share this product" title="Share"
+                                class="grid h-10 w-10 place-items-center rounded-full border border-border bg-white/95 text-muted shadow-sm transition hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                                @click="navigator.share ? navigator.share({ title: @js($product->name), url: window.location.href }) : navigator.clipboard?.writeText(window.location.href)">
+                                <i class="fas fa-share-alt" aria-hidden="true"></i>
+                            </button>
+                        </div>
                     </div>
 
                     <div x-show="galleryEntries.length > 1 || galleryEntries[0]?.color !== undefined" x-cloak
@@ -824,22 +841,6 @@
                             @endif
                         </div>
 
-                        {{-- Wishlist + share --}}
-                        <div class="flex items-center gap-4">
-                            <button type="button" x-show="!isInCart" x-cloak @click="toggleWishlist()"
-                                :disabled="wishlistLoading || ({{ $product->is_variant ? 'true' : 'false' }} && !activeVariant)"
-                                :aria-pressed="isInWishlist"
-                                :class="isInWishlist ? 'text-red-500' : 'text-muted hover:text-red-500'"
-                                class="flex items-center gap-1.5 text-xs transition">
-                                <i :class="isInWishlist ? 'fas fa-heart' : 'far fa-heart'" aria-hidden="true"></i>
-                                <span x-text="isInWishlist ? 'Saved to wishlist' : 'Add to wishlist'"></span>
-                            </button>
-                            <span x-show="!isInCart" x-cloak aria-hidden="true" class="text-xs text-border">|</span>
-                            <button type="button"
-                                class="flex items-center gap-1.5 text-xs text-muted transition hover:text-primary"
-                                @click="navigator.share ? navigator.share({ title: @js($product->name), url: window.location.href }) : navigator.clipboard?.writeText(window.location.href)"><i
-                                    class="fas fa-share-alt"></i> Share</button>
-                        </div>
                     </div>
                 </div>
             </div>

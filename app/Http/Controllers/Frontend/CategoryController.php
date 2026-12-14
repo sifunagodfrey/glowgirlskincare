@@ -183,7 +183,7 @@ class CategoryController extends Controller
             default        => $query->latest(),
         };
 
-        $productsPaginator = $query->paginate(12)->appends($request->except('ajax'));
+        $productsPaginator = $query->paginate(16)->appends($request->except('ajax')); // 4 rows of 4
 
         // ---------------
         // Related categories and county list for location filter

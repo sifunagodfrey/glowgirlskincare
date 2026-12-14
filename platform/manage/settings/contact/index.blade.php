@@ -57,7 +57,7 @@
             <h2 class="text-lg font-semibold text-black mb-4">Contact Details</h2>
 
             <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                @foreach (['contact_email', 'contact_phone', 'contact_whatsapp'] as $key)
+                @foreach (['contact_email', 'contact_phone', 'contact_phone_alt', 'contact_whatsapp'] as $key)
                     <div>
                         <label for="{{ $key }}" class="mb-1 block text-sm font-medium text-text">{{ $fields[$key]['label'] }}</label>
                         <input type="text" id="{{ $key }}" name="{{ $key }}" value="{{ old($key, $fields[$key]['value']) }}"

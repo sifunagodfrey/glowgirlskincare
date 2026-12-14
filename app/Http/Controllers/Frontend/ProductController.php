@@ -247,7 +247,7 @@ class ProductController extends Controller
             default        => $query->latest(),
         };
 
-        $products = $query->paginate(24)->withQueryString();
+        $products = $query->paginate(16)->withQueryString(); // 4 rows of 4
 
         $searchTerm = request('search');
 

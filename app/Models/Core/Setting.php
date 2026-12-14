@@ -111,6 +111,8 @@ class Setting extends Model
             'email'        => $value('contact_email'),
             'phone'        => $value('contact_phone'),
             'phone_href'   => 'tel:' . preg_replace('/[^0-9+]/', '', (string) ($value('contact_phone') ?? '')),
+            'phone_alt'      => $value('contact_phone_alt'),
+            'phone_alt_href' => 'tel:' . preg_replace('/[^0-9+]/', '', (string) ($value('contact_phone_alt') ?? '')),
             'whatsapp'     => $whatsappDigits ?: null,
             'whatsapp_url' => $whatsappDigits ? 'https://wa.me/' . $whatsappDigits : null,
             // Readable form of the number for showing next to the icon.

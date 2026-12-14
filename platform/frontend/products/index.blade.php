@@ -461,7 +461,7 @@
                 </div>
 
                 @if ($products->isNotEmpty())
-                    @include('frontend.partials.product-rail', ['railProducts' => $products])
+                    @include('frontend.partials.product-grid', ['railProducts' => $products])
                 @else
                     <div class="text-center py-16">
                         <i class="fas fa-box-open text-4xl text-gray-200 mb-4 block"></i>

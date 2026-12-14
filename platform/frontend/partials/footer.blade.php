@@ -52,7 +52,7 @@
 
         <div class="col-span-2 md:col-span-1">
             <h2 class="mb-4 font-bold">Get in Touch</h2>
-            @include('frontend.partials.contact-details')
+            @include('frontend.partials.contact-details', ['showLocationLabels' => false])
             @if (!empty($site['socials']))
                 <div class="mt-5 flex flex-wrap items-center gap-4">
                     @foreach ($site['socials'] as $network => $url)

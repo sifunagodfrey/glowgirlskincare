@@ -42,29 +42,42 @@
     <a href="{{ $firstSlide['url'] }}" :href="slides[active].url" tabindex="-1" aria-hidden="true"
         class="absolute inset-0 z-[15]"></a>
 
-    {{-- Mobile: photo sits behind the text. Desktop (lg+): two columns side by side. --}}
-    <div class="relative grid lg:aspect-[29/10] lg:grid-cols-[minmax(0,17fr)_minmax(0,23fr)]">
+    {{-- Mobile: photo sits behind the text. Desktop (lg+): text panel + large photo side by side. --}}
+    <div class="relative grid lg:aspect-[29/10] lg:grid-cols-[minmax(0,10fr)_minmax(0,11fr)]">
 
         {{-- Text side --}}
-        <div class="relative flex min-h-[15rem] min-w-0 flex-col justify-center px-5 pb-12 pt-6 text-[color:var(--secondary-foreground-color)] max-lg:z-10 min-[420px]:px-6 sm:px-8 sm:pb-14 sm:pt-8 lg:min-h-0 lg:px-6 lg:py-10 xl:px-10 2xl:px-14">
+        <div class="relative flex min-h-[15rem] min-w-0 flex-col justify-center px-6 pb-12 pt-8 text-[color:var(--secondary-foreground-color)] max-lg:z-10 sm:px-10 sm:pb-14 sm:pt-10 lg:min-h-0 lg:px-10 lg:py-8 xl:px-14 xl:py-10 2xl:px-20">
             {{-- Colour layer: semi-transparent on mobile so the photo shows through (raise/lower opacity-80 to taste), solid on desktop --}}
             <div aria-hidden="true" class="absolute inset-0 bg-[color:var(--secondary-color)] opacity-80 lg:opacity-100"></div>
+            {{-- Soft light wash for a premium, layered feel --}}
+            <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-black/5"></div>
 
-            <div class="relative" aria-live="off" :aria-live="playing && !hovered && !focused ? 'off' : 'polite'" aria-atomic="true">
-                <h1 x-text="slides[active].title" class="line-clamp-2 break-words text-2xl font-extrabold leading-tight text-center md:text-left min-[420px]:text-[1.75rem] sm:text-3xl lg:min-h-[2lh] xl:min-h-0 xl:text-4xl 2xl:text-5xl">
-                    {{ $firstSlide['title'] }}
-                </h1>
-                <p x-text="slides[active].description" class="mt-2 line-clamp-3 max-w-md break-words text-sm leading-relaxed text-center md:text-left lg:mt-3 lg:min-h-[2lh] xl:text-base">
-                    {{ $firstSlide['description'] }}
+            <div class="relative mx-auto w-full max-w-xl text-center md:mx-0 md:text-left">
+                <p class="mb-3 flex items-center justify-center gap-3 text-[11px] font-bold uppercase tracking-[0.28em] text-primary md:justify-start lg:text-xs">
+                    <span aria-hidden="true" class="hidden h-px w-10 bg-primary md:block"></span>
+                    Glowgirl Skincare
                 </p>
+
+                <div aria-live="off" :aria-live="playing && !hovered && !focused ? 'off' : 'polite'" aria-atomic="true">
+                    <h1 x-text="slides[active].title"
+                        class="line-clamp-3 break-words font-serif text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl lg:text-3xl xl:text-4xl 2xl:text-5xl">
+                        {{ $firstSlide['title'] }}
+                    </h1>
+                    <p x-text="slides[active].description"
+                        class="mx-auto mt-3 line-clamp-3 max-w-md break-words text-sm leading-relaxed opacity-90 md:mx-0 lg:mt-4 xl:text-base 2xl:text-lg">
+                        {{ $firstSlide['description'] }}
+                    </p>
+                </div>
+
+                <a href="{{ $firstSlide['url'] }}" :href="slides[active].url"
+                    class="relative mt-5 inline-flex min-h-12 w-fit max-w-full items-center justify-center gap-3 rounded-full bg-primary px-7 py-2.5 text-center text-sm font-bold text-white shadow-lg shadow-black/10 transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 lg:mt-6 lg:px-9 lg:text-base">
+                    <span x-text="slides[active].label">{{ $firstSlide['label'] }}</span>
+                    <i class="fas fa-arrow-right text-sm" aria-hidden="true"></i>
+                </a>
             </div>
-            <a href="{{ $firstSlide['url'] }}" :href="slides[active].url" x-text="slides[active].label"
-                class="relative mt-5 inline-flex min-h-11 w-fit max-w-full items-center justify-center self-center rounded-full bg-primary px-5 py-2.5 text-center text-sm font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 lg:mt-6 lg:self-start">
-                {{ $firstSlide['label'] }}
-            </a>
         </div>
 
-        {{-- Photo side: full-bleed background on mobile, right column on lg+ --}}
+        {{-- Photo side: full-bleed background on mobile, large right column on lg+ --}}
         <div class="min-h-0 min-w-0 overflow-hidden max-lg:absolute max-lg:inset-0 lg:relative">
             <div class="absolute inset-0 h-full w-full" id="glowgirl-hero-photos">
                 @foreach ($heroSlides as $slide)
@@ -76,19 +89,21 @@
                             decoding="async" class="h-full w-full object-cover object-center">
                     </div>
                 @endforeach
+                {{-- Gentle edge fade where the photo meets the text panel --}}
+                <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 hidden w-24 bg-gradient-to-r from-black/5 to-transparent lg:block"></div>
             </div>
         </div>
 
         {{-- Dots: above the click-through link so they stay clickable.
              Centered on the whole banner on mobile, on the photo column on lg+. --}}
-        <div class="absolute inset-x-0 bottom-2 z-20 flex justify-center gap-1 sm:bottom-4 lg:left-[42.5%]" aria-label="Choose a banner">
+        <div class="absolute inset-x-0 bottom-3 z-20 flex justify-center gap-1 sm:bottom-6 lg:left-[47.6%]" aria-label="Choose a banner">
             @foreach ($heroSlides as $slide)
                 <button type="button" @click="active = {{ $loop->index }}"
                     aria-label="Show banner {{ $loop->iteration }}: {{ $slide['title'] }}"
                     :aria-current="active === {{ $loop->index }} ? 'true' : 'false'"
-                    class="flex h-9 w-5 items-center justify-center sm:w-8">
-                    <span aria-hidden="true" class="h-2.5 w-2.5 rounded-full border border-[#292218]"
-                        :class="active === {{ $loop->index }} ? 'bg-[#292218] ring-2 ring-white' : 'bg-white'"></span>
+                    class="flex h-9 w-6 items-center justify-center sm:w-9">
+                    <span aria-hidden="true" class="h-2.5 rounded-full border border-[#292218] transition-all duration-300"
+                        :class="active === {{ $loop->index }} ? 'w-7 bg-[#292218] ring-2 ring-white' : 'w-2.5 bg-white'"></span>
                 </button>
             @endforeach
         </div>
