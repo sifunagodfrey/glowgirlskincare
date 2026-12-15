@@ -1,7 +1,18 @@
 @php
     $firstSlide = $heroSlides[0];
+    // Split a title at its first "?" so the question can be shown in the primary colour.
+    $splitTitle = function ($title) {
+        if (preg_match('/^(.*?\?)(.*)$/su', (string) $title, $m)) {
+            return [$m[1], $m[2]];
+        }
+
+        return ['', (string) $title];
+    };
+    [$firstTitleLead, $firstTitleRest] = $splitTitle($firstSlide['title']);
     $slideCopy = collect($heroSlides)->map(fn ($slide) => [
         'title' => $slide['title'],
+        'titleLead' => $splitTitle($slide['title'])[0],
+        'titleRest' => $splitTitle($slide['title'])[1],
         'description' => $slide['description'],
         'label' => $slide['label'],
         'url' => $slide['url'],
@@ -53,15 +64,9 @@
             <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-black/5"></div>
 
             <div class="relative mx-auto w-full max-w-xl text-center md:mx-0 md:text-left">
-                <p class="mb-3 flex items-center justify-center gap-3 text-[11px] font-bold uppercase tracking-[0.28em] text-primary md:justify-start lg:text-xs">
-                    <span aria-hidden="true" class="hidden h-px w-10 bg-primary md:block"></span>
-                    Glowgirl Skincare
-                </p>
-
                 <div aria-live="off" :aria-live="playing && !hovered && !focused ? 'off' : 'polite'" aria-atomic="true">
-                    <h1 x-text="slides[active].title"
-                        class="line-clamp-3 break-words font-serif text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl lg:text-3xl xl:text-4xl 2xl:text-5xl">
-                        {{ $firstSlide['title'] }}
+                    <h1 class="line-clamp-3 break-words font-serif text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl lg:text-3xl xl:text-4xl 2xl:text-5xl">
+                        <span class="text-primary" x-text="slides[active].titleLead">{{ $firstTitleLead }}</span><span x-text="slides[active].titleRest">{{ $firstTitleRest }}</span>
                     </h1>
                     <p x-text="slides[active].description"
                         class="mx-auto mt-3 line-clamp-3 max-w-md break-words text-sm leading-relaxed opacity-90 md:mx-0 lg:mt-4 xl:text-base 2xl:text-lg">

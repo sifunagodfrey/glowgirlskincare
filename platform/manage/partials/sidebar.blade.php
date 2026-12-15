@@ -316,6 +316,12 @@
                             class="fas fa-envelope w-3.5 text-primary"></i> Email Settings</a>
                     <a href="{{ route('manage.settings.contact.index') }}" class="{{ $subLink }}"><i
                             class="fas fa-address-book w-3.5 text-success"></i> Contact &amp; Social</a>
+                    <a href="{{ route('manage.settings.coming-soon.index') }}" class="{{ $subLink }}"><i
+                            class="fas fa-hourglass-half w-3.5 text-warning"></i> Coming Soon
+                        @if (\App\Support\ComingSoon::active())
+                            <span class="ml-auto rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-bold text-red-700">ON</span>
+                        @endif
+                    </a>
                     <a href="{{ route('manage.settings.security.index') }}" class="{{ $subLink }}"><i
                             class="fas fa-shield-halved w-3.5 text-primary"></i> Login Security</a>
                     <a href="{{ route('manage.settings.google.index') }}" class="{{ $subLink }}"><i

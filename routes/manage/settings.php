@@ -52,6 +52,15 @@ Route::middleware(['auth'])
             });
 
             // ---------------
+            // Coming Soon mode
+            // ---------------
+            Route::prefix('coming-soon')->as('coming-soon.')->group(function () {
+                Route::get('/',  [\App\Http\Controllers\Manage\Settings\ComingSoonController::class, 'index'])->name('index');
+                Route::post('/', [\App\Http\Controllers\Manage\Settings\ComingSoonController::class, 'update'])->name('update');
+                Route::post('/preview-key', [\App\Http\Controllers\Manage\Settings\ComingSoonController::class, 'regeneratePreviewKey'])->name('preview-key');
+            });
+
+            // ---------------
             // Google Settings (Sign-in with Google)
             // ---------------
             Route::prefix('google')->as('google.')->group(function () {

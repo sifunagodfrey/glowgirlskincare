@@ -25,7 +25,7 @@ class HomeController extends Controller
                 ->latest()->orderByDesc('id')->limit(24)->get();
 
             $railTitles = [
-                'trending-on-social' => 'Trending on Social Media',
+                'trending-on-social' => 'Social Media Trends',
                 'for-your-skin' => 'For Your Skin',
                 'best-sellers' => 'Best Sellers',
                 'moisturizers' => 'Moisturizers',
