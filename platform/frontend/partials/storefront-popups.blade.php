@@ -34,7 +34,6 @@
 
             <div class="absolute inset-x-0 bottom-0 px-6 pb-5 pt-20 text-center sm:px-8 sm:pb-6 sm:pt-24"
                 style="background: linear-gradient(to top, var(--secondary-color) 0%, color-mix(in srgb, var(--secondary-color) 88%, transparent) 55%, transparent 100%);">
-                <p class="mb-1 hidden text-2xl text-text [font-family:'Brush_Script_MT',cursive] sm:block">Glowgirl Skincare</p>
                 <h2 id="glowgirl-popup-heading" class="text-xl font-extrabold uppercase leading-tight text-text sm:text-2xl">
                     {{ $whatsappPopup?->heading ?: 'Find your skincare routine' }}
                 </h2>

@@ -1,9 +1,8 @@
 @extends('frontend.layouts.app')
 
-@section('title', 'Glowgirl Skincare | Best in Healthy, Radiant & Sun-Protected Skin')
-@section('meta_description', 'Everyday skincare that delivers visible glow, hydration, and UV protection in Kenya. Browse best sellers online or message us on WhatsApp to order.')
-@section('og_title', 'Glowgirl Skincare | Best in Healthy, Radiant & Sun-Protected Skin')
-@section('og_description', 'Everyday skincare that delivers visible glow, hydration, and UV protection in Kenya. Browse best sellers online or message us on WhatsApp to order.')
+@section('title', 'Glowgirl Skincare Kenya | Shop Skincare')
+@section('meta_description', 'Shop cleansers, serums, moisturizers, masks and sun care at Glowgirl Skincare Kenya.')
+@section('og_title', 'Glowgirl Skincare Kenya')
 
 @php
     $asset = fn (string $image) => \App\Models\Core\Setting::brandAsset($image . '.webp');
@@ -12,11 +11,14 @@
         ? route('frontend.categories.show', $categories->get($slug)->slug)
         : $shopUrl;
 
+    $categoryName = fn (string $slug, string $fallback) => $categories->get($slug)?->name ?? $fallback;
+
     $heroSlides = [
         [
             'title' => 'Dull, uneven skin? Glow with serums.',
             'description' => 'Brighten dullness and even out your tone with vitamin C, niacinamide and hydrating serums.',
             'label' => 'Browse Serums',
+            'category' => $categoryName('serums', 'Serums'),
             'url' => $categoryUrl('serums'),
             'image' => $asset('glowgirl-hero-serums'),
             'alt' => 'Serum dropper bottles arranged on a pale stone tray',
@@ -25,6 +27,7 @@
             'title' => 'Tired skin? Let it recover overnight.',
             'description' => 'Wake up to softer, smoother-looking skin with overnight masks like the Collagen Night Wrapping Mask.',
             'label' => 'Browse Masks',
+            'category' => $categoryName('masks-exfoliants', 'Masks & Exfoliants'),
             'url' => $categoryUrl('masks-exfoliants'),
             'image' => $asset('glowgirl-hero-wrapping-mask'),
             'alt' => 'A woman lifting a clear facial mask beside a rose-colored skincare tube',
@@ -33,6 +36,7 @@
             'title' => 'Oil, makeup and buildup? Cleanse gently.',
             'description' => 'Lift away dirt and makeup without stripping your skin, with cleansing oils and gels.',
             'label' => 'Browse Cleansers',
+            'category' => $categoryName('cleansers', 'Cleansers'),
             'url' => $categoryUrl('cleansers'),
             'image' => $asset('glowgirl-hero-cleanser'),
             'alt' => 'A woman patting her cheek beside a cleanser bottle and a folded towel',
@@ -41,13 +45,14 @@
             'title' => 'Dark marks from the sun? Protect daily.',
             'description' => 'Wear lightweight tinted and invisible sunscreens that sit comfortably under makeup.',
             'label' => 'Browse Sun Care',
+            'category' => $categoryName('sun-care', 'Sun Care'),
             'url' => $categoryUrl('sun-care'),
             'image' => $asset('glowgirl-hero-sun-care'),
             'alt' => 'A woman applying sunscreen beside a cream-colored tube',
         ],
     ];
 
-    $adminSlides = $banners->filter(fn ($banner) => filled($banner->image_url))->map(function ($banner) use ($shopUrl) {
+    $adminSlides = $banners->filter(fn ($banner) => filled($banner->image_url))->map(function ($banner) use ($shopUrl, $categories) {
         $link = (string) $banner->link_url;
         $validLink = preg_match('~^(?:https://|/(?!/))~i', $link)
             || str_starts_with($link, rtrim(url('/'), '/') . '/');
@@ -56,6 +61,7 @@
             'title' => $banner->title ?: 'Glowgirl Skincare',
             'description' => $banner->subtitle ?: '',
             'label' => preg_replace('/^Shop\b/i', 'Browse', $banner->button_text ?: 'Browse Skincare'),
+            'category' => preg_match('~/categories/([^/?#]+)~', $link, $m) ? $categories->get($m[1])?->name : null,
             'url' => $validLink ? $link : $shopUrl,
             'image' => $banner->image_url,
             'alt' => '',
