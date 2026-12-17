@@ -1,4 +1,4 @@
-<section data-editor-card class="space-y-6 rounded-lg border border-border bg-white p-5">
+<section id="merchandisingCard" data-editor-card class="space-y-6 rounded-lg border border-border bg-white p-5">
     <h2 class="text-lg font-bold text-text">Purposes, Recommendations, and Video</h2>
 
     @if (! $merchandisingAvailable)

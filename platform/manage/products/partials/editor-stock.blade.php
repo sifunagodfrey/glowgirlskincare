@@ -4,7 +4,7 @@
         {{ isset($product) ? 'Stock quantity' : 'Opening stock' }}
     </label>
     @php
-        $currentStock = isset($product) && ! $product->is_variant ? (int) $product->stock_quantity : 0;
+        $currentStock = isset($product) && ! $product->is_variant ? $product->stock_quantity : null;
         $simpleStockDisabled = (bool) old('is_variant', $product->is_variant ?? false);
     @endphp
     @if (isset($product))
@@ -13,6 +13,6 @@
     <input id="stock_quantity" name="stock_quantity" type="number" min="0" max="2147483647" step="1"
         value="{{ old('stock_quantity', $currentStock) }}" @disabled($simpleStockDisabled)
         class="w-full max-w-xs rounded-[4px] border border-border bg-background px-4 py-3 text-sm text-text">
-    <p class="text-xs text-muted">Enter the total number of units available for sale.</p>
+    <p class="text-xs text-muted">Leave blank to always show as in stock. Enter 0 to show as out of stock.</p>
     @error('stock_quantity')<p class="text-sm text-red-500">{{ $message }}</p>@enderror
 </div>

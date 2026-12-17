@@ -158,10 +158,10 @@
                         <div class="rounded-[12px] bg-slate-50 p-4">
                             <div class="text-xs font-semibold uppercase tracking-wide text-muted">Stock</div>
                             @if ($product->is_variant && $product->variants->isNotEmpty())
-                                <div class="text-sm text-black">{{ $product->variants->sum('stock_quantity') }}</div>
+                                <div class="text-sm text-black">{{ $product->variants->contains(fn ($v) => $v->stock_quantity === null) ? 'In stock' : $product->variants->sum('stock_quantity') }}</div>
                                 <div class="text-xs text-muted">across {{ $product->variants->count() }} variant(s)</div>
                             @else
-                                <div class="text-sm text-black">{{ $product->stock_quantity }}</div>
+                                <div class="text-sm text-black">{{ $product->stock_quantity ?? 'In stock' }}</div>
                             @endif
                         </div>
                     </div>
@@ -219,7 +219,7 @@
                                 <tr>
                                     <td class="px-4 py-4 text-black">{{ $variant->admin_variant_label }}</td>
                                     <td class="px-4 py-4 text-black">KES {{ number_format($variant->price, 2) }}</td>
-                                    <td class="px-4 py-4 text-black">{{ $variant->stock_quantity }}</td>
+                                    <td class="px-4 py-4 text-black">{{ $variant->stock_quantity ?? 'In stock' }}</td>
                                     <td class="px-4 py-4 text-black">{{ $product->is_vat_exempt ? 'Exempt' : 'Applied' }}</td>
                                     <td class="px-4 py-4 text-black">KES {{ number_format($variant->price, 2) }}</td>
                                 </tr>

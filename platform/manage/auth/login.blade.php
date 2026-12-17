@@ -19,6 +19,8 @@
         -- Left Panel: Image with overlay
         -- --------------- --}}
         <div class="relative hidden h-full bg-text lg:block lg:w-1/2">
+            <img src="{{ asset('images/glowgirl-popup-portrait.webp') }}" alt="Glowgirl Skincare Kenya"
+                class="absolute inset-0 h-full w-full object-cover object-center opacity-[0.5]">
             <div class="relative flex h-full flex-col justify-between p-12">
                 @include('frontend.partials.wordmark', ['variant' => 'white', 'wordmarkClass' => 'text-3xl text-white'])
 

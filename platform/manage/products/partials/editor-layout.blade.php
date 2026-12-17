@@ -76,6 +76,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // The merchandising card is a <section>, so the loop above skips it. Place it under the main fields.
+    const merchandising = form.querySelector(':scope > #merchandisingCard');
+    if (merchandising) main.appendChild(merchandising);
+
     if (classification) {
         classification.classList.remove('lg:grid-cols-3');
         classification.classList.add('grid-cols-1');

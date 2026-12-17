@@ -104,7 +104,7 @@ function generateProductVariants(buildSku, selectedCodes = null) {
         ['selling_price', 'number', 'Selling'],
         ['min_price', 'number', 'Lowest'],
         ['strikethrough_price', 'number', 'Strike-through'],
-        ['stock', 'number', '0'],
+        ['stock', 'number', 'Blank = in stock'],
         ['image', 'file', ''],
     ];
     planned.forEach((values, index) => {
@@ -137,7 +137,6 @@ function generateProductVariants(buildSku, selectedCodes = null) {
                     input.step = field === 'stock' ? '1' : '0.01';
                 }
                 if (field === 'stock') {
-                    input.value = '0';
                     input.max = '2147483647';
                 }
                 if (type === 'file') input.accept = 'image/jpeg,image/png,image/webp,image/avif,.avif';

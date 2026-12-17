@@ -277,12 +277,15 @@
                             </td>
                             <td class="px-4 py-4 text-sm">
                                 @php
+                                    $untracked = $product->is_variant && $product->variants->isNotEmpty()
+                                        ? $product->variants->contains(fn ($v) => $v->stock_quantity === null)
+                                        : $product->stock_quantity === null;
                                     $displayStock = $product->is_variant
                                         ? (int) $product->variants->sum('stock_quantity')
                                         : (int) $product->stock_quantity;
                                 @endphp
-                                <span class="{{ $displayStock > 0 ? 'text-black' : 'text-rose-600 font-semibold' }}">
-                                    {{ number_format($displayStock) }}
+                                <span class="{{ $untracked || $displayStock > 0 ? 'text-black' : 'text-rose-600 font-semibold' }}">
+                                    {{ $untracked ? 'In stock' : number_format($displayStock) }}
                                 </span>
                             </td>
                             <td class="px-4 py-4">

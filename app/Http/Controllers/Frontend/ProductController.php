@@ -459,16 +459,20 @@ class ProductController extends Controller
         $baseOriginal = (float) $product->price;
         $hasDiscount  = $product->sale_price && $product->sale_price < $product->price;
 
-        $baseStock = ($product->is_variant && $product->variants->isNotEmpty())
-            ? (int) $product->variants->sum('stock_quantity')
-            : (int) $product->stock_quantity;
+        $hasVariants = $product->is_variant && $product->variants->isNotEmpty();
+        $untracked = $hasVariants
+            ? $product->variants->contains(fn ($v) => $v->stock_quantity === null)
+            : $product->stock_quantity === null;
+        $baseStock = $untracked
+            ? \App\Models\Core\Product::UNTRACKED_STOCK
+            : (int) ($hasVariants ? $product->variants->sum('stock_quantity') : $product->stock_quantity);
 
         $variantsJson = $product->variants->map(fn ($variant) => [
             'id'             => $variant->id,
             'variant_code'   => $variant->variant_code,
             'price'          => (float) $variant->price,
             'sale_price'     => $variant->sale_price ? (float) $variant->sale_price : null,
-            'stock_quantity' => (int) $variant->stock_quantity,
+            'stock_quantity' => (int) ($variant->stock_quantity ?? \App\Models\Core\Product::UNTRACKED_STOCK),
             'image'          => $variant->storefront_image_url,
             'attrs'          => $variant->variantAttributes->map(fn ($va) => [
                 'attribute_id' => $va->attribute_id,

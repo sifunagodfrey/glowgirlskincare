@@ -7,6 +7,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Product extends Model
 {
+    // Sent to the storefront when stock_quantity is blank (not tracked).
+    public const UNTRACKED_STOCK = 9999;
+
     use HasFactory;
 
     // ============================================================

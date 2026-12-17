@@ -534,7 +534,7 @@
                             alt="{{ ($seoMetadata['alt_url'] ?? null) === $initialImage ? $seoMetadata['alt'] : $product->name }}"
                             @if (!empty($seoMetadata['alt_url'])) :alt="activeImage === @js($seoMetadata['alt_url']) ? @js($seoMetadata['alt']) : @js($product->name)" @endif
                             width="800" height="800" loading="eager" fetchpriority="high" decoding="async"
-                            class="h-full w-full object-contain p-4 transition-opacity duration-200">
+                            class="h-full w-full object-cover transition-opacity duration-200">
                         @if ($isFlashSale)
                             <div
                                 class="absolute left-0 top-0 flex items-center gap-1 bg-red-500 px-3 py-1 text-[11px] font-extrabold text-white">
@@ -610,12 +610,6 @@
 
                     <div class="rounded-lg border border-border bg-white p-5 sm:p-6">
                         <div class="flex items-center justify-between gap-3">
-                            @if ($product->brand)
-                                <span
-                                    class="text-sm font-bold uppercase tracking-wide text-text">{{ $product->brand->name }}</span>
-                            @else
-                                <span></span>
-                            @endif
                             @if ($reviewCount > 0)
                                 <span class="flex items-center gap-1 text-xs text-muted"
                                     aria-label="Rated {{ number_format($avgRating, 1) }} out of 5 from {{ $reviewCount }} reviews">

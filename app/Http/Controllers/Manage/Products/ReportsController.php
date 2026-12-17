@@ -30,7 +30,7 @@ class ReportsController extends Controller
                     $q2->where('is_variant', false)->where('stock_quantity', '<=', 0);
                 })->orWhere(function ($q2) {
                     $q2->where('is_variant', true)
-                        ->whereDoesntHave('variants', fn ($v) => $v->where('stock_quantity', '>', 0));
+                        ->whereDoesntHave('variants', fn ($v) => $v->where('stock_quantity', '>', 0)->orWhereNull('stock_quantity'));
                 });
             })->count(),
             'low_stock'    => Product::where('is_variant', false)
@@ -121,7 +121,7 @@ class ReportsController extends Controller
                         number_format((int) $product->units_sold),
                         number_format((float) $product->revenue, 2, '.', ''),
                         number_format((int) $product->views),
-                        $product->is_variant ? 'Variant' : number_format((int) $product->stock_quantity),
+                        $product->is_variant ? 'Variant' : ($product->stock_quantity === null ? 'In stock' : number_format((int) $product->stock_quantity)),
                         $product->is_variant ? 'Variants' : ($product->is_active ? 'Active' : 'Inactive'),
                     ];
                 })->toArray();
@@ -148,7 +148,7 @@ class ReportsController extends Controller
                     number_format((int) $product->units_sold),
                     number_format((float) $product->revenue, 2, '.', ''),
                     number_format((int) $product->views),
-                    $product->is_variant ? 'Variant' : number_format((int) $product->stock_quantity),
+                    $product->is_variant ? 'Variant' : ($product->stock_quantity === null ? 'In stock' : number_format((int) $product->stock_quantity)),
                     $product->is_variant ? 'Variants' : ($product->is_active ? 'Active' : 'Inactive')
                 );
             }

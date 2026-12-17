@@ -37,8 +37,8 @@ class ProductsController extends Controller
         $query = Product::with(['category', 'brand', 'label', 'categories', 'labels', 'variants:id,product_id,stock_quantity,price']);
 
         $stockQuantity = 'CASE WHEN su_products.is_variant = 1 '
-            . 'THEN COALESCE((SELECT SUM(stock_quantity) FROM su_product_variants WHERE product_id = su_products.id), 0) '
-            . 'ELSE COALESCE(su_products.stock_quantity, 0) END';
+            . 'THEN (SELECT CASE WHEN COUNT(*) > COUNT(stock_quantity) THEN NULL ELSE COALESCE(SUM(stock_quantity), 0) END FROM su_product_variants WHERE product_id = su_products.id) '
+            . 'ELSE su_products.stock_quantity END';
 
         // ---------------
         // Handle Search
@@ -319,7 +319,8 @@ class ProductsController extends Controller
             'sale_price'           => $pricing['sale_price'],
             'cost_price'           => $request->boolean('is_variant') ? null : $request->cost_price,
             'min_price'            => $request->boolean('is_variant') ? null : $request->min_price,
-            'stock_quantity'       => $attributes ? array_sum($variantStocks) : (int) $request->input('stock_quantity', 0),
+            // Blank means stock is not tracked (always in stock).
+            'stock_quantity'       => $attributes ? $this->totalStock($variantStocks) : $this->blankToNull($request->input('stock_quantity')),
             'currency'             => $request->currency,
             'condition'            => 'new',
             'condition_notes'      => null,
@@ -392,13 +393,8 @@ class ProductsController extends Controller
         $stocks = [];
         foreach ($request->input('variants', []) as $index => $row) {
             $code = $row['variant_code'];
-            $current = (int) ($existingVariants[$code]->stock_quantity ?? 0);
-            $stocks[$code] = $this->resolveStock(
-                $row['stock'] ?? null,
-                $row['stock_before'] ?? null,
-                $current,
-                "variants.$index.stock",
-            );
+            $current = $this->blankToNull(($existingVariants[$code] ?? null)?->stock_quantity);
+            $stocks[$code] = $this->resolveStock($row, 'stock', 'stock_before', $current, "variants.$index.stock");
         }
         if (array_sum($stocks) > 2147483647) {
             throw ValidationException::withMessages(['variants' => 'The combined variant stock quantity is too high.']);
@@ -407,20 +403,41 @@ class ProductsController extends Controller
         return $stocks;
     }
 
-    private function resolveStock($requested, $original, int $current, string $field): int
+    private function blankToNull($value): ?int
     {
-        // An unchanged quantity must not overwrite orders placed while the form was open.
-        if ($requested === null || ($original !== null && (int) $requested === (int) $original)) {
+        return $value === null || $value === '' ? null : (int) $value;
+    }
+
+    // One untracked variant makes the whole product untracked.
+    private function totalStock(array $stocks): ?int
+    {
+        return in_array(null, $stocks, true) ? null : array_sum($stocks);
+    }
+
+    private function resolveStock(array $input, string $key, string $beforeKey, ?int $current, string $field): ?int
+    {
+        if (! array_key_exists($key, $input)) {
             return $current;
         }
 
-        if ($original !== null && (int) $original !== $current && (int) $requested !== $current) {
-            throw ValidationException::withMessages([
-                $field => "Stock changed while this page was open. The current quantity is $current. Enter that quantity to keep it, or reopen the editor to set a different quantity.",
-            ]);
+        $requested = $this->blankToNull($input[$key]);
+        if (array_key_exists($beforeKey, $input)) {
+            $original = $this->blankToNull($input[$beforeKey]);
+
+            // An unchanged quantity must not overwrite orders placed while the form was open.
+            if ($requested === $original) {
+                return $current;
+            }
+
+            if ($original !== $current && $requested !== $current) {
+                $now = $current ?? 'blank';
+                throw ValidationException::withMessages([
+                    $field => "Stock changed while this page was open. The current quantity is $now. Reopen the editor and try again.",
+                ]);
+            }
         }
 
-        return (int) $requested;
+        return $requested;
     }
 
     // ---------------
@@ -479,10 +496,11 @@ class ProductsController extends Controller
 
         $existingVariants = $product->variants()->orderBy('id')->lockForUpdate()->get()->toBase()->keyBy('variant_code');
         $variantStocks = $attributes ? $this->variantStocks($request, $existingVariants->all()) : [];
-        $stock = $attributes ? array_sum($variantStocks) : $this->resolveStock(
-            $request->input('stock_quantity'),
-            $request->input('stock_before'),
-            $product->is_variant ? 0 : (int) $product->stock_quantity,
+        $stock = $attributes ? $this->totalStock($variantStocks) : $this->resolveStock(
+            $request->all(),
+            'stock_quantity',
+            'stock_before',
+            $product->is_variant ? null : $this->blankToNull($product->stock_quantity),
             'stock_quantity',
         );
         $submittedCodes = array_keys($variantStocks);

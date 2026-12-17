@@ -226,7 +226,7 @@
                                 @if ($product->is_variant)
                                     <span class="text-xs text-muted italic">per variant</span>
                                 @else
-                                    {{ number_format((int) $product->stock_quantity) }}
+                                    {{ $product->stock_quantity === null && ! $product->is_variant ? 'In stock' : number_format((int) $product->stock_quantity) }}
                                 @endif
                             </td>
 
@@ -235,11 +235,11 @@
                                     <span class="inline-flex items-center rounded-[12px] px-2.5 py-0.5 text-xs font-medium bg-blue-100 text-blue-800">
                                         Variants
                                     </span>
-                                @elseif ((int) $product->stock_quantity <= 0)
+                                @elseif ($product->stock_quantity !== null && $product->stock_quantity <= 0)
                                     <span class="inline-flex items-center rounded-[12px] px-2.5 py-0.5 text-xs font-medium bg-red-100 text-red-800">
                                         Out of Stock
                                     </span>
-                                @elseif ((int) $product->stock_quantity < 10)
+                                @elseif ($product->stock_quantity !== null && $product->stock_quantity < 10)
                                     <span class="inline-flex items-center rounded-[12px] px-2.5 py-0.5 text-xs font-medium bg-orange-100 text-orange-800">
                                         Low Stock
                                     </span>

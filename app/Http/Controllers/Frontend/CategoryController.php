@@ -267,7 +267,10 @@ class CategoryController extends Controller
             $rawStock = ($p->is_variant && $p->variants->isNotEmpty())
                 ? $p->variants->sum('stock_quantity')
                 : $p->stock_quantity;
-            $inStock = $rawStock > 0;
+            $untracked = ($p->is_variant && $p->variants->isNotEmpty())
+                ? $p->variants->contains(fn ($v) => $v->stock_quantity === null)
+                : $p->stock_quantity === null;
+            $inStock = $untracked || $rawStock > 0;
 
             return [
                 'name'       => $p->name,

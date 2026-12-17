@@ -57,7 +57,7 @@
             -- --------------- --}}
             <div class="grid gap-5 grid-cols-1">
                 <div class="space-y-2">
-                    <label class="block text-sm font-medium text-text" for="name">Product Name</label>
+                    <label class="block text-sm font-medium text-text" for="name">Product Name <span class="text-red-500">*</span></label>
                     <input id="name" name="name" type="text" value="{{ old('name') }}"
                         class="w-full rounded-[8px] border border-border bg-background px-4 py-3 text-sm text-text outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20" />
                     {{-- Slug preview - populated by JS as the user types --}}
@@ -67,7 +67,7 @@
                     @error('name')<p class="text-sm text-red-500">{{ $message }}</p>@enderror
                 </div>
 
-                <div class="space-y-2">
+                {{-- <div class="space-y-2">
                     <div class="flex items-center justify-between">
                         <label class="block text-sm font-medium text-text" for="sku">SKU</label>
                         <button type="button" id="regenerateSku"
@@ -80,7 +80,7 @@
                         placeholder="Auto-generated from product name" />
                     <p class="text-xs text-muted">Auto-generated when you type the product name. Override manually if needed.</p>
                     @error('sku')<p class="text-sm text-red-500">{{ $message }}</p>@enderror
-                </div>
+                </div> --}}
 
             </div>
 
@@ -235,14 +235,14 @@
                     @error('selling_price')<p class="text-sm text-red-500">{{ $message }}</p>@enderror
                 </div>
 
-                <div class="space-y-2">
+                {{-- <div class="space-y-2">
                     <label class="block text-sm font-medium text-text" for="min_price">Lowest Price (KSh)</label>
                     <input id="min_price" name="min_price" @disabled(old('is_variant')) type="number" step="0.01" min="0"
                         value="{{ old('min_price') }}"
                         class="w-full rounded-[8px] border border-border bg-background px-4 py-3 text-sm text-text outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20" />
                     <p class="text-xs text-muted">The least this can be sold for at the sales. Must not be above the selling price.</p>
                     @error('min_price')<p class="text-sm text-red-500">{{ $message }}</p>@enderror
-                </div>
+                </div> --}}
 
                 <div class="space-y-2">
                     <label class="block text-sm font-medium text-text" for="strikethrough_price">Strike-through Price (KSh)</label>

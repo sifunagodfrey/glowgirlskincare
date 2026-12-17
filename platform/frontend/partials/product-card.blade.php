@@ -91,10 +91,10 @@
         @endif
     </span>
 
-    <span class="flex aspect-square w-full items-center justify-center overflow-hidden p-4">
+    <span class="flex aspect-square w-full items-center justify-center overflow-hidden">
         @if ($pImage)
             <img src="{{ $pImage }}" alt="" loading="lazy" decoding="async"
-                class="h-full w-full object-contain motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]">
+                class="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]">
         @else
             <i class="fas fa-box-open text-4xl text-primary/30" aria-hidden="true"></i>
         @endif

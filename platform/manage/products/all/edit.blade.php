@@ -96,7 +96,7 @@
                     @error('name')<p class="text-sm text-red-500">{{ $message }}</p>@enderror
                 </div>
 
-                <div class="space-y-2">
+                {{-- <div class="space-y-2">
                     <div class="flex items-center justify-between">
                         <label class="block text-sm font-medium text-text" for="sku">SKU</label>
                         <button type="button" id="regenerateSku"
@@ -109,7 +109,7 @@
                         placeholder="Auto-generated from product name" />
                     <p class="text-xs text-muted">Current SKU for this product. Use Regenerate to get a new unique one.</p>
                     @error('sku')<p class="text-sm text-red-500">{{ $message }}</p>@enderror
-                </div>
+                </div> --}}
 
             </div>
 
@@ -306,9 +306,9 @@
                                         </td>
                                         <td class="px-4 py-2">
                                             <input type="number" name="variants[{{ $vIdx }}][stock]" min="0" max="2147483647" step="1"
-                                                value="{{ old('variants.' . $vIdx . '.stock', (int) $variant->stock_quantity) }}">
+                                                value="{{ old('variants.' . $vIdx . '.stock', $variant->stock_quantity) }}">
                                             <input type="hidden" name="variants[{{ $vIdx }}][stock_before]"
-                                                value="{{ old('variants.' . $vIdx . '.stock_before', (int) $variant->stock_quantity) }}">
+                                                value="{{ old('variants.' . $vIdx . '.stock_before', $variant->stock_quantity) }}">
                                         </td>
                                         <td class="px-4 py-2">
                                             @if ($variant->image)
@@ -586,7 +586,7 @@
         return 'GGS-' + prefix + '-' + rand;
     }
 
-    document.getElementById('regenerateSku').addEventListener('click', function () {
+    document.getElementById('regenerateSku')?.addEventListener('click', function () {
         if (!variantToggle.checked) {
             document.getElementById('sku').value = buildSku(document.getElementById('name').value.trim());
         }
@@ -598,7 +598,8 @@
     const variantToggle  = document.getElementById('is_variant_toggle');
     variantToggle.addEventListener('change', function () {
         syncProductPricing(this.checked);
-        if (this.checked) document.getElementById('sku').value = '';
+        const sku = document.getElementById('sku'); // field is currently commented out
+        if (this.checked && sku) sku.value = '';
     });
     syncProductPricing(variantToggle.checked);
 

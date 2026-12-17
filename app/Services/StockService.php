@@ -133,6 +133,15 @@ class StockService
             ->whereNull('resolved_at')
             ->first();
 
+        // Blank stock is not tracked, so it can never be low.
+        $untracked = $product->is_variant && $product->variants->isNotEmpty()
+            ? $product->variants->contains(fn ($v) => $v->stock_quantity === null)
+            : $product->stock_quantity === null;
+        if ($untracked) {
+            $openAlert?->update(['resolved_at' => now()]);
+            return;
+        }
+
         if ($stock > $threshold) {
             if ($openAlert) {
                 $openAlert->update(['resolved_at' => now()]);
