@@ -73,7 +73,7 @@
 
                 <div aria-live="off" :aria-live="playing && !hovered && !focused ? 'off' : 'polite'" aria-atomic="true">
                     <h1 class="line-clamp-3 break-words font-serif text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl lg:text-3xl xl:text-4xl 2xl:text-5xl">
-                        <span class="text-primary" x-text="slides[active].titleLead">{{ $firstTitleLead }}</span><span x-text="slides[active].titleRest">{{ $firstTitleRest }}</span>
+                        <span class="block text-primary" x-text="slides[active].titleLead">{{ $firstTitleLead }}</span><span class="block" x-text="slides[active].titleRest">{{ $firstTitleRest }}</span>
                     </h1>
                     <p x-text="slides[active].description"
                         class="mx-auto mt-3 line-clamp-3 max-w-md break-words text-sm leading-relaxed opacity-90 hidden md:block md:mx-0 lg:mt-4 xl:text-base 2xl:text-lg">

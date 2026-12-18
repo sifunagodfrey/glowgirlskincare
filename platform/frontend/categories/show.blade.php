@@ -133,7 +133,7 @@
             {{-- -------------------
                  Body: optional sub-category list + products
             ------------------- --}}
-        @include('frontend.products.partials.purpose-filters', ['purposeAction' => route('frontend.categories.show', $slug)])
+        {{-- @include('frontend.products.partials.purpose-filters', ['purposeAction' => route('frontend.categories.show', $slug)]) --}}
             {{-- Mobile filter controls --}}
             @if (true)
                 <div class="mobile-filter-controls md:hidden w-full mb-4">

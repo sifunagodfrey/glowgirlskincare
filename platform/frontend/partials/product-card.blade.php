@@ -34,7 +34,7 @@
             $pStrike = $sale > 0 && $sale < $regular ? $regular : null;
             $pSelling = $pStrike ? $sale : $regular;
             $pMinSell = $pMaxSell = $pSelling;
-            $pInStock = $pVariant->stock_quantity > 0;
+            $pInStock = $pVariant->stock_quantity === null || $pVariant->stock_quantity > 0;
         } elseif ($pIsVariant) {
             $pricedVariants = $product->variants->map(function ($v) {
                 $original = (float) $v->price;
@@ -51,14 +51,15 @@
             $lowestPriceVariant = $pricedVariants->firstWhere('selling', $pMinSell);
             $pStrike = $lowestPriceVariant && $lowestPriceVariant['original'] > $pMinSell
                 ? $lowestPriceVariant['original'] : null;
-            $pInStock = $product->variants->sum('stock_quantity') > 0;
+            $pInStock = $product->variants->contains(fn ($v) => $v->stock_quantity === null)
+                || $product->variants->sum('stock_quantity') > 0;
         } else {
             $pSelling = $product->sale_price > 0 && $product->sale_price < $product->price
                 ? (float) $product->sale_price : (float) ($product->price ?? 0);
             $pStrike = $product->sale_price && $product->price > $product->sale_price ? (float) $product->price : null;
             $pMinSell = $pSelling;
             $pMaxSell = $pSelling;
-            $pInStock = ($product->stock_quantity ?? 0) > 0;
+            $pInStock = $product->stock_quantity === null || $product->stock_quantity > 0;
         }
     }
 

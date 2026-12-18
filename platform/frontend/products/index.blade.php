@@ -38,7 +38,7 @@
         {{-- ---------------
         -- Search + Sort Bar
         -- --------------- --}}
-        @include('frontend.products.partials.purpose-filters', ['purposeAction' => route('frontend.products')])
+        {{-- @include('frontend.products.partials.purpose-filters', ['purposeAction' => route('frontend.products')]) --}}
         <form method="GET" action="{{ route('frontend.products') }}"
             class="catalog-searchbar flex flex-wrap items-center gap-3 mb-6">
                 @foreach ($selectedPurposes as $purposeSlug)

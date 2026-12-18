@@ -64,6 +64,9 @@ class AppServiceProvider extends ServiceProvider
         // -------------------
         View::addLocation(base_path('platform'));
 
+        // Email the store inbox when customers act on the site.
+        \App\Services\AdminAlertService::register();
+
         // -------------------
         // Currency - share active currency data with all user-facing views
         // Covers: frontend.* and client.* portals

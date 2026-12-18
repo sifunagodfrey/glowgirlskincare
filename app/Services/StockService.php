@@ -167,16 +167,13 @@ class StockService
     }
 
     // ---------------
-    // Notify super admins by email
+    // Notify the store inbox by email
     // ---------------
     protected function notifyAdmins(Product $product, LowStockAlert $alert, int $stock, int $threshold): void
     {
-        $admins = DB::table('su_users as u')
-            ->join('su_user_roles as ur', 'ur.user_id', '=', 'u.id')
-            ->join('su_roles as r', 'r.id', '=', 'ur.role_id')
-            ->where('r.slug', 'super_admin')
-            ->whereNull('u.deleted_at')
-            ->get(['u.id', 'u.first_name', 'u.last_name', 'u.email', 'u.phone']);
+        // Low stock alerts go to the store inbox (the Sender Email) only.
+        $inbox  = DB::table('su_email_settings')->orderByDesc('id')->value('mail_from_address');
+        $admins = collect($inbox ? [(object) ['first_name' => 'Store', 'last_name' => 'Admin', 'email' => $inbox]] : []);
 
         if ($admins->isEmpty()) {
             return;

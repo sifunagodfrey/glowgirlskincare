@@ -64,7 +64,7 @@ class OrderEmailService
     }
 
     // ---------------
-    // New order placed: notify administrators by email and dashboard message.
+    // New order placed: notify the store inbox by email, plus a dashboard message.
     // ---------------
     public function sendNewOrderToAdmins($order): void
     {
@@ -97,45 +97,28 @@ class OrderEmailService
             ]);
         }
 
-        // Email all active administrators and super administrators.
+        // Email the store inbox (the Sender Email in Email Settings) only.
         $settings = $this->emailSettings();
-        if (! $settings?->mail_host) {
-            Log::warning('OrderEmailService: no email settings found; admin order emails were skipped.');
+        $inbox    = $settings?->mail_from_address;
+        if (! $settings?->mail_host || ! $inbox) {
+            Log::warning('OrderEmailService: no sender email set; store order email was skipped.');
             return;
         }
 
-        $admins = DB::table('su_users as u')
-            ->join('su_user_roles as ur', 'ur.user_id', '=', 'u.id')
-            ->join('su_roles as r', 'r.id', '=', 'ur.role_id')
-            ->whereIn('r.slug', ['super_admin', 'admin'])
-            ->whereNull('u.deleted_at')
-            ->whereNotNull('u.email')
-            ->where('u.email', '!=', '')
-            ->select('u.id', 'u.first_name', 'u.last_name', 'u.email')
-            ->distinct()
-            ->get();
-
-        foreach ($admins as $admin) {
-            try {
-                $this->send(
-                    $settings,
-                    $admin->email,
-                    trim($admin->first_name . ' ' . $admin->last_name) ?: $admin->email,
-                    'New Order Received - ' . $order->order_code,
-                    'emails.system.new_order_received',
-                    array_merge([
-                        'order'     => $order,
-                        'adminName' => trim($admin->first_name . ' ' . $admin->last_name) ?: 'Admin',
-                    ], $shippingNames)
-                );
-            } catch (\Throwable $e) {
-                Log::warning('OrderEmailService: admin order email failed.', [
-                    'order_id' => $order->id,
-                    'admin_id' => $admin->id,
-                    'email'    => $admin->email,
-                    'error'    => $e->getMessage(),
-                ]);
-            }
+        try {
+            $this->send(
+                $settings,
+                $inbox,
+                'Store Admin',
+                'New Order Received - ' . $order->order_code,
+                'emails.system.new_order_received',
+                array_merge(['order' => $order, 'adminName' => 'Admin'], $shippingNames)
+            );
+        } catch (\Throwable $e) {
+            Log::warning('OrderEmailService: store order email failed.', [
+                'order_id' => $order->id,
+                'error'    => $e->getMessage(),
+            ]);
         }
     }
 
