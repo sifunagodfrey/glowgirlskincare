@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1:3306
--- Generation Time: Dec 17, 2026 at 08:43 AM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- Host: localhost:3306
+-- Generation Time: Dec 18, 2026 at 09:50 AM
+-- Server version: 11.4.14-MariaDB-cll-lve
+-- PHP Version: 8.5.14
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `glowgirlskincare`
+-- Database: `glowgirl_skincare`
 --
 
 -- --------------------------------------------------------
@@ -57,8 +57,7 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (17, '2026_12_07_140800_create_ai_seo_activity_table', 7),
 (18, '2026_12_07_140900_create_ai_seo_bulk_items_table', 7),
 (19, '2026_12_08_104000_allow_unpriced_product_variants', 7),
-(20, '2026_12_10_120000_add_glowgirl_product_merchandising', 8),
-(21, '2026_12_17_000000_make_stock_quantity_nullable', 9);
+(20, '2026_12_10_120000_add_glowgirl_product_merchandising', 8);
 
 -- --------------------------------------------------------
 
@@ -76,6 +75,13 @@ CREATE TABLE `su_abandoned_carts` (
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `su_abandoned_carts`
+--
+
+INSERT INTO `su_abandoned_carts` (`id`, `user_id`, `cart_data`, `last_updated`, `recovered`, `reminder_sent`, `created_at`) VALUES
+(16, 2, '{\"total\":27489,\"total_items\":11,\"items\":[{\"product_id\":77,\"product_name\":\"Vivida Sunscreen Spray SPF 50+ PA+++ | Brighten Skin (100ml \\/ 3.52 fl. oz.)\",\"quantity\":11,\"price\":2499,\"subtotal\":27489}]}', '2026-12-17 10:56:40', 0, 0, '2026-12-17 10:56:40');
+
 -- --------------------------------------------------------
 
 --
@@ -88,6 +94,13 @@ CREATE TABLE `su_abandoned_cart_logs` (
   `product_id` int(10) UNSIGNED NOT NULL,
   `sent_at` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `su_abandoned_cart_logs`
+--
+
+INSERT INTO `su_abandoned_cart_logs` (`id`, `user_id`, `product_id`, `sent_at`) VALUES
+(19, 2, 77, '2026-12-17 10:56:40');
 
 -- --------------------------------------------------------
 
@@ -184,6 +197,42 @@ INSERT INTO `su_blog_categories` (`id`, `name`, `slug`, `description`, `banner`,
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `su_blog_posts`
+--
+
+CREATE TABLE `su_blog_posts` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `author_id` int(10) UNSIGNED NOT NULL,
+  `title` varchar(255) NOT NULL,
+  `slug` varchar(255) NOT NULL,
+  `content` longtext NOT NULL,
+  `excerpt` text DEFAULT NULL,
+  `category_id` int(10) UNSIGNED DEFAULT NULL,
+  `thumbnail` varchar(255) DEFAULT NULL,
+  `banner` varchar(255) DEFAULT NULL,
+  `is_published` tinyint(1) NOT NULL DEFAULT 0,
+  `published_at` datetime DEFAULT NULL,
+  `views` int(11) NOT NULL DEFAULT 0,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `su_blog_tags`
+--
+
+CREATE TABLE `su_blog_tags` (
+  `id` int(10) UNSIGNED NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `slug` varchar(100) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `su_brands`
 --
 
@@ -268,7 +317,8 @@ CREATE TABLE `su_carts` (
 
 INSERT INTO `su_carts` (`id`, `user_id`, `delivery_country`, `created_at`, `updated_at`) VALUES
 (8, 2, 'kenya', '2026-12-10 17:03:58', '2026-12-10 17:03:58'),
-(9, 4, 'kenya', '2026-12-14 15:06:25', '2026-12-14 15:06:25');
+(9, 4, 'kenya', '2026-12-14 15:06:25', '2026-12-14 15:06:25'),
+(10, 11, 'kenya', '2026-12-17 14:56:57', '2026-12-17 14:56:57');
 
 -- --------------------------------------------------------
 
@@ -296,7 +346,7 @@ CREATE TABLE `su_cart_items` (
 --
 
 INSERT INTO `su_cart_items` (`id`, `cart_id`, `product_id`, `variant_id`, `quantity`, `price_at_time`, `length`, `width`, `height`, `weight`, `created_at`, `updated_at`) VALUES
-(27, 9, 62, NULL, 1, 1499.00, 0, 0, 0, 0, '2026-12-14 15:06:25', '2026-12-14 15:06:25');
+(28, 8, 77, NULL, 11, 2499.00, 0, 0, 0, 0, '2026-12-17 10:56:34', '2026-12-17 10:56:34');
 
 -- --------------------------------------------------------
 
@@ -473,7 +523,7 @@ CREATE TABLE `su_email_settings` (
 --
 
 INSERT INTO `su_email_settings` (`id`, `mail_driver`, `mail_host`, `mail_port`, `mail_username`, `mail_password`, `mail_encryption`, `mail_from_address`, `mail_from_name`, `updated_at`) VALUES
-(1, 'log', NULL, NULL, NULL, NULL, NULL, 'hello@example.com', 'Glowgirl Skincare Kenya', '2026-12-10 08:11:18');
+(1, 'smtp', 'mail.glowgirlskincare.co.ke', 587, 'info@glowgirlskincare.co.ke', 'TG2cV7KxTjjPSKtLcryW', 'tls', 'info@glowgirlskincare.co.ke', 'Glowgirl Skincare Kenya', '2026-12-17 16:26:25');
 
 -- --------------------------------------------------------
 
@@ -1012,7 +1062,7 @@ INSERT INTO `su_location_pricing` (`id`, `town_id`, `store_id`, `price`, `distan
 (423, 391, NULL, 0.00, NULL, NULL, '2026-12-11 13:23:57'),
 (424, 392, NULL, 0.00, NULL, NULL, '2026-12-11 13:23:57'),
 (425, 393, NULL, 0.00, NULL, NULL, '2026-12-11 13:23:57'),
-(426, 394, NULL, 0.00, NULL, NULL, '2026-12-11 13:23:57'),
+(426, 394, NULL, 200.00, NULL, NULL, '2026-12-17 15:49:35'),
 (427, 395, NULL, 0.00, NULL, NULL, '2026-12-11 13:23:57'),
 (428, 396, NULL, 0.00, NULL, NULL, '2026-12-11 13:23:57'),
 (429, 397, NULL, 0.00, NULL, NULL, '2026-12-11 13:23:57'),
@@ -1411,6 +1461,14 @@ CREATE TABLE `su_orders` (
   `approved_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `su_orders`
+--
+
+INSERT INTO `su_orders` (`id`, `user_id`, `order_code`, `status`, `payment_status`, `stock_deducted`, `subtotal`, `tax`, `shipping_cost`, `discount`, `total`, `currency`, `shipping_county_id`, `shipping_town_id`, `shipping_street_address`, `phone`, `shipping_status`, `expected_delivery`, `customer_confirmed`, `customer_confirmed_at`, `admin_confirmed`, `admin_confirmed_at`, `admin_confirmed_by`, `mpesa_checkout_request_id`, `pesapal_tracking_id`, `notes`, `created_at`, `updated_at`, `channel`, `delivery_country`, `exchange_rate`, `store_id`, `fulfilment_store_id`, `register_session_id`, `cashier_id`, `agent_id`, `receipt_number`, `customer_name`, `amount_tendered`, `change_given`, `discount_type`, `void_reason`, `refund_reason`, `requested_by`, `approved_by`, `requested_at`, `approved_at`) VALUES
+(8, 11, 'GGS00111000', 'refunded', 'refunded', 0, 0.00, 0.00, 150.00, 0.00, 3150.00, 'KES', 47, 48, NULL, NULL, 'cancelled', NULL, 0, NULL, 0, NULL, NULL, NULL, NULL, NULL, '2026-12-17 14:57:11', '2026-12-17 13:05:47', 'online', 'kenya', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'none', NULL, NULL, NULL, NULL, NULL, NULL),
+(9, 4, 'GGS00111001', 'processing', 'pending', 1, 0.00, 0.00, 150.00, 0.00, 1649.00, 'KES', 47, 48, NULL, '+254758926969', 'pending', NULL, 0, NULL, 0, NULL, NULL, NULL, NULL, NULL, '2026-12-17 16:27:41', '2026-12-17 13:27:41', 'online', 'kenya', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'none', NULL, NULL, NULL, NULL, NULL, NULL);
+
 -- --------------------------------------------------------
 
 --
@@ -1435,6 +1493,14 @@ CREATE TABLE `su_order_items` (
   `discount_amount` decimal(12,2) NOT NULL DEFAULT 0.00,
   `discount_reason` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `su_order_items`
+--
+
+INSERT INTO `su_order_items` (`id`, `order_id`, `product_id`, `variant_id`, `product_name`, `variant_label`, `quantity`, `price`, `created_at`, `store_id`, `cost_price_at_sale`, `list_price`, `strike_price`, `discount_amount`, `discount_reason`) VALUES
+(8, 8, 157, NULL, 'Wix Advanced Youth Restoring Oil', NULL, 1, 3000.00, '2026-12-17 14:57:11', NULL, NULL, NULL, NULL, 0.00, NULL),
+(9, 9, 62, NULL, 'Smooth Collagen Diamond Brightening Soap (with Collagen & Natural Extracts)', NULL, 1, 1499.00, '2026-12-17 16:27:41', NULL, NULL, NULL, NULL, 0.00, NULL);
 
 -- --------------------------------------------------------
 
@@ -1469,6 +1535,14 @@ CREATE TABLE `su_order_returns` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `su_order_returns`
+--
+
+INSERT INTO `su_order_returns` (`id`, `order_id`, `user_id`, `product_id`, `reason`, `status`, `created_at`) VALUES
+(1, 8, 11, 157, 'GGS00111000', 'rejected', '2026-12-17 15:40:31'),
+(2, 8, 11, 157, 'GGS00111000', 'requested', '2026-12-17 16:05:20');
+
 -- --------------------------------------------------------
 
 --
@@ -1483,6 +1557,24 @@ CREATE TABLE `su_order_status_history` (
   `changed_by` int(10) UNSIGNED DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `su_order_status_history`
+--
+
+INSERT INTO `su_order_status_history` (`id`, `order_id`, `status`, `note`, `changed_by`, `created_at`) VALUES
+(15, 8, 'status:pending', 'Order placed', 11, '2026-12-17 14:57:11'),
+(16, 8, 'status:processing', 'Cash on delivery order confirmed', NULL, '2026-12-17 14:57:12'),
+(17, 8, 'status:in_transit', NULL, 4, '2026-12-17 15:39:29'),
+(18, 8, 'payment_status:paid', NULL, 4, '2026-12-17 15:39:29'),
+(19, 8, 'shipping_status:in_transit', NULL, 4, '2026-12-17 15:39:29'),
+(20, 8, 'status:delivered', NULL, 4, '2026-12-17 16:04:41'),
+(21, 8, 'shipping_status:delivered', NULL, 4, '2026-12-17 16:04:41'),
+(22, 8, 'status:refunded', NULL, 4, '2026-12-17 16:05:47'),
+(23, 8, 'payment_status:refunded', NULL, 4, '2026-12-17 16:05:47'),
+(24, 8, 'shipping_status:cancelled', NULL, 4, '2026-12-17 16:05:47'),
+(25, 9, 'status:pending', 'Order placed', 4, '2026-12-17 16:27:41'),
+(26, 9, 'status:processing', 'Cash on delivery order confirmed', NULL, '2026-12-17 16:27:41');
 
 -- --------------------------------------------------------
 
@@ -1535,6 +1627,14 @@ CREATE TABLE `su_payments` (
   `payer_phone` varchar(20) DEFAULT NULL,
   `transaction_code` varchar(50) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `su_payments`
+--
+
+INSERT INTO `su_payments` (`id`, `user_id`, `order_id`, `amount`, `method_id`, `status`, `reference`, `paid_at`, `created_at`, `store_id`, `register_session_id`, `received_by`, `payer_phone`, `transaction_code`) VALUES
+(8, 11, 8, 3150.00, 4, 'pending', 'COD-8', NULL, '2026-12-17 11:57:12', NULL, NULL, NULL, NULL, NULL),
+(9, 4, 9, 1649.00, 4, 'pending', 'COD-9', NULL, '2026-12-17 13:27:41', NULL, NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -1697,6 +1797,17 @@ INSERT INTO `su_permissions` (`id`, `name`, `slug`, `description`, `created_at`,
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `su_post_tag`
+--
+
+CREATE TABLE `su_post_tag` (
+  `post_id` int(10) UNSIGNED NOT NULL,
+  `tag_id` int(10) UNSIGNED NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `su_products`
 --
 
@@ -1745,49 +1856,49 @@ CREATE TABLE `su_products` (
 --
 
 INSERT INTO `su_products` (`id`, `name`, `slug`, `brand_id`, `category_id`, `label_id`, `sku`, `price`, `sale_price`, `min_price`, `cost_price`, `price_ugx`, `sale_price_ugx`, `min_price_ugx`, `cost_price_ugx`, `currency`, `visibility`, `stock_quantity`, `track_stock`, `low_stock_threshold`, `is_variant`, `weight`, `length`, `width`, `height`, `condition`, `condition_notes`, `is_vat_exempt`, `is_active`, `thumbnail`, `short_description`, `detailed_description`, `views`, `created_at`, `updated_at`, `specifications`, `is_backorder`) VALUES
-(62, 'Smooth Collagen Diamond Brightening Soap (with Collagen & Natural Extracts)', 'smooth-collagen-diamond-brightening-soap-with-collagen-natural-extracts', NULL, 13, NULL, 'GGS-00111000', 1499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796977990-whatsapp-image-2026-12-10-at-134950.jpeg', '<p>Reveal your natural glow with the Smooth Collagen Diamond Brightening Soap, a handcrafted, plant-based cleansing bar formulated for both the face and body. Infused with collagen and natural botanical extracts, this gentle daily soap deeply cleanses, moisturizes, and nourishes the skin to leave it feeling soft, refreshed, and luminous.</p>', '<p>Reveal your natural glow with the Smooth Collagen Diamond Brightening Soap, a handcrafted, plant-based cleansing bar formulated for both the face and body. Infused with collagen and natural botanical extracts, this gentle daily soap deeply cleanses, moisturizes, and nourishes the skin to leave it feeling soft, refreshed, and luminous.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Anti-Acne Care:</strong> Helps clear existing acne and prevents future breakouts.</li><li><strong>Targets Dark Spots:</strong> Fades dark marks, discoloration, and uneven skin tone for a balanced complexion.</li><li><strong>Glass Skin Radiance:</strong> Brightens and smoothens skin texture to deliver a healthy, glowing finish.</li><li><strong>Gentle &amp; Hydrating:</strong> Made with pure plant extracts that moisturize while cleansing, making it safe for daily use on the face and body.</li></ul>', 2, '2026-12-11 08:30:31', '2026-12-17 09:32:44', '[]', 0),
-(63, 'Glow Girl Collagen Face Essence Cream (50ml)', 'glow-girl-collagen-face-essence-cream-50ml', 1, 20, NULL, 'GGS-00111001', 4000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978059-whatsapp-image-2026-12-10-at-113942.jpeg', '<p>Hydrate, firm, and brighten your complexion with the Glow Girl Collagen Face Essence Cream. This lightweight, collagen-infused daily moisturizer deeply nourishes the skin to smooth fine lines, restore elasticity, and leave your face with a soft, youthful glow.</p>', '<p>Give your skin the daily care it deserves with the Glow Girl Collagen Face Essence Cream (50ml), a rich yet fast-absorbing formula designed to revitalize dull, tired skin. Infused with collagen essence, this cream locks in moisture without feeling greasy, helping to improve skin firmness and smooth uneven texture for a radiant complexion.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Deep Hydration:</strong> Replenishes moisture to keep skin soft, supple, and plump all day.</li><li><strong>Anti-Aging &amp; Firming:</strong> Boosts skin elasticity to reduce the appearance of fine lines and wrinkles.</li><li><strong>Brightening Glow:</strong> Revitalizes tired-looking skin for a brighter, more even complexion.</li><li><strong>Gentle Formula:</strong> Suitable for daily facial care across normal, dry, and sensitive skin types.</li></ul>', 0, '2026-12-11 08:30:31', '2026-12-15 10:20:25', '[]', 0),
-(64, 'Glowmol Brightening Face Cream (50gm)', 'glowmol-brightening-face-cream-50gm', 2, 20, NULL, 'GGS-00111002', 3800.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978121-whatsapp-image-2026-12-10-at-113959.jpeg', '<p>Achieve a radiant, even complexion with the Glowmol Brightening Face Cream. Formulated to deeply nourish and moisturize, this daily cream helps fade dark spots, brighten dull or yellowish skin tones, and leave your skin glowing and protected.</p>', '<p>Revitalize your daily skincare routine with the Glowmol Brightening Face Cream (50gm), specifically crafted to target dullness, uneven tone, and dark spots. Its rich, nourishing formula absorbs smoothly into the skin to lock in moisture while working to brighten yellowish skin tones for a clearer, healthier-looking glow.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Brightens Skin Tone:</strong> Helps lift dullness and enhance natural radiance for a vibrant look.</li><li><strong>Evens Skin Complexion:</strong> Balances uneven skin tones for a smoother, more uniform appearance.</li><li><strong>Reduces Dark Spots:</strong> Targets discoloration and blemishes to reveal clearer skin.</li><li><strong>Deeply Nourishes &amp; Protects:</strong> Locks in essential hydration to keep skin soft, moisturized, and shielded against dryness.</li></ul>', 0, '2026-12-11 08:30:31', '2026-12-15 10:20:25', '[]', 0),
-(65, '+WIX+ Pure Essences Cream (50g / 1.76 fl. oz.)', 'wix-pure-essences-cream-50g-176-fl-oz', 3, 20, NULL, 'GGS-00111003', 3800.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978139-whatsapp-image-2026-12-10-at-114140.jpeg', '<p>Renew and brighten your complexion overnight with the +WIX+ Pure Essences Cream. Formulated for all skin types, this deeply hydrating nightly facial cream clears stubborn dark spots, smooths rough texture, and leaves your skin soft, supple, and glowing.</p>', '<p>Transform dull, uneven skin while you sleep with the +WIX+ Pure Essences Cream (50g), a rich, fast-absorbing nightly renewal treatment. Infused with pure essences, it targets stubborn blemishes, dark spots, and rough patches while forming a breathable moisture barrier that leaves your face looking smooth, elastic, and naturally radiant without feeling greasy.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Clears Dark Spots &amp; Blemishes:</strong> Fades stubborn dark marks, hyperpigmentation, and uneven discoloration.</li><li><strong>Deep Nighttime Hydration:</strong> Locks in lasting moisture to soften rough skin and strengthen the skin barrier.</li><li><strong>Smooths &amp; Firms:</strong> Supports skin elasticity to improve texture and minimize the look of fine lines.</li><li><strong>Non-Greasy Radiance:</strong> Revitalizes tired skin for a healthy, natural glow suitable for all skin types.</li></ul>', 0, '2026-12-11 08:30:31', '2026-12-15 10:20:25', '[]', 0),
-(66, 'Glass Skin Spring Oil Free Moisturizer | Divine Brightening (Niacinamide + Ceramide, 50g / 1.72 fl. oz.)', 'glass-skin-spring-oil-free-moisturizer-divine-brightening-niacinamide-ceramide-50g-172-fl-oz', 4, 20, NULL, 'GGS-00111004', 3500.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978167-whatsapp-image-2026-12-10-at-114416.jpeg', '<p>Achieve a luminous, dewy glow without the grease with the Glass Skin Spring Oil Free Moisturizer. Powered by Niacinamide and Ceramides, this lightweight daily moisturizer deeply hydrates, brightens uneven skin tone, and strengthens your skin barrier for a smooth, radiant finish.</p>', '<p>Give your skin weightless hydration and a healthy, translucent glow with the Glass Skin Spring Oil Free Moisturizer (50g). Formulated with Niacinamide and Ceramides, this fast-absorbing cream delivers essential moisture without clogging pores or leaving an oily residue, helping to fade dullness, refine skin texture, and reinforce your natural moisture barrier.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Oil-Free Hydration:</strong> Delivers lightweight, non-greasy moisture that keeps skin fresh and balanced all day.</li><li><strong>Divine Brightening:</strong> Infused with Niacinamide to visibly brighten dull skin, fade dark marks, and even out complexion.</li><li><strong>Barrier Strengthening:</strong> Enriched with Ceramides to lock in hydration and protect the skin barrier from dryness.</li><li><strong>Smooth Glass-Skin Finish:</strong> Refines uneven texture to leave skin looking plump, clear, and naturally luminous.</li></ul>', 0, '2026-12-11 08:30:31', '2026-12-15 10:20:25', '[]', 0),
-(67, 'Vivida Firming & Brightening Face Cream (Vitamin C + E + Ginger + Turmeric + Ginseng)', 'vivida-firming-brightening-face-cream-vitamin-c-e-ginger-turmeric-ginseng', 5, 20, NULL, 'GGS-00111005', 2500.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978196-whatsapp-image-2026-12-10-at-114926.jpeg', '<p>Firm, brighten, and revitalize your skin with the Vivida Firming &amp; Brightening Face Cream. Enriched with Vitamin C, Vitamin E, Ginger, Turmeric, and Ginseng, this nourishing daily cream boosts elasticity, fades dullness, and leaves your complexion smooth and radiant.</p>', '<p>Awaken tired, aging skin with the Vivida Firming &amp; Brightening Face Cream, a potent botanical and vitamin-rich formula designed to restore youthful firmness and glow. Combining antioxidant Vitamins C and E with natural extracts of Ginger, Turmeric, and Ginseng, it works to lift dullness, improve skin elasticity, and protect against environmental stressors.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Firms &amp; Tightens:</strong> Infused with Ginseng and Ginger to support skin elasticity and reduce sagging.</li><li><strong>Brightens Complexion:</strong> Powered by Vitamin C and Turmeric to fade dark spots and revive dull skin.</li><li><strong>Antioxidant Protection:</strong> Enriched with Vitamin E to nourish, soothe, and defend against daily skin damage.</li><li><strong>Smooth &amp; Hydrating:</strong> Absorbs cleanly to leave skin feeling soft, supple, and refreshed.</li></ul>', 0, '2026-12-11 08:30:31', '2026-12-15 10:20:25', '[]', 0),
-(68, 'Royal Secret Glow Intensive Glow Brightening Cream (50g)', 'royal-secret-glow-intensive-glow-brightening-cream-50g', 6, 20, NULL, 'GGS-00111006', 3800.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978236-whatsapp-image-2026-12-10-at-115133.jpeg', '<p>Unlock a luminous, youthful complexion with the Royal Secret Glow Intensive Glow Brightening Cream. Formulated to deeply hydrate and revitalize dull skin, this rich daily cream evens out skin tone and leaves your face with a soft, radiant glow.</p>', '<p>Treat your skin to intensive radiance with the Royal Secret Glow Intensive Glow Brightening Cream (50g). Crafted to restore vibrancy and smoothness, this silky moisturizing cream melts effortlessly into the skin to fade uneven tone, soften fine lines, and deliver lasting hydration for a healthy, youthful finish.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Intensive Brightening:</strong> Lifts dullness and enhances natural luminosity for a glowing complexion.</li><li><strong>Youthful Radiance:</strong> Nourishes and plumps skin to promote a smoother, younger-looking appearance.</li><li><strong>Evens Skin Tone:</strong> Helps balance discoloration and blotchiness for a uniform finish.</li><li><strong>Rich Daily Moisture:</strong> Locks in hydration to keep skin feeling velvety soft all day.</li></ul>', 0, '2026-12-11 08:30:31', '2026-12-15 10:20:25', '[]', 0),
-(69, 'Glow Plus Face Cream SPF 50 | For Glowing and Extra Whitening (50g)', 'glow-plus-face-cream-spf-50-for-glowing-and-extra-whitening-50g', 7, 20, NULL, 'GGS-00111007', 3800.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978273-whatsapp-image-2026-12-10-at-115146.jpeg', '<p>Brighten, smooth, and protect your skin in one step with the Glow Plus Face Cream SPF 50. Formulated to target acne, dark spots, melasma, and wrinkles, this multi-action cream promotes skin renewal while shielding your face from harmful UV rays.</p>', '<p>Give your skin complete daily care and sun defense with the Glow Plus Face Cream SPF 50 (50g). Designed to tackle stubborn pigmentation and signs of aging, its multi-benefit formula works to fade dark marks, calm redness, and support healthy cell renewal—all while providing high-level SPF 50 sun protection.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Clears Acne &amp; Dark Spots:</strong> Helps reduce breakouts, fade blemishes, and target stubborn melasma.</li><li><strong>High Sun Protection:</strong> Built-in SPF 50 shields skin against UV damage and prevents new dark spots from forming.</li><li><strong>Anti-Aging &amp; Anti-Wrinkle:</strong> Supports skin cell renewal to smooth fine lines and maintain firmness.</li><li><strong>Calms Redness:</strong> Soothes irritated skin while promoting a brighter, clearer complexion.</li></ul>', 0, '2026-12-11 08:30:31', '2026-12-15 10:20:25', '[]', 0),
-(70, 'Speed Glow Brightening Face Cream | For Glowing and Yellow Skin Tone', 'speed-glow-brightening-face-cream-for-glowing-and-yellow-skin-tone', 8, 20, NULL, 'GGS-00111008', 3800.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978310-whatsapp-image-2026-12-10-at-115201.jpeg', '<p>Refresh dull, yellowish skin tones fast with the Speed Glow Brightening Face Cream. Designed to brighten and balance your complexion, this nourishing daily moisturizer restores natural radiance and leaves skin looking clear, smooth, and healthy.</p>', '<p>Bring instant vitality back to tired-looking skin with the Speed Glow Brightening Face Cream. Specifically formulated to correct dull and yellowish skin tones, this smooth, fast-absorbing cream hydrates deeply while working to brighten discoloration and promote an even, luminous glow.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Corrects Yellow &amp; Dull Tones:</strong> Targets sallowness to reveal a fresher, brighter complexion.</li><li><strong>Fast Radiance Boost:</strong> Enhances skin clarity and natural glow with consistent daily use.</li><li><strong>Evens Complexion:</strong> Helps smooth out uneven patches and minor discoloration.</li><li><strong>Lightweight Hydration:</strong> Keeps skin soft, moisturized, and comfortable without heavy residue.</li></ul>', 0, '2026-12-11 08:30:31', '2026-12-15 10:20:25', '[]', 0),
-(71, 'DrLolo Lavenda Glow Cream (50g)', 'drlolo-lavenda-glow-cream-50g', 9, 20, NULL, 'GGS-00111009', 3800.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978340-whatsapp-image-2026-12-10-at-115212.jpeg', '<p>Target blemishes, freckles, and uneven pigmentation with the DrLolo Lavenda Glow Cream. Formulated to treat acne and fade melasma and dark spots, this daily restorative cream leaves your skin clearer, smoother, and naturally glowing.</p>', '<p>Achieve a clearer, more balanced complexion with the DrLolo Lavenda Glow Cream (50g). Specially formulated to address stubborn skin concerns, this targeted cream works to calm active acne while visibly fading freckles, melasma, and dark spots for a smooth, luminous finish.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Treats Acne:</strong> Helps clear breakouts and prevent new blemishes from forming.</li><li><strong>Anti-Melasma Action:</strong> Targets deep pigmentation and patchy discoloration for a more uniform tone.</li><li><strong>Fades Freckles &amp; Dark Spots:</strong> Lightens stubborn marks and sunspots to reveal brighter skin.</li><li><strong>Soothing Daily Care:</strong> Gently nourishes skin while restoring clarity and natural radiance.</li></ul>', 0, '2026-12-11 08:30:31', '2026-12-15 10:20:25', '[]', 0),
-(72, 'De Blanche Visible Whitening Cream (New Improved Formula, 50g / 1.7 oz.)', 'de-blanche-visible-whitening-cream-new-improved-formula-50g-17-oz', 10, 20, NULL, 'GGS-00111010', 3800.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978369-whatsapp-image-2026-12-10-at-115507.jpeg', '<p>Reveal a clearer, brighter, and younger-looking complexion with the De Blanche Visible Whitening Cream. Formulated to fade dark spots, dark circles, and fine lines, this daily cream refreshes and evens out your skin tone for a smooth, luminous glow.</p>', '<p>Restore clarity and radiance to your skin with the De Blanche Visible Whitening Cream (50g), crafted with a new and improved formula for visible results. Designed to target stubborn discoloration and signs of fatigue, it helps fade dark spots, under-eye dark circles, and wrinkles while leaving your skin feeling hydrated, fresh, and rejuvenated.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Fades Dark Spots &amp; Circles:</strong> Targets stubborn dark marks, hyperpigmentation, and under-eye dark circles.</li><li><strong>Visible Brightening:</strong> Evens out skin tone to reveal a clearer, more radiant complexion.</li><li><strong>Anti-Wrinkle Care:</strong> Helps smooth fine lines for a firmer, younger-looking appearance.</li><li><strong>Refreshing Hydration:</strong> Nourishes skin to leave it feeling soft, revitalized, and fresh all day.</li></ul>', 0, '2026-12-11 08:30:31', '2026-12-15 10:20:25', '[]', 0),
-(73, 'Nax Glow & Moisture SPF 50 Sunscreen Cream (50g)', 'nax-glow-moisture-spf-50-sunscreen-cream-50g', 11, 16, NULL, 'GGS-00111011', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978406-whatsapp-image-2026-12-10-at-120934.jpeg', '<p>Shield and hydrate your skin every day with the Nax Glow &amp; Moisture SPF 50 Sunscreen Cream. This lightweight, non-greasy formula blocks daily UV damage while keeping your skin soft, moisturized, and protected without feeling heavy.</p>', '<p>Keep your skin safe from sun damage and dryness with the Nax Glow &amp; Moisture SPF 50 Sunscreen Cream (50g). Built for comfortable everyday wear, its non-greasy texture absorbs cleanly into the skin to deliver high-level SPF 50 sun protection alongside lasting moisture for a healthy, natural glow.</p><p><strong>Key Benefits</strong></p><ul><li><strong>High SPF 50 Protection:</strong> Shields skin from daily UV rays to prevent sunburn and premature aging.</li><li><strong>Non-Greasy Formula:</strong> Absorbs smoothly without leaving a heavy, sticky, or oily residue.</li><li><strong>Glow &amp; Moisture:</strong> Locks in hydration to leave skin feeling soft, supple, and refreshed.</li><li><strong>Everyday Defense:</strong> Protects the skin barrier against harsh sun exposure and environmental stress.</li></ul>', 0, '2026-12-11 08:30:31', '2026-12-11 12:35:47', '[]', 0),
-(74, 'Royal Secret Tinted Sunscreen SPF 50+ PA+++ (with Niacinamide & Vitamin E, 50ml)', 'royal-secret-tinted-sunscreen-spf-50-pa-with-niacinamide-vitamin-e-50ml', 6, 16, NULL, 'GGS-00111012', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978439-whatsapp-image-2026-12-10-at-120946.jpeg', '<p>Protect and perfect your skin in one step with the Royal Secret Tinted Sunscreen SPF 50+. Enriched with Niacinamide and Vitamin E, this paraben-free, broad-spectrum tinted sunscreen shields against UVA/UVB rays while blending smoothly to even out your complexion.</p>', '<p>Simplify your morning routine with the Royal Secret Tinted Sunscreen SPF 50+ (50ml), a skin-loving sun shield designed for all skin types. Offering broad-spectrum UVA+UVB and PA+++ protection, its lightweight tinted formula evens out skin tone while Niacinamide and Vitamin E work to brighten, nourish, and defend your skin without parabens.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Broad-Spectrum SPF 50+ PA+++:</strong> Delivers strong daily defense against both UVA and UVB rays.</li><li><strong>Natural Tinted Coverage:</strong> Blends seamlessly to blur imperfections and even out skin tone.</li><li><strong>Niacinamide &amp; Vitamin E:</strong> Brightens dullness, supports the skin barrier, and provides antioxidant care.</li><li><strong>Paraben-Free &amp; Gentle:</strong> Clean, lightweight formula suitable for all skin types.</li></ul>', 0, '2026-12-11 08:30:31', '2026-12-11 12:35:47', '[]', 0),
-(75, 'La Purrona Sun Protection SPF 50+ PA++++ | High UV Protection All-Day Sun Shield (50ml)', 'la-purrona-sun-protection-spf-50-pa-high-uv-protection-all-day-sun-shield-50ml', 12, 16, NULL, 'GGS-00111013', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978478-whatsapp-image-2026-12-10-at-121031.jpeg', '<p>Enjoy reliable, all-day sun defense with La Purrona Sun Protection SPF 50+ PA++++. Suitable for all skin types, this high-protection sunscreen shields your skin against intense UVA and UVB rays to prevent sun damage and keep your complexion healthy.</p>', '<p>Step into the sun with confidence using La Purrona Sun Protection SPF 50+ PA++++ (50ml), an all-day sun shield engineered for high-performance UV defense. Formulated to suit all skin types, it provides maximum protection against sunburn, tanning, and sun-induced aging while keeping skin comfortable throughout the day.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Maximum UV Defense:</strong> Rated SPF 50+ and PA++++ for superior protection against UVA and UVB rays.</li><li><strong>All-Day Sun Shield:</strong> Long-lasting formula helps prevent sunspots, sunburn, and premature skin aging.</li><li><strong>Suitable for All Skin Types:</strong> Gentle, well-balanced wear designed for daily facial and outdoor protection.</li><li><strong>Smooth Application:</strong> Glides on comfortably without clogging pores or feeling heavy.</li></ul>', 0, '2026-12-11 08:30:31', '2026-12-11 12:35:47', '[]', 0),
-(76, 'Glowmol SPF 50+ Gel PA+++ | Broad-Spectrum Sunscreen (50g / 1.7 oz.)', 'glowmol-spf-50-gel-pa-broad-spectrum-sunscreen-50g-17-oz', 2, 16, NULL, 'GGS-00111014', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978506-whatsapp-image-2026-12-10-at-121429.jpeg', '<p>Stay protected even in heat and humidity with the Glowmol SPF 50+ Gel PA+++. Formulated with Micronized Zinc Oxide, this lightweight, non-greasy gel sunscreen resists sweat while delivering broad-spectrum UVA &amp; UVB protection for all skin types.</p>', '<p>Beat the heat without sacrificing sun protection using the Glowmol SPF 50+ Gel PA+++ (50g). Powered by Micronized Zinc Oxide, Avobenzone, and Sulisobenzone, this fast-absorbing gel is specially crafted to hold up in humid weather and during excessive sweating—leaving a breathable, non-greasy finish across all skin types.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Sweat &amp; Humidity Resistant:</strong> Ideal for hot, humid weather and active days with excessive sweating.</li><li><strong>Broad-Spectrum SPF 50+ PA+++:</strong> Combines Micronized Zinc Oxide with UV filters to block both UVA and UVB rays.</li><li><strong>Lightweight Gel Texture:</strong> Absorbs rapidly with zero greasiness, stickiness, or heavy white cast.</li><li><strong>For All Skin Types:</strong> Breathable, pore-friendly formula comfortable for oily, combination, and dry skin.</li></ul>', 1, '2026-12-11 08:30:31', '2026-12-11 12:35:47', '[]', 0),
-(77, 'Vivida Sunscreen Spray SPF 50+ PA+++ | Brighten Skin (100ml / 3.52 fl. oz.)', 'vivida-sunscreen-spray-spf-50-pa-brighten-skin-100ml-352-fl-oz', 5, 16, NULL, 'GGS-00111015', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978647-whatsapp-image-2026-12-10-at-124951.jpeg', '<p>Refresh, brighten, and protect your skin on the go with the Vivida Sunscreen Spray SPF 50+. Designed in a compact, portable spray bottle, this lightweight mist delivers high-level sun defense while boosting skin radiance anywhere, anytime.</p>', '<p>Make sun protection effortless throughout the day with the Vivida Sunscreen Spray SPF 50+ PA+++ (100ml). Packaged in a travel-friendly spray bottle for easy, mess-free application, this fine mist shields your skin from harsh UV rays while helping to brighten your complexion without ruining makeup or leaving a heavy residue.</p><p><strong>Key Benefits</strong></p><ul><li><strong>High SPF 50+ PA+++ Protection:</strong> Guards skin against daily UV rays to prevent sunburn and sun damage.</li><li><strong>Brightens Skin:</strong> Enhances natural radiance for a fresh, luminous complexion.</li><li><strong>Compact &amp; Portable:</strong> Convenient spray format fits easily in your bag for quick, mess-free reapplication on the go.</li><li><strong>Lightweight Mist:</strong> Absorbs quickly without feeling sticky, greasy, or heavy on the skin.</li></ul>', 0, '2026-12-11 08:30:31', '2026-12-11 12:35:47', '[]', 0),
-(78, 'Nax Glow & Moisture Sunscreen Stick SPF 50 (20g)', 'nax-glow-moisture-sunscreen-stick-spf-50-20g', 11, 16, NULL, 'GGS-00111016', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978597-whatsapp-image-2026-12-10-at-122143.jpeg', '<p>Swipe on effortless UV protection and hydration with the Nax Glow &amp; Moisture Sunscreen Stick SPF 50. This portable, mess-free sun stick glides smoothly onto the skin to block harmful UV rays while locking in moisture for a healthy, natural glow.</p>', '<p>Keep your skin protected and hydrated wherever you go with the Nax Glow &amp; Moisture Sunscreen Stick SPF 50 (20g). Designed for zero-mess, hands-free application, this smooth-gliding stick forms an invisible shield against daily UV exposure while moisturizing dry areas to leave skin soft, comfortable, and radiant.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Mess-Free Stick Application:</strong> Glides easily onto the face and body without getting your hands sticky.</li><li><strong>SPF 50 UV Protection:</strong> Shields skin from harmful sun exposure to help prevent sunburn and premature aging.</li><li><strong>Moisturizes &amp; Glows:</strong> Hydrates dry skin while leaving a smooth, healthy-looking glow.</li><li><strong>Pocket-Sized Convenience:</strong> Compact 20g twist-up tube makes reapplying sunscreen effortless anywhere.</li></ul>', 0, '2026-12-11 08:30:31', '2026-12-11 12:35:47', '[]', 0),
-(79, '+WIX+ The Super Sunscreen | Multi-Defense UV Protector SPF 50+ PA++++ (60g / 2.1 fl. oz.)', 'wix-the-super-sunscreen-multi-defense-uv-protector-spf-50-pa-60g-21-fl-oz', 3, 16, NULL, 'GGS-00111017', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978621-whatsapp-image-2026-12-10-at-122322.jpeg', '<p>Defend your skin against intense sun exposure with +WIX+ The Super Sunscreen SPF 50+ PA++++. This broad-spectrum, multi-defense UV protector delivers maximum UVA and UVB coverage to shield your complexion from sunburn, dark spots, and premature aging.</p>', '<p>Give your skin powerhouse daily defense with +WIX+ The Super Sunscreen (60g), a broad-spectrum multi-defense UV protector built for reliable sun care. Rated SPF 50+ and PA++++, its smooth, comfortable formula blocks both burning UVB rays and aging UVA rays to keep your skin protected, calm, and healthy under the sun.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Broad-Spectrum SPF 50+ PA++++:</strong> Provides maximum-level defense against both UVA and UVB rays.</li><li><strong>Multi-Defense UV Protection:</strong> Helps prevent sunburn, sun-induced dark spots, and premature skin aging.</li><li><strong>Smooth Everyday Wear:</strong> Spreads evenly across the skin without feeling heavy or greasy.</li><li><strong>Generous 60g Size:</strong> Ideal for daily facial and neck sun protection.</li></ul>', 0, '2026-12-11 08:30:31', '2026-12-11 12:35:47', '[]', 0),
-(80, 'RYN Essence Perfect Sunscreen SPF 50 | UVA/UVB High Protection (50ml / 1.70 oz.)', 'ryn-essence-perfect-sunscreen-spf-50-uvauvb-high-protection-50ml-170-oz', 13, 16, NULL, 'GGS-00111018', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978690-whatsapp-image-2026-12-10-at-125043.jpeg', '<p>Calm, hydrate, and shield your skin daily with the RYN Essence Perfect Sunscreen SPF 50. Offering high UVA/UVB protection, this soothing and moisturizing sunscreen defends against sun damage while keeping your skin soft, comfortable, and balanced.</p>', '<p>Protect and pamper your skin in a single step with the RYN Essence Perfect Sunscreen SPF 50 (50ml). Formulated to deliver high-level UVA and UVB defense alongside soothing hydration, this gentle daily sunscreen helps prevent sun irritation and dryness while leaving your complexion smooth and refreshed.</p><p><strong>Key Benefits</strong></p><ul><li><strong>High UVA/UVB Protection:</strong> Rated SPF 50 to guard skin against sunburn and daily UV damage.</li><li><strong>Soothing Formula:</strong> Calms sun-stressed skin to keep your complexion comfortable outdoors.</li><li><strong>Deeply Moisturizing:</strong> Replenishes hydration to prevent dryness and flakiness under the sun.</li><li><strong>Gentle Daily Care:</strong> Lightweight texture suitable for comfortable everyday wear.</li></ul>', 0, '2026-12-11 08:30:31', '2026-12-11 12:35:47', '[]', 0),
-(81, 'Glass Skin Spring Pigment Control Sunscreen SPF 50+ PA++++ (100ml)', 'glass-skin-spring-pigment-control-sunscreen-spf-50-pa-100ml', 4, 16, NULL, 'GGS-00111019', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978717-whatsapp-image-2026-12-10-at-130044.jpeg', '<p>Prevent dark spots and achieve a radiant, invisible finish with the Glass Skin Spring Pigment Control Sunscreen SPF 50+ PA++++. Infused with antioxidants, this hydrating daily sunscreen protects against UVA/UVB rays with zero white cast for a smooth glass-skin glow.</p>', '<p>Shield your skin from sun-induced pigmentation while maintaining a luminous, natural look with the Glass Skin Spring Pigment Control Sunscreen SPF 50+ PA++++ (100ml). Formulated with anti-aging antioxidants and hydrating ingredients, it blends seamlessly into all skin tones with an invisible, no-white-cast finish that leaves skin plump, protected, and radiant.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Dark Spot &amp; Pigment Control:</strong> High SPF 50+ PA++++ defense helps prevent sunspots, melasma, and uneven darkening.</li><li><strong>Invisible Finish (No White Cast):</strong> Blends cleanly into all skin tones without leaving chalky residue.</li><li><strong>Hydrates &amp; Moisturizes:</strong> Locks in moisture to create a smooth, dewy glass-skin complexion.</li><li><strong>Anti-Aging &amp; Antioxidants:</strong> Protects skin against free radicals and premature sun-induced aging.</li></ul>', 0, '2026-12-11 08:30:31', '2026-12-11 12:35:47', '[]', 0),
-(82, 'Vivida Chamomile Beauty Soap | Firming & Brightening (120g)', 'vivida-chamomile-beauty-soap-firming-brightening-120g', 5, 13, NULL, 'GGS-00111020', 1499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978749-whatsapp-image-2026-12-10-at-131248.jpeg', '<p>Cleanse, soothe, and brighten your skin with the Vivida Chamomile Beauty Soap. Infused with calming chamomile extracts, this gentle daily cleansing bar helps firm skin texture, lift dullness, and leave your complexion feeling soft, fresh, and radiant.</p>', '<p>Elevate your daily cleansing routine with the Vivida Chamomile Beauty Soap (120g), crafted to purify while keeping skin calm and hydrated. Enriched with soothing chamomile, its rich lather gently washes away dirt and excess oil while supporting firmer, brighter, and more even-toned skin without stripping natural moisture.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Calms &amp; Soothes:</strong> Infused with chamomile extract to comfort sensitive or irritated skin.</li><li><strong>Firming &amp; Brightening:</strong> Helps tone skin texture and revive dull complexions for a healthy glow.</li><li><strong>Gentle Daily Cleansing:</strong> Removes impurities cleanly without leaving skin tight or dry.</li><li><strong>Soft, Smooth Finish:</strong> Leaves face and body feeling refreshed, balanced, and velvety soft.</li></ul>', 0, '2026-12-11 08:30:31', '2026-12-11 12:35:47', '[]', 0),
-(83, 'Vivida Extra Glow Soap | Honey + Milk', 'vivida-extra-glow-soap-honey-milk', 5, 13, NULL, 'GGS-00111021', 1499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978771-whatsapp-image-2026-12-10-at-132159.jpeg', '<p>Nourish and illuminate your skin every wash with the Vivida Extra Glow Soap (Honey + Milk). Blended with moisturizing honey and creamy milk extracts, this rich bar gently cleanses, softens rough texture, and boosts natural radiance for a healthy, supple glow.</p>', '<p>Treat your skin to deep nourishment and luminosity with the Vivida Extra Glow Soap. Combining the natural humectant power of honey with soothing milk proteins, this creamy cleansing bar melts away impurities while locking in moisture to leave dry, dull skin feeling silky smooth and visibly brighter.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Extra Glow Radiance:</strong> Lifts dullness to reveal a brighter, more luminous complexion.</li><li><strong>Deep Honey &amp; Milk Hydration:</strong> Replenishes lost moisture and softens dry, rough skin patches.</li><li><strong>Gentle Exfoliation &amp; Renewal:</strong> Milk extracts help smooth uneven texture for a refined finish.</li><li><strong>Creamy, Nourishing Lather:</strong> Cleanses thoroughly while keeping skin barrier soft and conditioned.</li></ul>', 0, '2026-12-11 08:30:31', '2026-12-11 12:35:47', '[]', 0),
-(84, 'Original Saffron Soap', 'original-saffron-soap', NULL, 13, NULL, 'GGS-00111022', 1499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978803-whatsapp-image-2026-12-10-at-135344.jpeg', '<p>Brighten your complexion and fade dark marks naturally with the Original Saffron Soap. Enriched with pure saffron extracts, this revitalizing beauty bar helps even out skin tone, clear blemishes, and restore a warm, healthy glow.</p>', '<p>Experience timeless herbal skincare with the Original Saffron Soap, formulated to rejuvenate tired, uneven skin. Packed with antioxidant-rich saffron extracts, this gentle cleansing bar works to fade stubborn dark spots, refine pores, and enhance skin clarity—leaving your face and body radiant and refreshed.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Natural Skin Brightening:</strong> Infused with saffron to revive dull skin and boost natural luminosity.</li><li><strong>Fades Dark Spots &amp; Blemishes:</strong> Targets uneven pigmentation, acne marks, and sun discoloration.</li><li><strong>Antioxidant Protection:</strong> Helps defend skin against environmental stressors and premature dullness.</li><li><strong>Daily Face &amp; Body Care:</strong> Produces a rich, soothing lather suitable for everyday cleansing.</li></ul>', 0, '2026-12-11 08:30:31', '2026-12-11 12:35:47', '[]', 0),
-(85, 'Pearl Essence Soap | Skin Silk, Whitening and Nourish Series', 'pearl-essence-soap-skin-silk-whitening-and-nourish-series', NULL, 13, NULL, 'GGS-00111023', 1499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978833-whatsapp-image-2026-12-10-at-141057.jpeg', '<p>Achieve silky-smooth, luminous skin with the Pearl Essence Soap. Formulated with nourishing pearl extracts, this brightening cleansing bar gently polishes away dullness, deeply hydrates, and leaves your skin soft, even-toned, and radiant.</p>', '<p>Pamper your skin with the Pearl Essence Soap from the Skin Silk, Whitening and Nourish Series. Infused with mineral-rich pearl essence, this moisturizing bar creates a luxurious lather that cleanses impurities while helping to brighten uneven skin tone and leave your complexion feeling remarkably smooth and hydrated.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Brightening Pearl Essence:</strong> Enhances skin clarity and promotes a luminous, even complexion.</li><li><strong>Silky-Smooth Texture:</strong> Gently conditions skin to leave it feeling soft, supple, and refined.</li><li><strong>Deeply Nourishing:</strong> Helps maintain moisture balance so skin never feels dry after washing.</li><li><strong>Gentle Everyday Formula:</strong> Suitable for daily use on both the face and body.</li></ul>', 0, '2026-12-11 08:30:31', '2026-12-11 12:35:47', '[]', 0),
+(62, 'Smooth Collagen Diamond Brightening Soap (with Collagen & Natural Extracts)', 'smooth-collagen-diamond-brightening-soap-with-collagen-natural-extracts', NULL, 13, NULL, 'GGS-00111000', 1499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 99, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796977990-whatsapp-image-2026-12-10-at-134950.jpeg', '<p>Reveal your natural glow with the Smooth Collagen Diamond Brightening Soap, a handcrafted, plant-based cleansing bar formulated for both the face and body. Infused with collagen and natural botanical extracts, this gentle daily soap deeply cleanses, moisturizes, and nourishes the skin to leave it feeling soft, refreshed, and luminous.</p>', '<p>Reveal your natural glow with the Smooth Collagen Diamond Brightening Soap, a handcrafted, plant-based cleansing bar formulated for both the face and body. Infused with collagen and natural botanical extracts, this gentle daily soap deeply cleanses, moisturizes, and nourishes the skin to leave it feeling soft, refreshed, and luminous.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Anti-Acne Care:</strong> Helps clear existing acne and prevents future breakouts.</li><li><strong>Targets Dark Spots:</strong> Fades dark marks, discoloration, and uneven skin tone for a balanced complexion.</li><li><strong>Glass Skin Radiance:</strong> Brightens and smoothens skin texture to deliver a healthy, glowing finish.</li><li><strong>Gentle &amp; Hydrating:</strong> Made with pure plant extracts that moisturize while cleansing, making it safe for daily use on the face and body.</li></ul>', 3, '2026-12-11 08:30:31', '2026-12-17 13:27:41', '[]', 0),
+(63, 'Glow Girl Collagen Face Essence Cream (50ml)', 'glow-girl-collagen-face-essence-cream-50ml', 1, 20, NULL, 'GGS-00111001', 3799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978059-whatsapp-image-2026-12-10-at-113942.jpeg', '<p>Hydrate, firm, and brighten your complexion with the Glow Girl Collagen Face Essence Cream. This lightweight, collagen-infused daily moisturizer deeply nourishes the skin to smooth fine lines, restore elasticity, and leave your face with a soft, youthful glow.</p>', '<p>Give your skin the daily care it deserves with the Glow Girl Collagen Face Essence Cream (50ml), a rich yet fast-absorbing formula designed to revitalize dull, tired skin. Infused with collagen essence, this cream locks in moisture without feeling greasy, helping to improve skin firmness and smooth uneven texture for a radiant complexion.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Deep Hydration:</strong> Replenishes moisture to keep skin soft, supple, and plump all day.</li><li><strong>Anti-Aging &amp; Firming:</strong> Boosts skin elasticity to reduce the appearance of fine lines and wrinkles.</li><li><strong>Brightening Glow:</strong> Revitalizes tired-looking skin for a brighter, more even complexion.</li><li><strong>Gentle Formula:</strong> Suitable for daily facial care across normal, dry, and sensitive skin types.</li></ul>', 4, '2026-12-11 08:30:31', '2026-12-18 07:12:05', '[]', 0),
+(64, 'Glowmol Brightening Face Cream (50gm)', 'glowmol-brightening-face-cream-50gm', 2, 20, NULL, 'GGS-00111002', 3799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978121-whatsapp-image-2026-12-10-at-113959.jpeg', '<p>Achieve a radiant, even complexion with the Glowmol Brightening Face Cream. Formulated to deeply nourish and moisturize, this daily cream helps fade dark spots, brighten dull or yellowish skin tones, and leave your skin glowing and protected.</p>', '<p>Revitalize your daily skincare routine with the Glowmol Brightening Face Cream (50gm), specifically crafted to target dullness, uneven tone, and dark spots. Its rich, nourishing formula absorbs smoothly into the skin to lock in moisture while working to brighten yellowish skin tones for a clearer, healthier-looking glow.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Brightens Skin Tone:</strong> Helps lift dullness and enhance natural radiance for a vibrant look.</li><li><strong>Evens Skin Complexion:</strong> Balances uneven skin tones for a smoother, more uniform appearance.</li><li><strong>Reduces Dark Spots:</strong> Targets discoloration and blemishes to reveal clearer skin.</li><li><strong>Deeply Nourishes &amp; Protects:</strong> Locks in essential hydration to keep skin soft, moisturized, and shielded against dryness.</li></ul>', 0, '2026-12-11 08:30:31', '2026-12-18 07:12:05', '[]', 0),
+(65, '+WIX+ Pure Essences Cream (50g / 1.76 fl. oz.)', 'wix-pure-essences-cream-50g-176-fl-oz', 3, 20, NULL, 'GGS-00111003', 3799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978139-whatsapp-image-2026-12-10-at-114140.jpeg', '<p>Renew and brighten your complexion overnight with the +WIX+ Pure Essences Cream. Formulated for all skin types, this deeply hydrating nightly facial cream clears stubborn dark spots, smooths rough texture, and leaves your skin soft, supple, and glowing.</p>', '<p>Transform dull, uneven skin while you sleep with the +WIX+ Pure Essences Cream (50g), a rich, fast-absorbing nightly renewal treatment. Infused with pure essences, it targets stubborn blemishes, dark spots, and rough patches while forming a breathable moisture barrier that leaves your face looking smooth, elastic, and naturally radiant without feeling greasy.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Clears Dark Spots &amp; Blemishes:</strong> Fades stubborn dark marks, hyperpigmentation, and uneven discoloration.</li><li><strong>Deep Nighttime Hydration:</strong> Locks in lasting moisture to soften rough skin and strengthen the skin barrier.</li><li><strong>Smooths &amp; Firms:</strong> Supports skin elasticity to improve texture and minimize the look of fine lines.</li><li><strong>Non-Greasy Radiance:</strong> Revitalizes tired skin for a healthy, natural glow suitable for all skin types.</li></ul>', 1, '2026-12-11 08:30:31', '2026-12-18 07:12:05', '[]', 0),
+(66, 'Glass Skin Spring Oil Free Moisturizer | Divine Brightening (Niacinamide + Ceramide, 50g / 1.72 fl. oz.)', 'glass-skin-spring-oil-free-moisturizer-divine-brightening-niacinamide-ceramide-50g-172-fl-oz', 4, 20, NULL, 'GGS-00111004', 3799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978167-whatsapp-image-2026-12-10-at-114416.jpeg', '<p>Achieve a luminous, dewy glow without the grease with the Glass Skin Spring Oil Free Moisturizer. Powered by Niacinamide and Ceramides, this lightweight daily moisturizer deeply hydrates, brightens uneven skin tone, and strengthens your skin barrier for a smooth, radiant finish.</p>', '<p>Give your skin weightless hydration and a healthy, translucent glow with the Glass Skin Spring Oil Free Moisturizer (50g). Formulated with Niacinamide and Ceramides, this fast-absorbing cream delivers essential moisture without clogging pores or leaving an oily residue, helping to fade dullness, refine skin texture, and reinforce your natural moisture barrier.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Oil-Free Hydration:</strong> Delivers lightweight, non-greasy moisture that keeps skin fresh and balanced all day.</li><li><strong>Divine Brightening:</strong> Infused with Niacinamide to visibly brighten dull skin, fade dark marks, and even out complexion.</li><li><strong>Barrier Strengthening:</strong> Enriched with Ceramides to lock in hydration and protect the skin barrier from dryness.</li><li><strong>Smooth Glass-Skin Finish:</strong> Refines uneven texture to leave skin looking plump, clear, and naturally luminous.</li></ul>', 1, '2026-12-11 08:30:31', '2026-12-18 07:12:05', '[]', 0),
+(67, 'Vivida Firming & Brightening Face Cream (Vitamin C + E + Ginger + Turmeric + Ginseng)', 'vivida-firming-brightening-face-cream-vitamin-c-e-ginger-turmeric-ginseng', 5, 20, NULL, 'GGS-00111005', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978196-whatsapp-image-2026-12-10-at-114926.jpeg', '<p>Firm, brighten, and revitalize your skin with the Vivida Firming &amp; Brightening Face Cream. Enriched with Vitamin C, Vitamin E, Ginger, Turmeric, and Ginseng, this nourishing daily cream boosts elasticity, fades dullness, and leaves your complexion smooth and radiant.</p>', '<p>Awaken tired, aging skin with the Vivida Firming &amp; Brightening Face Cream, a potent botanical and vitamin-rich formula designed to restore youthful firmness and glow. Combining antioxidant Vitamins C and E with natural extracts of Ginger, Turmeric, and Ginseng, it works to lift dullness, improve skin elasticity, and protect against environmental stressors.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Firms &amp; Tightens:</strong> Infused with Ginseng and Ginger to support skin elasticity and reduce sagging.</li><li><strong>Brightens Complexion:</strong> Powered by Vitamin C and Turmeric to fade dark spots and revive dull skin.</li><li><strong>Antioxidant Protection:</strong> Enriched with Vitamin E to nourish, soothe, and defend against daily skin damage.</li><li><strong>Smooth &amp; Hydrating:</strong> Absorbs cleanly to leave skin feeling soft, supple, and refreshed.</li></ul>', 2, '2026-12-11 08:30:31', '2026-12-18 07:12:05', '[]', 0),
+(68, 'Royal Secret Glow Intensive Glow Brightening Cream (50g)', 'royal-secret-glow-intensive-glow-brightening-cream-50g', 6, 20, NULL, 'GGS-00111006', 3799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978236-whatsapp-image-2026-12-10-at-115133.jpeg', '<p>Unlock a luminous, youthful complexion with the Royal Secret Glow Intensive Glow Brightening Cream. Formulated to deeply hydrate and revitalize dull skin, this rich daily cream evens out skin tone and leaves your face with a soft, radiant glow.</p>', '<p>Treat your skin to intensive radiance with the Royal Secret Glow Intensive Glow Brightening Cream (50g). Crafted to restore vibrancy and smoothness, this silky moisturizing cream melts effortlessly into the skin to fade uneven tone, soften fine lines, and deliver lasting hydration for a healthy, youthful finish.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Intensive Brightening:</strong> Lifts dullness and enhances natural luminosity for a glowing complexion.</li><li><strong>Youthful Radiance:</strong> Nourishes and plumps skin to promote a smoother, younger-looking appearance.</li><li><strong>Evens Skin Tone:</strong> Helps balance discoloration and blotchiness for a uniform finish.</li><li><strong>Rich Daily Moisture:</strong> Locks in hydration to keep skin feeling velvety soft all day.</li></ul>', 1, '2026-12-11 08:30:31', '2026-12-18 07:12:05', '[]', 0),
+(69, 'Glow Plus Face Cream SPF 50 | For Glowing and Extra Whitening (50g)', 'glow-plus-face-cream-spf-50-for-glowing-and-extra-whitening-50g', 7, 20, NULL, 'GGS-00111007', 3799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978273-whatsapp-image-2026-12-10-at-115146.jpeg', '<p>Brighten, smooth, and protect your skin in one step with the Glow Plus Face Cream SPF 50. Formulated to target acne, dark spots, melasma, and wrinkles, this multi-action cream promotes skin renewal while shielding your face from harmful UV rays.</p>', '<p>Give your skin complete daily care and sun defense with the Glow Plus Face Cream SPF 50 (50g). Designed to tackle stubborn pigmentation and signs of aging, its multi-benefit formula works to fade dark marks, calm redness, and support healthy cell renewal—all while providing high-level SPF 50 sun protection.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Clears Acne &amp; Dark Spots:</strong> Helps reduce breakouts, fade blemishes, and target stubborn melasma.</li><li><strong>High Sun Protection:</strong> Built-in SPF 50 shields skin against UV damage and prevents new dark spots from forming.</li><li><strong>Anti-Aging &amp; Anti-Wrinkle:</strong> Supports skin cell renewal to smooth fine lines and maintain firmness.</li><li><strong>Calms Redness:</strong> Soothes irritated skin while promoting a brighter, clearer complexion.</li></ul>', 4, '2026-12-11 08:30:31', '2026-12-18 07:12:05', '[]', 0),
+(70, 'Speed Glow Brightening Face Cream | For Glowing and Yellow Skin Tone', 'speed-glow-brightening-face-cream-for-glowing-and-yellow-skin-tone', 8, 20, NULL, 'GGS-00111008', 3999.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978310-whatsapp-image-2026-12-10-at-115201.jpeg', '<p>Refresh dull, yellowish skin tones fast with the Speed Glow Brightening Face Cream. Designed to brighten and balance your complexion, this nourishing daily moisturizer restores natural radiance and leaves skin looking clear, smooth, and healthy.</p>', '<p>Bring instant vitality back to tired-looking skin with the Speed Glow Brightening Face Cream. Specifically formulated to correct dull and yellowish skin tones, this smooth, fast-absorbing cream hydrates deeply while working to brighten discoloration and promote an even, luminous glow.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Corrects Yellow &amp; Dull Tones:</strong> Targets sallowness to reveal a fresher, brighter complexion.</li><li><strong>Fast Radiance Boost:</strong> Enhances skin clarity and natural glow with consistent daily use.</li><li><strong>Evens Complexion:</strong> Helps smooth out uneven patches and minor discoloration.</li><li><strong>Lightweight Hydration:</strong> Keeps skin soft, moisturized, and comfortable without heavy residue.</li></ul>', 4, '2026-12-11 08:30:31', '2026-12-18 07:12:05', '[]', 0),
+(71, 'DrLolo Lavenda Glow Cream (50g)', 'drlolo-lavenda-glow-cream-50g', 9, 20, NULL, 'GGS-00111009', 3799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978340-whatsapp-image-2026-12-10-at-115212.jpeg', '<p>Target blemishes, freckles, and uneven pigmentation with the DrLolo Lavenda Glow Cream. Formulated to treat acne and fade melasma and dark spots, this daily restorative cream leaves your skin clearer, smoother, and naturally glowing.</p>', '<p>Achieve a clearer, more balanced complexion with the DrLolo Lavenda Glow Cream (50g). Specially formulated to address stubborn skin concerns, this targeted cream works to calm active acne while visibly fading freckles, melasma, and dark spots for a smooth, luminous finish.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Treats Acne:</strong> Helps clear breakouts and prevent new blemishes from forming.</li><li><strong>Anti-Melasma Action:</strong> Targets deep pigmentation and patchy discoloration for a more uniform tone.</li><li><strong>Fades Freckles &amp; Dark Spots:</strong> Lightens stubborn marks and sunspots to reveal brighter skin.</li><li><strong>Soothing Daily Care:</strong> Gently nourishes skin while restoring clarity and natural radiance.</li></ul>', 1, '2026-12-11 08:30:31', '2026-12-18 07:12:05', '[]', 0),
+(72, 'De Blanche Visible Whitening Cream (New Improved Formula, 50g / 1.7 oz.)', 'de-blanche-visible-whitening-cream-new-improved-formula-50g-17-oz', 10, 20, NULL, 'GGS-00111010', 3799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978369-whatsapp-image-2026-12-10-at-115507.jpeg', '<p>Reveal a clearer, brighter, and younger-looking complexion with the De Blanche Visible Whitening Cream. Formulated to fade dark spots, dark circles, and fine lines, this daily cream refreshes and evens out your skin tone for a smooth, luminous glow.</p>', '<p>Restore clarity and radiance to your skin with the De Blanche Visible Whitening Cream (50g), crafted with a new and improved formula for visible results. Designed to target stubborn discoloration and signs of fatigue, it helps fade dark spots, under-eye dark circles, and wrinkles while leaving your skin feeling hydrated, fresh, and rejuvenated.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Fades Dark Spots &amp; Circles:</strong> Targets stubborn dark marks, hyperpigmentation, and under-eye dark circles.</li><li><strong>Visible Brightening:</strong> Evens out skin tone to reveal a clearer, more radiant complexion.</li><li><strong>Anti-Wrinkle Care:</strong> Helps smooth fine lines for a firmer, younger-looking appearance.</li><li><strong>Refreshing Hydration:</strong> Nourishes skin to leave it feeling soft, revitalized, and fresh all day.</li></ul>', 1, '2026-12-11 08:30:31', '2026-12-18 07:12:05', '[]', 0),
+(73, 'Nax Glow & Moisture SPF 50 Sunscreen Cream (50g)', 'nax-glow-moisture-spf-50-sunscreen-cream-50g', 11, 16, NULL, 'GGS-00111011', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978406-whatsapp-image-2026-12-10-at-120934.jpeg', '<p>Shield and hydrate your skin every day with the Nax Glow &amp; Moisture SPF 50 Sunscreen Cream. This lightweight, non-greasy formula blocks daily UV damage while keeping your skin soft, moisturized, and protected without feeling heavy.</p>', '<p>Keep your skin safe from sun damage and dryness with the Nax Glow &amp; Moisture SPF 50 Sunscreen Cream (50g). Built for comfortable everyday wear, its non-greasy texture absorbs cleanly into the skin to deliver high-level SPF 50 sun protection alongside lasting moisture for a healthy, natural glow.</p><p><strong>Key Benefits</strong></p><ul><li><strong>High SPF 50 Protection:</strong> Shields skin from daily UV rays to prevent sunburn and premature aging.</li><li><strong>Non-Greasy Formula:</strong> Absorbs smoothly without leaving a heavy, sticky, or oily residue.</li><li><strong>Glow &amp; Moisture:</strong> Locks in hydration to leave skin feeling soft, supple, and refreshed.</li><li><strong>Everyday Defense:</strong> Protects the skin barrier against harsh sun exposure and environmental stress.</li></ul>', 1, '2026-12-11 08:30:31', '2026-12-17 02:22:13', '[]', 0),
+(74, 'Royal Secret Tinted Sunscreen SPF 50+ PA+++ (with Niacinamide & Vitamin E, 50ml)', 'royal-secret-tinted-sunscreen-spf-50-pa-with-niacinamide-vitamin-e-50ml', 6, 16, NULL, 'GGS-00111012', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978439-whatsapp-image-2026-12-10-at-120946.jpeg', '<p>Protect and perfect your skin in one step with the Royal Secret Tinted Sunscreen SPF 50+. Enriched with Niacinamide and Vitamin E, this paraben-free, broad-spectrum tinted sunscreen shields against UVA/UVB rays while blending smoothly to even out your complexion.</p>', '<p>Simplify your morning routine with the Royal Secret Tinted Sunscreen SPF 50+ (50ml), a skin-loving sun shield designed for all skin types. Offering broad-spectrum UVA+UVB and PA+++ protection, its lightweight tinted formula evens out skin tone while Niacinamide and Vitamin E work to brighten, nourish, and defend your skin without parabens.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Broad-Spectrum SPF 50+ PA+++:</strong> Delivers strong daily defense against both UVA and UVB rays.</li><li><strong>Natural Tinted Coverage:</strong> Blends seamlessly to blur imperfections and even out skin tone.</li><li><strong>Niacinamide &amp; Vitamin E:</strong> Brightens dullness, supports the skin barrier, and provides antioxidant care.</li><li><strong>Paraben-Free &amp; Gentle:</strong> Clean, lightweight formula suitable for all skin types.</li></ul>', 1, '2026-12-11 08:30:31', '2026-12-18 07:12:05', '[]', 0),
+(75, 'La Purrona Sun Protection SPF 50+ PA++++ | High UV Protection All-Day Sun Shield (50ml)', 'la-purrona-sun-protection-spf-50-pa-high-uv-protection-all-day-sun-shield-50ml', 12, 16, NULL, 'GGS-00111013', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978478-whatsapp-image-2026-12-10-at-121031.jpeg', '<p>Enjoy reliable, all-day sun defense with La Purrona Sun Protection SPF 50+ PA++++. Suitable for all skin types, this high-protection sunscreen shields your skin against intense UVA and UVB rays to prevent sun damage and keep your complexion healthy.</p>', '<p>Step into the sun with confidence using La Purrona Sun Protection SPF 50+ PA++++ (50ml), an all-day sun shield engineered for high-performance UV defense. Formulated to suit all skin types, it provides maximum protection against sunburn, tanning, and sun-induced aging while keeping skin comfortable throughout the day.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Maximum UV Defense:</strong> Rated SPF 50+ and PA++++ for superior protection against UVA and UVB rays.</li><li><strong>All-Day Sun Shield:</strong> Long-lasting formula helps prevent sunspots, sunburn, and premature skin aging.</li><li><strong>Suitable for All Skin Types:</strong> Gentle, well-balanced wear designed for daily facial and outdoor protection.</li><li><strong>Smooth Application:</strong> Glides on comfortably without clogging pores or feeling heavy.</li></ul>', 6, '2026-12-11 08:30:31', '2026-12-18 07:12:05', '[]', 0),
+(76, 'Glowmol SPF 50+ Gel PA+++ | Broad-Spectrum Sunscreen (50g / 1.7 oz.)', 'glowmol-spf-50-gel-pa-broad-spectrum-sunscreen-50g-17-oz', 2, 16, NULL, 'GGS-00111014', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978506-whatsapp-image-2026-12-10-at-121429.jpeg', '<p>Stay protected even in heat and humidity with the Glowmol SPF 50+ Gel PA+++. Formulated with Micronized Zinc Oxide, this lightweight, non-greasy gel sunscreen resists sweat while delivering broad-spectrum UVA &amp; UVB protection for all skin types.</p>', '<p>Beat the heat without sacrificing sun protection using the Glowmol SPF 50+ Gel PA+++ (50g). Powered by Micronized Zinc Oxide, Avobenzone, and Sulisobenzone, this fast-absorbing gel is specially crafted to hold up in humid weather and during excessive sweating—leaving a breathable, non-greasy finish across all skin types.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Sweat &amp; Humidity Resistant:</strong> Ideal for hot, humid weather and active days with excessive sweating.</li><li><strong>Broad-Spectrum SPF 50+ PA+++:</strong> Combines Micronized Zinc Oxide with UV filters to block both UVA and UVB rays.</li><li><strong>Lightweight Gel Texture:</strong> Absorbs rapidly with zero greasiness, stickiness, or heavy white cast.</li><li><strong>For All Skin Types:</strong> Breathable, pore-friendly formula comfortable for oily, combination, and dry skin.</li></ul>', 3, '2026-12-11 08:30:31', '2026-12-18 07:12:05', '[]', 0),
+(77, 'Vivida Sunscreen Spray SPF 50+ PA+++ | Brighten Skin (100ml / 3.52 fl. oz.)', 'vivida-sunscreen-spray-spf-50-pa-brighten-skin-100ml-352-fl-oz', 5, 16, NULL, 'GGS-00111015', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978647-whatsapp-image-2026-12-10-at-124951.jpeg', '<p>Refresh, brighten, and protect your skin on the go with the Vivida Sunscreen Spray SPF 50+. Designed in a compact, portable spray bottle, this lightweight mist delivers high-level sun defense while boosting skin radiance anywhere, anytime.</p>', '<p>Make sun protection effortless throughout the day with the Vivida Sunscreen Spray SPF 50+ PA+++ (100ml). Packaged in a travel-friendly spray bottle for easy, mess-free application, this fine mist shields your skin from harsh UV rays while helping to brighten your complexion without ruining makeup or leaving a heavy residue.</p><p><strong>Key Benefits</strong></p><ul><li><strong>High SPF 50+ PA+++ Protection:</strong> Guards skin against daily UV rays to prevent sunburn and sun damage.</li><li><strong>Brightens Skin:</strong> Enhances natural radiance for a fresh, luminous complexion.</li><li><strong>Compact &amp; Portable:</strong> Convenient spray format fits easily in your bag for quick, mess-free reapplication on the go.</li><li><strong>Lightweight Mist:</strong> Absorbs quickly without feeling sticky, greasy, or heavy on the skin.</li></ul>', 2, '2026-12-11 08:30:31', '2026-12-18 07:12:05', '[]', 0),
+(78, 'Nax Glow & Moisture Sunscreen Stick SPF 50 (20g)', 'nax-glow-moisture-sunscreen-stick-spf-50-20g', 11, 16, NULL, 'GGS-00111016', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978597-whatsapp-image-2026-12-10-at-122143.jpeg', '<p>Swipe on effortless UV protection and hydration with the Nax Glow &amp; Moisture Sunscreen Stick SPF 50. This portable, mess-free sun stick glides smoothly onto the skin to block harmful UV rays while locking in moisture for a healthy, natural glow.</p>', '<p>Keep your skin protected and hydrated wherever you go with the Nax Glow &amp; Moisture Sunscreen Stick SPF 50 (20g). Designed for zero-mess, hands-free application, this smooth-gliding stick forms an invisible shield against daily UV exposure while moisturizing dry areas to leave skin soft, comfortable, and radiant.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Mess-Free Stick Application:</strong> Glides easily onto the face and body without getting your hands sticky.</li><li><strong>SPF 50 UV Protection:</strong> Shields skin from harmful sun exposure to help prevent sunburn and premature aging.</li><li><strong>Moisturizes &amp; Glows:</strong> Hydrates dry skin while leaving a smooth, healthy-looking glow.</li><li><strong>Pocket-Sized Convenience:</strong> Compact 20g twist-up tube makes reapplying sunscreen effortless anywhere.</li></ul>', 1, '2026-12-11 08:30:31', '2026-12-18 07:12:05', '[]', 0),
+(79, '+WIX+ The Super Sunscreen | Multi-Defense UV Protector SPF 50+ PA++++ (60g / 2.1 fl. oz.)', 'wix-the-super-sunscreen-multi-defense-uv-protector-spf-50-pa-60g-21-fl-oz', 3, 16, NULL, 'GGS-00111017', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978621-whatsapp-image-2026-12-10-at-122322.jpeg', '<p>Defend your skin against intense sun exposure with +WIX+ The Super Sunscreen SPF 50+ PA++++. This broad-spectrum, multi-defense UV protector delivers maximum UVA and UVB coverage to shield your complexion from sunburn, dark spots, and premature aging.</p>', '<p>Give your skin powerhouse daily defense with +WIX+ The Super Sunscreen (60g), a broad-spectrum multi-defense UV protector built for reliable sun care. Rated SPF 50+ and PA++++, its smooth, comfortable formula blocks both burning UVB rays and aging UVA rays to keep your skin protected, calm, and healthy under the sun.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Broad-Spectrum SPF 50+ PA++++:</strong> Provides maximum-level defense against both UVA and UVB rays.</li><li><strong>Multi-Defense UV Protection:</strong> Helps prevent sunburn, sun-induced dark spots, and premature skin aging.</li><li><strong>Smooth Everyday Wear:</strong> Spreads evenly across the skin without feeling heavy or greasy.</li><li><strong>Generous 60g Size:</strong> Ideal for daily facial and neck sun protection.</li></ul>', 1, '2026-12-11 08:30:31', '2026-12-18 07:12:05', '[]', 0),
+(80, 'RYN Essence Perfect Sunscreen SPF 50 | UVA/UVB High Protection (50ml / 1.70 oz.)', 'ryn-essence-perfect-sunscreen-spf-50-uvauvb-high-protection-50ml-170-oz', 13, 16, NULL, 'GGS-00111018', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978690-whatsapp-image-2026-12-10-at-125043.jpeg', '<p>Calm, hydrate, and shield your skin daily with the RYN Essence Perfect Sunscreen SPF 50. Offering high UVA/UVB protection, this soothing and moisturizing sunscreen defends against sun damage while keeping your skin soft, comfortable, and balanced.</p>', '<p>Protect and pamper your skin in a single step with the RYN Essence Perfect Sunscreen SPF 50 (50ml). Formulated to deliver high-level UVA and UVB defense alongside soothing hydration, this gentle daily sunscreen helps prevent sun irritation and dryness while leaving your complexion smooth and refreshed.</p><p><strong>Key Benefits</strong></p><ul><li><strong>High UVA/UVB Protection:</strong> Rated SPF 50 to guard skin against sunburn and daily UV damage.</li><li><strong>Soothing Formula:</strong> Calms sun-stressed skin to keep your complexion comfortable outdoors.</li><li><strong>Deeply Moisturizing:</strong> Replenishes hydration to prevent dryness and flakiness under the sun.</li><li><strong>Gentle Daily Care:</strong> Lightweight texture suitable for comfortable everyday wear.</li></ul>', 2, '2026-12-11 08:30:31', '2026-12-18 07:12:05', '[]', 0),
+(81, 'Glass Skin Spring Pigment Control Sunscreen SPF 50+ PA++++ (100ml)', 'glass-skin-spring-pigment-control-sunscreen-spf-50-pa-100ml', 4, 16, NULL, 'GGS-00111019', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978717-whatsapp-image-2026-12-10-at-130044.jpeg', '<p>Prevent dark spots and achieve a radiant, invisible finish with the Glass Skin Spring Pigment Control Sunscreen SPF 50+ PA++++. Infused with antioxidants, this hydrating daily sunscreen protects against UVA/UVB rays with zero white cast for a smooth glass-skin glow.</p>', '<p>Shield your skin from sun-induced pigmentation while maintaining a luminous, natural look with the Glass Skin Spring Pigment Control Sunscreen SPF 50+ PA++++ (100ml). Formulated with anti-aging antioxidants and hydrating ingredients, it blends seamlessly into all skin tones with an invisible, no-white-cast finish that leaves skin plump, protected, and radiant.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Dark Spot &amp; Pigment Control:</strong> High SPF 50+ PA++++ defense helps prevent sunspots, melasma, and uneven darkening.</li><li><strong>Invisible Finish (No White Cast):</strong> Blends cleanly into all skin tones without leaving chalky residue.</li><li><strong>Hydrates &amp; Moisturizes:</strong> Locks in moisture to create a smooth, dewy glass-skin complexion.</li><li><strong>Anti-Aging &amp; Antioxidants:</strong> Protects skin against free radicals and premature sun-induced aging.</li></ul>', 2, '2026-12-11 08:30:31', '2026-12-18 07:12:05', '[]', 0),
+(82, 'Vivida Chamomile Beauty Soap | Firming & Brightening (120g)', 'vivida-chamomile-beauty-soap-firming-brightening-120g', 5, 13, NULL, 'GGS-00111020', 1499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978749-whatsapp-image-2026-12-10-at-131248.jpeg', '<p>Cleanse, soothe, and brighten your skin with the Vivida Chamomile Beauty Soap. Infused with calming chamomile extracts, this gentle daily cleansing bar helps firm skin texture, lift dullness, and leave your complexion feeling soft, fresh, and radiant.</p>', '<p>Elevate your daily cleansing routine with the Vivida Chamomile Beauty Soap (120g), crafted to purify while keeping skin calm and hydrated. Enriched with soothing chamomile, its rich lather gently washes away dirt and excess oil while supporting firmer, brighter, and more even-toned skin without stripping natural moisture.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Calms &amp; Soothes:</strong> Infused with chamomile extract to comfort sensitive or irritated skin.</li><li><strong>Firming &amp; Brightening:</strong> Helps tone skin texture and revive dull complexions for a healthy glow.</li><li><strong>Gentle Daily Cleansing:</strong> Removes impurities cleanly without leaving skin tight or dry.</li><li><strong>Soft, Smooth Finish:</strong> Leaves face and body feeling refreshed, balanced, and velvety soft.</li></ul>', 2, '2026-12-11 08:30:31', '2026-12-16 16:16:54', '[]', 0),
+(83, 'Vivida Extra Glow Soap | Honey + Milk', 'vivida-extra-glow-soap-honey-milk', 5, 13, NULL, 'GGS-00111021', 1499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978771-whatsapp-image-2026-12-10-at-132159.jpeg', '<p>Nourish and illuminate your skin every wash with the Vivida Extra Glow Soap (Honey + Milk). Blended with moisturizing honey and creamy milk extracts, this rich bar gently cleanses, softens rough texture, and boosts natural radiance for a healthy, supple glow.</p>', '<p>Treat your skin to deep nourishment and luminosity with the Vivida Extra Glow Soap. Combining the natural humectant power of honey with soothing milk proteins, this creamy cleansing bar melts away impurities while locking in moisture to leave dry, dull skin feeling silky smooth and visibly brighter.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Extra Glow Radiance:</strong> Lifts dullness to reveal a brighter, more luminous complexion.</li><li><strong>Deep Honey &amp; Milk Hydration:</strong> Replenishes lost moisture and softens dry, rough skin patches.</li><li><strong>Gentle Exfoliation &amp; Renewal:</strong> Milk extracts help smooth uneven texture for a refined finish.</li><li><strong>Creamy, Nourishing Lather:</strong> Cleanses thoroughly while keeping skin barrier soft and conditioned.</li></ul>', 1, '2026-12-11 08:30:31', '2026-12-16 17:10:34', '[]', 0),
+(84, 'Original Saffron Soap', 'original-saffron-soap', NULL, 13, NULL, 'GGS-00111022', 1499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978803-whatsapp-image-2026-12-10-at-135344.jpeg', '<p>Brighten your complexion and fade dark marks naturally with the Original Saffron Soap. Enriched with pure saffron extracts, this revitalizing beauty bar helps even out skin tone, clear blemishes, and restore a warm, healthy glow.</p>', '<p>Experience timeless herbal skincare with the Original Saffron Soap, formulated to rejuvenate tired, uneven skin. Packed with antioxidant-rich saffron extracts, this gentle cleansing bar works to fade stubborn dark spots, refine pores, and enhance skin clarity—leaving your face and body radiant and refreshed.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Natural Skin Brightening:</strong> Infused with saffron to revive dull skin and boost natural luminosity.</li><li><strong>Fades Dark Spots &amp; Blemishes:</strong> Targets uneven pigmentation, acne marks, and sun discoloration.</li><li><strong>Antioxidant Protection:</strong> Helps defend skin against environmental stressors and premature dullness.</li><li><strong>Daily Face &amp; Body Care:</strong> Produces a rich, soothing lather suitable for everyday cleansing.</li></ul>', 2, '2026-12-11 08:30:31', '2026-12-16 20:18:46', '[]', 0),
+(85, 'Pearl Essence Soap | Skin Silk, Whitening and Nourish Series', 'pearl-essence-soap-skin-silk-whitening-and-nourish-series', NULL, 13, NULL, 'GGS-00111023', 1799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978833-whatsapp-image-2026-12-10-at-141057.jpeg', '<p>Achieve silky-smooth, luminous skin with the Pearl Essence Soap. Formulated with nourishing pearl extracts, this brightening cleansing bar gently polishes away dullness, deeply hydrates, and leaves your skin soft, even-toned, and radiant.</p>', '<p>Pamper your skin with the Pearl Essence Soap from the Skin Silk, Whitening and Nourish Series. Infused with mineral-rich pearl essence, this moisturizing bar creates a luxurious lather that cleanses impurities while helping to brighten uneven skin tone and leave your complexion feeling remarkably smooth and hydrated.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Brightening Pearl Essence:</strong> Enhances skin clarity and promotes a luminous, even complexion.</li><li><strong>Silky-Smooth Texture:</strong> Gently conditions skin to leave it feeling soft, supple, and refined.</li><li><strong>Deeply Nourishing:</strong> Helps maintain moisture balance so skin never feels dry after washing.</li><li><strong>Gentle Everyday Formula:</strong> Suitable for daily use on both the face and body.</li></ul>', 3, '2026-12-11 08:30:31', '2026-12-18 07:12:05', '[]', 0),
 (86, 'La Vista Organic Glutathione & Kojic Lightening Soap', 'la-vista-organic-glutathione-kojic-lightening-soap', 14, 13, NULL, 'GGS-00111024', 1499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978886-whatsapp-image-2026-12-10-at-152457.jpeg', '<p>Target stubborn dark spots and uneven skin tone with the La Vista Organic Glutathione &amp; Kojic Lightening Soap. Powered by Glutathione and Kojic Acid, this dual-action cleansing bar gently exfoliates, brightens discoloration, and reveals a clearer, glowing complexion.</p>', '<p>Reveal brighter, more even-toned skin with the La Vista Organic Glutathione &amp; Kojic Lightening Soap. Combining two proven brightening ingredients—Glutathione and Kojic Acid—this dual-layered bar washes away dead skin cells and impurities while visibly fading dark marks, hyperpigmentation, and sunspots for a smooth, radiant finish.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Dual Brightening Power:</strong> Combines Glutathione and Kojic Acid to fade stubborn dark spots and uneven tone.</li><li><strong>Gentle Exfoliation:</strong> Helps slough off dull surface skin cells to promote fresh, clear skin renewal.</li><li><strong>Evens Complexion:</strong> Targets hyperpigmentation, blemish marks, and discoloration across face and body.</li><li><strong>Clean &amp; Refreshing Wash:</strong> Leaves skin feeling deeply cleansed, smooth, and luminous.</li></ul>', 0, '2026-12-11 08:30:31', '2026-12-11 12:35:47', '[]', 0),
-(87, '+WIX+ Natural Essence Bamboo Charcoal Soap | Cleaning and Moisturizing (3 x 100g)', 'wix-natural-essence-bamboo-charcoal-soap-cleaning-and-moisturizing-3-x-100g', 3, 13, NULL, 'GGS-00111025', 1499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978977-whatsapp-image-2026-12-10-at-160959.jpeg', '<p>Deeply purify pores without drying out your skin with the +WIX+ Natural Essence Bamboo Charcoal Soap. Infused with activated bamboo charcoal, this 3-piece cleansing bar set draws out excess oil, dirt, and impurities while keeping your skin balanced, soft, and hydrated.</p>', '<p>Give your skin a refreshing deep clean with the +WIX+ Natural Essence Bamboo Charcoal Soap (3 x 100g). Formulated with natural bamboo charcoal, these rich cleansing bars act like a magnet for daily grime, blackheads, and excess sebum—leaving your face and body clear, smooth, and comfortably moisturized after every wash.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Deep Pore Detox:</strong> Activated bamboo charcoal draws out trapped dirt, toxins, and excess oil.</li><li><strong>Cleansing &amp; Moisturizing:</strong> Purifies skin thoroughly while locking in essential moisture to prevent dryness.</li><li><strong>Controls Shine &amp; Breakouts:</strong> Helps keep oily and acne-prone skin balanced, fresh, and clear.</li><li><strong>Value 3-Pack:</strong> Includes three 100g bars ideal for daily face and body care.</li></ul>', 1, '2026-12-11 08:30:31', '2026-12-14 15:07:07', '[]', 0),
-(88, '+WIX+ Cleansing Detox Pomegranate Soap | Antibacterial & Clarifying (3 x 100g)', 'wix-cleansing-detox-pomegranate-soap-antibacterial-clarifying-3-x-100g', 3, 13, NULL, 'GGS-00111026', 1400.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796979012-whatsapp-image-2026-12-10-at-161657-1.jpeg', '<p>Detoxify, clarify, and brighten your skin with the +WIX+ Cleansing Detox Pomegranate Soap. Enriched with antioxidant pomegranate extracts, this antibacterial 3-piece soap set gently purifies pores, calms blemishes, and leaves your complexion fresh and radiant.</p>', '<p>Revitalize dull, congested skin with the +WIX+ Cleansing Detox Pomegranate Soap (3 x 100g). Powered by natural pomegranate extracts, this clarifying and antibacterial cleansing bar washes away bacteria and daily buildup while delivering rich antioxidants to brighten your skin tone and restore a clean, healthy glow.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Antibacterial &amp; Clarifying:</strong> Helps fight blemish-causing bacteria to keep skin clean and breakout-free.</li><li><strong>Antioxidant Detox:</strong> Pomegranate extracts neutralize daily impurities and revive tired-looking skin.</li><li><strong>Natural Brightening:</strong> Promotes a clearer, more luminous complexion with regular use.</li><li><strong>Value 3-Pack:</strong> Comes with three 100g bars suitable for daily face and body cleansing.</li></ul>', 0, '2026-12-11 08:30:31', '2026-12-11 12:35:47', '[]', 0),
-(89, 'Manjano Soap | Enriched with Turmeric (Anti-Dark Spots & Anti-Aging)', 'manjano-soap-enriched-with-turmeric-anti-dark-spots-anti-aging', 15, 13, NULL, 'GGS-00111027', 800.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796979091-whatsapp-image-2026-12-10-at-162003.jpeg', '<p>Fade stubborn dark areas and restore an even, youthful glow with Manjano Soap. Enriched with natural turmeric, this moisturizing cleansing bar targets dark spots, knuckles, underarms, and inner thighs while smoothing fine lines and keeping skin soft.</p>', '<p>Achieve a clearer, more uniform skin tone from head to toe with Manjano Soap, a deeply moisturizing beauty bar enriched with pure turmeric. Formulated to tackle stubborn hyperpigmentation and early signs of aging, it gently fades dark marks on both the face and body while leaving skin nourished, supple, and radiant.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Clears Stubborn Dark Areas:</strong> Targets dark spots, dark knuckles, underarms, necks, and inner thighs.</li><li><strong>Anti-Aging &amp; Smoothing:</strong> Infused with antioxidant turmeric to help soften fine lines and improve skin elasticity.</li><li><strong>Extra Skin Moisturizing:</strong> Hydrates and conditions skin so it feels soft and smooth after every wash.</li><li><strong>Evens Complexion:</strong> Restores natural brightness and clarity across uneven skin tones.</li></ul>', 0, '2026-12-11 08:30:31', '2026-12-11 12:35:47', '[]', 0),
-(90, 'Glowmol Brightening Cream', 'glowmol-brightening-cream', 2, 19, NULL, 'GGS-00111028', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797405445-whatsapp-image-2026-12-14-at-151429.jpeg', '<p>A 400gm body cream featuring amla and cocoa butter, presented as a moisturising and brightening cream.</p>', '<p>Glowmol Brightening Cream is a body cream labelled with amla and cocoa butter. The packaging describes it as a moisturising cream for brighter looking skin and lists a net quantity of 400gm.</p><p><strong>Key Benefits</strong></p><ul><li>Moisturises skin</li><li>Supports a brighter looking appearance</li></ul><p><strong>Key Ingredients</strong></p><ul><li>Amla</li><li>Cocoa butter</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:29:18', '2026-12-16 07:44:21', '[]', 0),
-(91, 'Extra Glow Brightening Body Cream', 'extra-glow-brightening-body-cream', NULL, 19, NULL, 'GGS-00111029', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797405522-whatsapp-image-2026-12-14-at-151430-1.jpeg', '<p>A brightening body cream in a 300g jar.</p>', '<p>Extra Glow Brightening Body Cream is presented in a clear jar with a white lid and gold detailing. The packaging identifies it as a brightening body cream and states a net weight of 300g.</p><p><strong>Key Benefits</strong></p><ul><li>Brightening body care</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:29:18', '2026-12-16 07:44:21', '[]', 0),
-(92, 'Vita B3 Face Serum', 'vita-b3-face-serum', NULL, 14, NULL, 'GGS-00111030', 2999.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797341554-whatsapp-image-2026-12-11-at-180126.jpeg', 'Face serum labelled with niacinamide, glutathione, alpha arbutin and moisturising ingredients.', '<p>Vita B3 Face Serum is labelled as a skin brightening and moisturising product. The visible ingredient panel lists Vitamin B3 (niacinamide), glutathione, alpha arbutin, jojoba oil, shea butter, Vitamin E, glycerin and hyaluronic acid. The packaging also lists several skin care benefits.</p><p><strong>Key Benefits</strong></p><ul><li>Helps brighten the appearance of dull skin</li><li>Moisturises skin</li><li>Helps improve the appearance of dark spots</li><li>Supports a smooth looking complexion</li></ul><p><strong>Key Ingredients</strong></p><ul><li>Niacinamide</li><li>Glutathione</li><li>Alpha arbutin</li><li>Jojoba oil</li><li>Shea butter</li><li>Vitamin E</li><li>Glycerin</li><li>Hyaluronic acid</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:29:18', '2026-12-16 07:44:22', '[]', 0),
-(93, 'Orange Bliss Brightening Cream', 'orange-bliss-brightening-cream', NULL, 19, NULL, 'GGS-00111031', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797405564-whatsapp-image-2026-12-14-at-151430-2.jpeg', '<p>A 300ml face and body cream marketed for brightening and moisturising.</p>', '<p>Orange Bliss Brightening Cream is presented in a yellow jar. The label states that it brightens skin, helps with the appearance of dark spots, evens skin tone, moisturises and softens, and gives a healthy glow. The jar states 300ml and face and body cream.</p><p><strong>Key Benefits</strong></p><ul><li>Brightens the appearance of skin</li><li>Moisturises and softens skin</li><li>Supports a more even looking tone</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:29:18', '2026-12-16 07:44:22', '[]', 0),
-(94, 'Goddess Glow Brightening Body Cream', 'goddess-glow-brightening-body-cream', NULL, 19, NULL, 'GGS-00111032', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797405346-whatsapp-image-2026-12-14-at-151430.jpeg', '<p>A 300ml brightening body cream shown with a smooth cream texture.</p>', '<p>Goddess Glow Brightening Body Cream is presented in a white jar with gold branding.</p><p><strong>Key Benefits</strong></p><ul><li>Brightening body care</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:29:19', '2026-12-16 07:44:22', '[]', 0),
-(95, 'Orina Glow Active Intense Cream', 'orina-glow-active-intense-cream', NULL, 19, NULL, 'GGS-00111033', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797405618-whatsapp-image-2026-12-14-at-151431-1.jpeg', '<p>A face and body cream presented as an active intense cream.</p>', '<p>Orina Glow Active Intense Cream is presented in a white jar with gold detailing. The front label identifies it as a face and body cream and describes it as an active intense cream.</p><p><strong>Key Benefits</strong></p><ul><li>Face and body moisturising care</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:29:19', '2026-12-16 07:44:22', '[]', 0);
+(87, '+WIX+ Natural Essence Bamboo Charcoal Soap | Cleaning and Moisturizing (3 x 100g)', 'wix-natural-essence-bamboo-charcoal-soap-cleaning-and-moisturizing-3-x-100g', 3, 13, NULL, 'GGS-00111025', 1499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796978977-whatsapp-image-2026-12-10-at-160959.jpeg', '<p>Deeply purify pores without drying out your skin with the +WIX+ Natural Essence Bamboo Charcoal Soap. Infused with activated bamboo charcoal, this 3-piece cleansing bar set draws out excess oil, dirt, and impurities while keeping your skin balanced, soft, and hydrated.</p>', '<p>Give your skin a refreshing deep clean with the +WIX+ Natural Essence Bamboo Charcoal Soap (3 x 100g). Formulated with natural bamboo charcoal, these rich cleansing bars act like a magnet for daily grime, blackheads, and excess sebum—leaving your face and body clear, smooth, and comfortably moisturized after every wash.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Deep Pore Detox:</strong> Activated bamboo charcoal draws out trapped dirt, toxins, and excess oil.</li><li><strong>Cleansing &amp; Moisturizing:</strong> Purifies skin thoroughly while locking in essential moisture to prevent dryness.</li><li><strong>Controls Shine &amp; Breakouts:</strong> Helps keep oily and acne-prone skin balanced, fresh, and clear.</li><li><strong>Value 3-Pack:</strong> Includes three 100g bars ideal for daily face and body care.</li></ul>', 6, '2026-12-11 08:30:31', '2026-12-18 10:13:19', '[]', 0),
+(88, '+WIX+ Cleansing Detox Pomegranate Soap | Antibacterial & Clarifying (3 x 100g)', 'wix-cleansing-detox-pomegranate-soap-antibacterial-clarifying-3-x-100g', 3, 13, NULL, 'GGS-00111026', 1400.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796979012-whatsapp-image-2026-12-10-at-161657-1.jpeg', '<p>Detoxify, clarify, and brighten your skin with the +WIX+ Cleansing Detox Pomegranate Soap. Enriched with antioxidant pomegranate extracts, this antibacterial 3-piece soap set gently purifies pores, calms blemishes, and leaves your complexion fresh and radiant.</p>', '<p>Revitalize dull, congested skin with the +WIX+ Cleansing Detox Pomegranate Soap (3 x 100g). Powered by natural pomegranate extracts, this clarifying and antibacterial cleansing bar washes away bacteria and daily buildup while delivering rich antioxidants to brighten your skin tone and restore a clean, healthy glow.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Antibacterial &amp; Clarifying:</strong> Helps fight blemish-causing bacteria to keep skin clean and breakout-free.</li><li><strong>Antioxidant Detox:</strong> Pomegranate extracts neutralize daily impurities and revive tired-looking skin.</li><li><strong>Natural Brightening:</strong> Promotes a clearer, more luminous complexion with regular use.</li><li><strong>Value 3-Pack:</strong> Comes with three 100g bars suitable for daily face and body cleansing.</li></ul>', 2, '2026-12-11 08:30:31', '2026-12-16 22:32:03', '[]', 0),
+(89, 'Manjano Soap | Enriched with Turmeric (Anti-Dark Spots & Anti-Aging)', 'manjano-soap-enriched-with-turmeric-anti-dark-spots-anti-aging', 15, 13, NULL, 'GGS-00111027', 800.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1796979091-whatsapp-image-2026-12-10-at-162003.jpeg', '<p>Fade stubborn dark areas and restore an even, youthful glow with Manjano Soap. Enriched with natural turmeric, this moisturizing cleansing bar targets dark spots, knuckles, underarms, and inner thighs while smoothing fine lines and keeping skin soft.</p>', '<p>Achieve a clearer, more uniform skin tone from head to toe with Manjano Soap, a deeply moisturizing beauty bar enriched with pure turmeric. Formulated to tackle stubborn hyperpigmentation and early signs of aging, it gently fades dark marks on both the face and body while leaving skin nourished, supple, and radiant.</p><p><strong>Key Benefits</strong></p><ul><li><strong>Clears Stubborn Dark Areas:</strong> Targets dark spots, dark knuckles, underarms, necks, and inner thighs.</li><li><strong>Anti-Aging &amp; Smoothing:</strong> Infused with antioxidant turmeric to help soften fine lines and improve skin elasticity.</li><li><strong>Extra Skin Moisturizing:</strong> Hydrates and conditions skin so it feels soft and smooth after every wash.</li><li><strong>Evens Complexion:</strong> Restores natural brightness and clarity across uneven skin tones.</li></ul>', 2, '2026-12-11 08:30:31', '2026-12-18 09:29:14', '[]', 0),
+(90, 'Glowmol Brightening Cream', 'glowmol-brightening-cream', 2, 19, NULL, 'GGS-00111028', 4799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797405445-whatsapp-image-2026-12-14-at-151429.jpeg', '<p>A 400gm body cream featuring amla and cocoa butter, presented as a moisturising and brightening cream.</p>', '<p>Glowmol Brightening Cream is a body cream labelled with amla and cocoa butter. The packaging describes it as a moisturising cream for brighter looking skin and lists a net quantity of 400gm.</p><p><strong>Key Benefits</strong></p><ul><li>Moisturises skin</li><li>Supports a brighter looking appearance</li></ul><p><strong>Key Ingredients</strong></p><ul><li>Amla</li><li>Cocoa butter</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:29:18', '2026-12-18 07:12:05', '[]', 0),
+(91, 'Extra Glow Brightening Body Cream', 'extra-glow-brightening-body-cream', NULL, 19, NULL, 'GGS-00111029', 4499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797405522-whatsapp-image-2026-12-14-at-151430-1.jpeg', '<p>A brightening body cream in a 300g jar.</p>', '<p>Extra Glow Brightening Body Cream is presented in a clear jar with a white lid and gold detailing. The packaging identifies it as a brightening body cream and states a net weight of 300g.</p><p><strong>Key Benefits</strong></p><ul><li>Brightening body care</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:29:18', '2026-12-18 07:12:05', '[]', 0),
+(92, 'Vita B3 Face Serum', 'vita-b3-face-serum', NULL, 14, NULL, 'GGS-00111030', 2999.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797341554-whatsapp-image-2026-12-11-at-180126.jpeg', 'Face serum labelled with niacinamide, glutathione, alpha arbutin and moisturising ingredients.', '<p>Vita B3 Face Serum is labelled as a skin brightening and moisturising product. The visible ingredient panel lists Vitamin B3 (niacinamide), glutathione, alpha arbutin, jojoba oil, shea butter, Vitamin E, glycerin and hyaluronic acid. The packaging also lists several skin care benefits.</p><p><strong>Key Benefits</strong></p><ul><li>Helps brighten the appearance of dull skin</li><li>Moisturises skin</li><li>Helps improve the appearance of dark spots</li><li>Supports a smooth looking complexion</li></ul><p><strong>Key Ingredients</strong></p><ul><li>Niacinamide</li><li>Glutathione</li><li>Alpha arbutin</li><li>Jojoba oil</li><li>Shea butter</li><li>Vitamin E</li><li>Glycerin</li><li>Hyaluronic acid</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 1, '2026-12-15 10:29:18', '2026-12-17 10:55:14', '[]', 0),
+(93, 'Orange Bliss Brightening Cream', 'orange-bliss-brightening-cream', NULL, 19, NULL, 'GGS-00111031', 3999.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797405564-whatsapp-image-2026-12-14-at-151430-2.jpeg', '<p>A 300ml face and body cream marketed for brightening and moisturising.</p>', '<p>Orange Bliss Brightening Cream is presented in a yellow jar. The label states that it brightens skin, helps with the appearance of dark spots, evens skin tone, moisturises and softens, and gives a healthy glow. The jar states 300ml and face and body cream.</p><p><strong>Key Benefits</strong></p><ul><li>Brightens the appearance of skin</li><li>Moisturises and softens skin</li><li>Supports a more even looking tone</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:29:18', '2026-12-18 07:12:05', '[]', 0),
+(94, 'Goddess Glow Brightening Body Cream', 'goddess-glow-brightening-body-cream', NULL, 19, NULL, 'GGS-00111032', 4799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797405346-whatsapp-image-2026-12-14-at-151430.jpeg', '<p>A 300ml brightening body cream shown with a smooth cream texture.</p>', '<p>Goddess Glow Brightening Body Cream is presented in a white jar with gold branding.</p><p><strong>Key Benefits</strong></p><ul><li>Brightening body care</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:29:19', '2026-12-18 07:12:05', '[]', 0),
+(95, 'Orina Glow Active Intense Cream', 'orina-glow-active-intense-cream', NULL, 19, NULL, 'GGS-00111033', 4799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797405618-whatsapp-image-2026-12-14-at-151431-1.jpeg', '<p>A face and body cream presented as an active intense cream.</p>', '<p>Orina Glow Active Intense Cream is presented in a white jar with gold detailing. The front label identifies it as a face and body cream and describes it as an active intense cream.</p><p><strong>Key Benefits</strong></p><ul><li>Face and body moisturising care</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:29:19', '2026-12-18 07:12:05', '[]', 0);
 INSERT INTO `su_products` (`id`, `name`, `slug`, `brand_id`, `category_id`, `label_id`, `sku`, `price`, `sale_price`, `min_price`, `cost_price`, `price_ugx`, `sale_price_ugx`, `min_price_ugx`, `cost_price_ugx`, `currency`, `visibility`, `stock_quantity`, `track_stock`, `low_stock_threshold`, `is_variant`, `weight`, `length`, `width`, `height`, `condition`, `condition_notes`, `is_vat_exempt`, `is_active`, `thumbnail`, `short_description`, `detailed_description`, `views`, `created_at`, `updated_at`, `specifications`, `is_backorder`) VALUES
-(96, 'Glass Skin Spring Cream', 'glass-skin-spring-cream', 4, 19, NULL, 'GGS-00111034', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797405674-whatsapp-image-2026-12-14-at-151431-2.jpeg', '<p>A 300g face and body cream labelled for softening and moisturising.</p>', '<p>Glass Skin Spring Cream is presented in a jar and matching box. The packaging describes it as a softening and moisturising cream and includes the phrases &#039;Glass Skin&#039; and &#039;Ageless Beauty&#039;. The stated net weight is 300g.</p><p><strong>Key Benefits</strong></p><ul><li>Softens skin</li><li>Moisturises skin</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:29:19', '2026-12-16 07:44:22', '[]', 0),
-(97, 'Vivida Extra Glow Body Butter', 'vivida-extra-glow-body-butter', 5, 19, NULL, 'GGS-00111035', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797406132-whatsapp-image-2026-12-14-at-151431-3.jpeg', '<p>An extra glow body butter labelled with collagen, niacinamide and vitamin C.</p>', '<p>Vivida Extra Glow Body Butter is presented in a gold and orange jar. The front label highlights collagen, niacinamide and vitamin C.</p><p><strong>Key Benefits</strong></p><ul><li>Body butter moisturising care</li></ul><p><strong>Key Ingredients</strong></p><ul><li>Collagen</li><li>Niacinamide</li><li>Vitamin C</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:29:19', '2026-12-16 07:44:22', '[]', 0),
-(98, 'Vivida Extra Glow Brightening Lotion', 'vivida-extra-glow-brightening-lotion', 5, 19, NULL, 'GGS-00111036', 4799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797404257-whatsapp-image-2026-12-11-at-181556.jpeg', '<p>A 500ml brightening lotion labelled with collagen, niacinamide and vitamin E.</p>', '<p>Vivida Extra Glow Brightening Lotion is presented in a white pump bottle with a gold pump and orange gradient design. The label identifies it as a brightening lotion and highlights collagen, niacinamide and vitamin E. The stated quantity is 500ml.</p><p><strong>Key Benefits</strong></p><ul><li>Brightening body care</li><li>Lotion format for moisturising</li></ul><p><strong>Key Ingredients</strong></p><ul><li>Collagen</li><li>Niacinamide</li><li>Vitamin E</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:29:19', '2026-12-16 07:44:22', '[]', 0),
+(96, 'Glass Skin Spring Cream', 'glass-skin-spring-cream', 4, 19, NULL, 'GGS-00111034', 4999.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797405674-whatsapp-image-2026-12-14-at-151431-2.jpeg', '<p>A 300g face and body cream labelled for softening and moisturising.</p>', '<p>Glass Skin Spring Cream is presented in a jar and matching box. The packaging describes it as a softening and moisturising cream and includes the phrases &#039;Glass Skin&#039; and &#039;Ageless Beauty&#039;. The stated net weight is 300g.</p><p><strong>Key Benefits</strong></p><ul><li>Softens skin</li><li>Moisturises skin</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:29:19', '2026-12-18 07:12:05', '[]', 0),
+(97, 'Vivida Extra Glow Body Butter', 'vivida-extra-glow-body-butter', 5, 19, NULL, 'GGS-00111035', 4799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797406132-whatsapp-image-2026-12-14-at-151431-3.jpeg', '<p>An extra glow body butter labelled with collagen, niacinamide and vitamin C.</p>', '<p>Vivida Extra Glow Body Butter is presented in a gold and orange jar. The front label highlights collagen, niacinamide and vitamin C.</p><p><strong>Key Benefits</strong></p><ul><li>Body butter moisturising care</li></ul><p><strong>Key Ingredients</strong></p><ul><li>Collagen</li><li>Niacinamide</li><li>Vitamin C</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:29:19', '2026-12-18 07:12:05', '[]', 0),
+(98, 'Vivida Extra Glow Brightening Lotion', 'vivida-extra-glow-brightening-lotion', 5, 19, NULL, 'GGS-00111036', 4799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797404257-whatsapp-image-2026-12-11-at-181556.jpeg', '<p>A 500ml brightening lotion labelled with collagen, niacinamide and vitamin E.</p>', '<p>Vivida Extra Glow Brightening Lotion is presented in a white pump bottle with a gold pump and orange gradient design. The label identifies it as a brightening lotion and highlights collagen, niacinamide and vitamin E. The stated quantity is 500ml.</p><p><strong>Key Benefits</strong></p><ul><li>Brightening body care</li><li>Lotion format for moisturising</li></ul><p><strong>Key Ingredients</strong></p><ul><li>Collagen</li><li>Niacinamide</li><li>Vitamin E</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 1, '2026-12-15 10:29:19', '2026-12-18 10:08:08', '[]', 0),
 (99, 'La Vista Turmeric Body Butter', 'la-vista-turmeric-body-butter', 14, 19, NULL, 'GGS-00111037', 4799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797334772-whatsapp-image-2026-12-11-at-175835.jpeg', '<p>A 350g turmeric body butter labelled to nourish, soften and calm skin.</p>', '<p>La Vista Turmeric Body Butter is presented in a jar with turmeric imagery. The label describes it as a body butter that nourishes, softens and calms, and states a net weight of 350g.</p><p><strong>Key Benefits</strong></p><ul><li>Nourishes skin</li><li>Softens skin</li><li>Calms skin</li></ul><p><strong>Key Ingredients</strong></p><ul><li>Turmeric</li></ul><p><strong>How to Use</strong></p><p>Apply to clean, dry skin and follow packaging directions.</p>', 0, '2026-12-15 10:29:19', '2026-12-16 07:44:22', '[]', 0),
 (100, 'Nax Luxury Body Oil', 'nax-luxury-body-oil', 11, 15, NULL, 'GGS-00111038', 2999.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797333790-whatsapp-image-2026-12-11-at-175600.jpeg', '<p>Luxury body oil for body care.</p>', '<p>Nax Luxury Body Oil is a body oil intended for use as part of a body care routine.</p><p><strong>Key Benefits</strong></p><ul><li>Body oil care</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:40:12', '2026-12-16 07:44:22', '[]', 0),
 (101, 'Nax Vitamin C Anti Aging Serum', 'nax-vitamin-c-anti-aging-serum', 11, 33, NULL, 'GGS-00111039', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797333862-whatsapp-image-2026-12-11-at-175600-1.jpeg', '<p>A deeply hydrating anti-aging serum with vitamin C that supports skin repair and restores a bright, radiant complexion.</p>', '<p>Target fine lines and dryness with the Nax Glow &amp; Moisture Anti-Aging Serum. Enriched with vitamin C, this advanced skin repair formula delivers deep, lasting hydration while working to improve overall skin tone and elasticity. It helps diminish dullness and early signs of aging, leaving your complexion looking visibly brighter, smoother, and revitalized.</p>', 0, '2026-12-15 10:40:12', '2026-12-16 11:24:21', '[]', 0),
 (102, 'Nax Retinol Hand Cream', 'nax-retinol-hand-cream', 11, 34, NULL, 'GGS-00111040', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797333963-whatsapp-image-2026-12-11-at-175600-2.jpeg', '<p>Retinol hand cream for hand care.</p>', '<p>Nax Retinol Hand Cream is a hand care cream with retinol benefits.</p><p><strong>Key Benefits</strong></p><ul><li>Hand care</li></ul><p><strong>Key Ingredients</strong></p><ul><li>Retinol</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:40:12', '2026-12-16 07:44:22', '[]', 0),
-(103, 'Nax Anti Acne Soap', 'nax-anti-acne-soap', 11, 13, NULL, 'GGS-00111041', 1799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797334030-whatsapp-image-2026-12-11-at-175617.jpeg', '<p>Soap for acne care routines.</p>', '<p>Nax Anti Acne Soap is a cleansing soap with acne care benefits.</p><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:40:12', '2026-12-16 07:44:22', '[]', 0),
+(103, 'Nax Anti Acne Soap', 'nax-anti-acne-soap', 11, 13, NULL, 'GGS-00111041', 1799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797334030-whatsapp-image-2026-12-11-at-175617.jpeg', '<p>Soap for acne care routines.</p>', '<p>Nax Anti Acne Soap is a cleansing soap with acne care benefits.</p><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 1, '2026-12-15 10:40:12', '2026-12-18 09:29:06', '[]', 0),
 (104, 'Nax Vitamin E Brightening Serum', 'nax-vitamin-e-brightening-serum', 11, 33, NULL, 'GGS-00111042', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797334117-whatsapp-image-2026-12-11-at-175643.jpeg', '<p>Vitamin E serum for brightening skincare.</p>', '<p>Nax Vitamin E Brightening Serum is a facial serum with Vitamin E and brightening benefits.</p><p><strong>Key Benefits</strong></p><ul><li>Brightening skincare</li></ul><p><strong>Key Ingredients</strong></p><ul><li>Vitamin E</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:40:12', '2026-12-16 07:44:22', '[]', 0),
 (105, 'Nax Treatment Cream', 'nax-treatment-cream', 11, 20, NULL, 'GGS-00111043', 3799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797334267-whatsapp-image-2026-12-11-at-175756.jpeg', '<p>Treatment cream for skincare routines.</p>', '<p>Nax Treatment Cream is a skincare cream.</p><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:40:12', '2026-12-16 07:44:22', '[]', 0),
 (106, 'Nax Acne Solution Face Wash', 'nax-acne-solution-face-wash', 11, 29, NULL, 'GGS-00111044', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797400796-whatsapp-image-2026-12-11-at-192040.jpeg', '<p>Face wash for acne care routines.</p>', '<p>Nax Acne Solution Face Wash is a facial cleanser with acne solution benefits.</p><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:40:12', '2026-12-16 07:44:22', '[]', 0),
@@ -1802,20 +1913,20 @@ INSERT INTO `su_products` (`id`, `name`, `slug`, `brand_id`, `category_id`, `lab
 (115, 'WIX Refresh Rose Toner', 'wix-refresh-rose-toner', 3, 30, NULL, 'GGS-00111053', 3499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797400843-whatsapp-image-2026-12-11-at-192051.jpeg', '<p>Rose toner for refreshing skincare.</p>', '<p>WIX Refresh Rose Toner is a facial toner.</p><p><strong>Key Benefits</strong></p><ul><li>Refreshing toner care</li></ul><p><strong>Key Ingredients</strong></p><ul><li>Rose</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:40:12', '2026-12-16 07:44:22', '[]', 0),
 (116, 'WIX Refreshingly Clear Face Scrub', 'wix-refreshingly-clear-face-scrub', 3, 31, NULL, 'GGS-00111054', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797400906-whatsapp-image-2026-12-12-at-113453.jpeg', '<p>Face scrub for cleansing skincare routines.</p>', '<p>WIX Refreshingly Clear Face Scrub is a facial scrub.</p><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:40:12', '2026-12-16 07:44:23', '[]', 0),
 (117, 'KOEC Firming Butt and Thigh Cream', 'koec-firming-butt-and-thigh-cream', 16, 19, NULL, 'GGS-00111055', 3799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797400967-whatsapp-image-2026-12-12-at-150128.jpeg', '<p>Firming cream for buttocks and thighs.</p>', '<p>KOEC Firming Butt and Thigh Cream is a body cream with firming benefits and intended application areas.</p><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:40:12', '2026-12-16 07:44:23', '[]', 0),
-(118, 'La Purrona Hyaluronic Acid Serum', 'la-purrona-hyaluronic-acid-serum', 12, 33, NULL, 'GGS-00111056', 2999.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797401082-whatsapp-image-2026-12-11-at-182315.jpeg', '<p>Hyaluronic acid serum for skin hydration.</p>', '<p>La Purrona Hyaluronic Acid Serum is a facial serum with hyaluronic acid benefits.</p><p><strong>Key Ingredients</strong></p><ul><li>Hyaluronic acid</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:40:12', '2026-12-16 07:44:23', '[]', 0),
+(118, 'La Purrona Hyaluronic Acid Serum', 'la-purrona-hyaluronic-acid-serum', 12, 33, NULL, 'GGS-00111056', 3799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797401082-whatsapp-image-2026-12-11-at-182315.jpeg', '<p>Hyaluronic acid serum for skin hydration.</p>', '<p>La Purrona Hyaluronic Acid Serum is a facial serum with hyaluronic acid benefits.</p><p><strong>Key Ingredients</strong></p><ul><li>Hyaluronic acid</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:40:12', '2026-12-18 07:12:05', '[]', 0),
 (120, 'La Purrona Niacinamide Serum', 'la-purrona-niacinamide-serum', 12, 33, NULL, 'GGS-00111058', 2999.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797401196-whatsapp-image-2026-12-11-at-182305.jpeg', '<p>Niacinamide serum for facial skincare.</p>', '<p>La Purrona Niacinamide Serum is a facial serum with niacinamide benefits.</p><p><strong>Key Ingredients</strong></p><ul><li>Niacinamide</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:40:12', '2026-12-16 07:44:23', '[]', 0),
 (122, 'La Purrona Rose Intense Hydrating and Brightening Body Cream', 'la-purrona-rose-intense-hydrating-and-brightening-body-cream', 12, 19, NULL, 'GGS-00111060', 5799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797404164-whatsapp-image-2026-12-11-at-182419.jpeg', '<p>Rose body cream for hydration and brightening care.</p>', '<p>La Purrona Rose Intense Hydrating and Brightening Body Cream is a body moisturiser with rose variant and hydrating and brightening benefits.</p><p><strong>Key Ingredients</strong></p><ul><li>Rose</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:40:12', '2026-12-16 07:44:23', '[]', 0),
-(123, 'La Purrona Body Therapy Oil', 'la-purrona-body-therapy-oil', 12, 15, NULL, 'GGS-00111061', 3000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797403666-whatsapp-image-2026-12-14-at-194808.jpeg', '<p>Body oil for body care routines.</p>', '<p>La Purrona Body Therapy Oil is a body oil.</p><p><strong>Key Benefits</strong></p><ul><li>Body oil care</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:40:12', '2026-12-16 07:44:23', '[]', 0),
+(123, 'La Purrona Body Therapy Oil', 'la-purrona-body-therapy-oil', 12, 15, NULL, 'GGS-00111061', 3000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797403666-whatsapp-image-2026-12-14-at-194808.jpeg', '<p>Body oil for body care routines.</p>', '<p>La Purrona Body Therapy Oil is a body oil.</p><p><strong>Key Benefits</strong></p><ul><li>Body oil care</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 2, '2026-12-15 10:40:12', '2026-12-17 23:11:12', '[]', 0),
 (124, 'La Purrona Salicylic Acid Soap', 'la-purrona-salicylic-acid-soap', 12, 13, NULL, 'GGS-00111062', 2199.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797404086-whatsapp-image-2026-12-11-at-182705.jpeg', '<p>Salicylic acid soap for cleansing routines.</p>', '<p>La Purrona Salicylic Acid Soap is a cleansing soap with salicylic acid benefits.</p><p><strong>Key Ingredients</strong></p><ul><li>Salicylic acid</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:40:12', '2026-12-16 07:44:23', '[]', 0),
 (125, 'La Purrona Essences Whitening Face Cream', 'la-purrona-essences-whitening-face-cream', 12, 20, NULL, 'GGS-00111063', 3799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797404038-whatsapp-image-2026-12-11-at-183922.jpeg', '<p>Whitening face cream for facial skincare.</p>', '<p>La Purrona Essences Whitening Face Cream is a facial cream.</p><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:40:12', '2026-12-16 07:44:23', '[]', 0),
-(126, 'La Purrona Moisturizing Hand Cream', 'la-purrona-moisturizing-hand-cream', 12, 34, NULL, 'GGS-00111064', 2299.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797403980-whatsapp-image-2026-12-11-at-184009.jpeg', '<p>Hand cream for everyday moisture care.</p>', '<p>La Purrona Moisturizing Hand Cream is a hand care cream.</p><p><strong>Key Benefits</strong></p><ul><li>Hand moisturising care</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:40:12', '2026-12-16 07:44:23', '[]', 0),
-(127, 'Vivida Vitamin C Face Wash', 'vivida-vitamin-c-face-wash', NULL, 29, NULL, 'GGS-00111065', 2800.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797406252-whatsapp-image-2026-12-11-at-191350.jpeg', '<p>Vitamin C face wash for facial cleansing.</p>', '<p>Vivida Vitamin C Face Wash is a facial cleanser.</p><p><strong>Key Benefits</strong></p><ul><li>Facial cleansing</li></ul><p><strong>Key Ingredients</strong></p><ul><li>Vitamin C</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:40:12', '2026-12-16 07:44:23', '[]', 0),
+(126, 'La Purrona Moisturizing Hand Cream', 'la-purrona-moisturizing-hand-cream', 12, 34, NULL, 'GGS-00111064', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797403980-whatsapp-image-2026-12-11-at-184009.jpeg', '<p>Hand cream for everyday moisture care.</p>', '<p>La Purrona Moisturizing Hand Cream is a hand care cream.</p><p><strong>Key Benefits</strong></p><ul><li>Hand moisturising care</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 2, '2026-12-15 10:40:12', '2026-12-18 07:12:05', '[]', 0),
+(127, 'Vivida Vitamin C Face Wash', 'vivida-vitamin-c-face-wash', NULL, 29, NULL, 'GGS-00111065', 2800.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797406252-whatsapp-image-2026-12-11-at-191350.jpeg', '<p>Vitamin C face wash for facial cleansing.</p>', '<p>Vivida Vitamin C Face Wash is a facial cleanser.</p><p><strong>Key Benefits</strong></p><ul><li>Facial cleansing</li></ul><p><strong>Key Ingredients</strong></p><ul><li>Vitamin C</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 1, '2026-12-15 10:40:12', '2026-12-17 15:06:52', '[]', 0),
 (128, 'RYN Clarifying Cleanser', 'ryn-clarifying-cleanser', 13, 31, NULL, 'GGS-00111066', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797404560-whatsapp-image-2026-12-11-at-191401.jpeg', '<p>Clarifying cleanser for facial cleansing.</p>', '<p>RYN Clarifying Cleanser is a facial cleanser.</p><p><strong>Key Benefits</strong></p><ul><li>Clarifying cleanser care</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:40:12', '2026-12-16 07:44:23', '[]', 0),
-(129, 'RYN Exfoliating Toner', 'ryn-exfoliating-toner', 13, 30, NULL, 'GGS-00111067', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797404604-whatsapp-image-2026-12-11-at-191421.jpeg', '<p>Exfoliating toner for facial skincare.</p>', '<p>RYN Exfoliating Toner is a facial toner.</p><p><strong>Key Benefits</strong></p><ul><li>Exfoliating toner care</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 0, '2026-12-15 10:40:12', '2026-12-16 07:44:23', '[]', 0),
+(129, 'RYN Exfoliating Toner', 'ryn-exfoliating-toner', 13, 30, NULL, 'GGS-00111067', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797404604-whatsapp-image-2026-12-11-at-191421.jpeg', '<p>Exfoliating toner for facial skincare.</p>', '<p>RYN Exfoliating Toner is a facial toner.</p><p><strong>Key Benefits</strong></p><ul><li>Exfoliating toner care</li></ul><p><strong>How to Use</strong></p><p>Follow the directions printed on the product packaging.</p>', 1, '2026-12-15 10:40:12', '2026-12-17 23:51:45', '[]', 0),
 (130, 'RYN Essence Skin Brightening Body Cream', 'ryn-essence-skin-brightening-body-cream', 13, 19, NULL, 'GGS-00111068', 5799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797404856-whatsapp-image-2026-12-11-at-184422.jpeg', '<p>Body cream for moisturising and brightening care.</p>', '<p>RYN Essence Skin Brightening Body Cream is a body cream with skin brightening benefits. It is described as a nourishing moisturiser for softer and more radiant looking skin.</p><p><strong>Key Benefits</strong></p><ul><li>Moisturises skin</li><li>Supports a brighter looking appearance</li></ul><p><strong>How to Use</strong></p><p>Apply to clean skin and follow packaging directions.</p>', 0, '2026-12-15 10:40:12', '2026-12-16 07:44:23', '[]', 0),
 (131, 'WIX Cocoa Butter Moisturizing Cream', 'wix-cocoa-butter-moisturizing-cream', 3, 19, NULL, 'GGS-00111069', 3999.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797404895-whatsapp-image-2026-12-11-at-184445.jpeg', '<p>Cocoa butter cream for dry skin care.</p>', '<p>WIX Cocoa Butter Moisturizing Cream is a moisturising cream with cocoa butter benefits. It is described as a nourishing cream for soft and supple skin.</p><p><strong>Key Benefits</strong></p><ul><li>Moisturises skin</li><li>Helps soften dry skin</li></ul><p><strong>Key Ingredients</strong></p><ul><li>Cocoa butter</li></ul><p><strong>How to Use</strong></p><p>Apply to clean skin and follow packaging directions.</p>', 1, '2026-12-15 10:40:12', '2026-12-16 10:56:55', '[]', 0),
-(132, 'Vivida Body Cream with Turmeric, Vitamin C, E & Ginger', 'vivida-body-cream-with-turmeric-vitamin-c-e-ginger', NULL, 19, NULL, 'GGS-00111070', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797406395-whatsapp-image-2026-12-14-at-151426.jpeg', 'Body cream with turmeric, vitamins C and E and ginger.', '<p>Vivida Body Cream with Turmeric, Vitamin C, E &amp; Ginger is a body cream with turmeric, Vitamin C, Vitamin E and ginger. It is described as a nourishing moisturiser for softer and radiant looking skin.</p><p><strong>Key Benefits</strong></p><ul><li>Moisturises skin</li><li>Supports a brighter looking appearance</li></ul><p><strong>Key Ingredients</strong></p><ul><li>Turmeric</li><li>Vitamin C</li><li>Vitamin E</li><li>Ginger</li></ul><p><strong>How to Use</strong></p><p>Apply to clean skin and follow packaging directions.</p>', 1, '2026-12-15 10:40:12', '2026-12-16 10:56:41', '[]', 0),
-(134, 'De Blanche Mango Glow Brightening Cream', 'de-blanche-mango-glow-brightening-cream', 10, 19, NULL, 'GGS-00111072', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797405308-whatsapp-image-2026-12-14-at-151428.jpeg', '<p>Mango glow cream with cocoa butter and shea butter.</p>', '<p>De Blanche Mango Glow Brightening Cream is a body cream described with cocoa butter, shea butter, mango and natural oils. It is described as a nourishing moisturiser for softer and radiant looking skin.</p><p><strong>Key Benefits</strong></p><ul><li>Moisturises skin</li><li>Helps soften dry skin</li><li>Supports a radiant looking appearance</li></ul><p><strong>Key Ingredients</strong></p><ul><li>Cocoa butter</li><li>Shea butter</li><li>Mango</li><li>Natural oils</li></ul><p><strong>How to Use</strong></p><p>Apply to clean skin and follow packaging directions.</p>', 0, '2026-12-15 10:40:12', '2026-12-16 07:44:23', '[]', 0),
+(132, 'Vivida Body Cream with Turmeric, Vitamin C, E & Ginger', 'vivida-body-cream-with-turmeric-vitamin-c-e-ginger', NULL, 19, NULL, 'GGS-00111070', 4499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797406395-whatsapp-image-2026-12-14-at-151426.jpeg', 'Body cream with turmeric, vitamins C and E and ginger.', '<p>Vivida Body Cream with Turmeric, Vitamin C, E &amp; Ginger is a body cream with turmeric, Vitamin C, Vitamin E and ginger. It is described as a nourishing moisturiser for softer and radiant looking skin.</p><p><strong>Key Benefits</strong></p><ul><li>Moisturises skin</li><li>Supports a brighter looking appearance</li></ul><p><strong>Key Ingredients</strong></p><ul><li>Turmeric</li><li>Vitamin C</li><li>Vitamin E</li><li>Ginger</li></ul><p><strong>How to Use</strong></p><p>Apply to clean skin and follow packaging directions.</p>', 1, '2026-12-15 10:40:12', '2026-12-18 07:12:05', '[]', 0),
+(134, 'De Blanche Mango Glow Brightening Cream', 'de-blanche-mango-glow-brightening-cream', 10, 19, NULL, 'GGS-00111072', 5999.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797405308-whatsapp-image-2026-12-14-at-151428.jpeg', '<p>Mango glow cream with cocoa butter and shea butter.</p>', '<p>De Blanche Mango Glow Brightening Cream is a body cream described with cocoa butter, shea butter, mango and natural oils. It is described as a nourishing moisturiser for softer and radiant looking skin.</p><p><strong>Key Benefits</strong></p><ul><li>Moisturises skin</li><li>Helps soften dry skin</li><li>Supports a radiant looking appearance</li></ul><p><strong>Key Ingredients</strong></p><ul><li>Cocoa butter</li><li>Shea butter</li><li>Mango</li><li>Natural oils</li></ul><p><strong>How to Use</strong></p><p>Apply to clean skin and follow packaging directions.</p>', 0, '2026-12-15 10:40:12', '2026-12-18 07:12:05', '[]', 0),
 (135, 'Vivida Extra Glow Serum', 'vivida-extra-glow-serum', 5, 11, NULL, 'GGS-00111073', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797408967-whatsapp-image-2026-12-14-at-195938.jpeg', '<p>A brightening facial serum formulated with collagen, niacinamide, and vitamin C to boost radiance and support smoother-looking skin.</p>', '<p>Achieve a luminous, refreshed complexion with the Vivida Extra Glow Serum. Infused with a targeted blend of collagen, niacinamide, and vitamin C, this lightweight formula works to visibly brighten dull skin, even out skin tone, and enhance natural elasticity. It absorbs smoothly into the skin to deliver essential hydration, leaving your face looking dewy, revitalized, and healthy.</p>', 0, '2026-12-16 11:00:04', '2026-12-16 11:17:06', '[]', 0),
 (136, 'Blanche Vitamin C Brightening Serum', 'blanche-vitamin-c-brightening-serum', 17, 33, NULL, 'GGS-00111074', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797409007-whatsapp-image-2026-12-14-at-195939.jpeg', '<p>An active vitamin C treatment serum designed to fade dark spots, improve skin tone, and restore natural radiance.</p>', '<p>Revitalize dull and uneven skin with the Blanche Brightening Serum. Powered by active vitamin C, this daily treatment targets hyperpigmentation to visibly fade dark spots and promote a clearer, more uniform complexion. Its nourishing formula boosts overall glow and radiance while helping your skin maintain a healthy, vibrant appearance.</p>', 0, '2026-12-16 11:00:04', '2026-12-16 11:16:47', '[]', 0),
 (137, 'Manjano Snail Face Serum', 'manjano-snail-face-serum', 15, 32, NULL, 'GGS-00111075', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797409062-whatsapp-image-2026-12-14-at-195939-1.jpeg', '<p>A deeply moisturizing snail mucin and collagen serum that repairs dryness and reduces visible signs of aging.</p>', '<p>Nourish and rejuvenate your complexion with the Manjano Snail Face Serum. Enriched with snail secretion filtrate and collagen, this fast-absorbing essence penetrates deeply to deliver intense moisture and replenish dry, tired skin. It helps smooth the appearance of fine lines, supports skin barrier repair, and restores a soft, youthful, and healthy glow.</p>', 0, '2026-12-16 11:00:04', '2026-12-16 11:17:43', '[]', 0),
@@ -1825,105 +1936,105 @@ INSERT INTO `su_products` (`id`, `name`, `slug`, `brand_id`, `category_id`, `lab
 (141, 'Wix Advanced Brighten Hydric Serum', 'wix-advanced-brighten-hydric-serum', 3, 33, NULL, 'GGS-00111079', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797409243-whatsapp-image-2026-12-14-at-195940-3.jpeg', '<p>An intensive anti-aging and youth-restoring serum designed to brighten dull skin and deliver deep hydration.</p>', '<p>Rejuvenate your skin\'s natural vitality with the Wix Advanced Brighten Hydric Serum. This intensive, youth-restoring treatment combines skin-brightening actives with deep moisture replenishment to combat dullness and visible signs of aging. It works to refine skin texture, boost elasticity, and restore a supple, radiant, and youthful-looking complexion.</p>', 0, '2026-12-16 11:00:04', '2026-12-16 11:20:43', '[]', 0),
 (142, 'Wix Vitamin C Skin Boost', 'wix-vitamin-c-skin-boost', 3, 33, NULL, 'GGS-00111080', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797409268-whatsapp-image-2026-12-14-at-195941.jpeg', '<p>An instant-smoothing facial serum enriched with vitamin C-rich camu camu extract to revitalize and refine skin texture.</p>', '<p>Give your complexion an immediate surge of radiance with the Wix Vitamin C Skin Boost. Infused with camu camu extract—a potent natural source of vitamin C—this instant-smoothing treatment helps visibly refine uneven texture, brighten tired skin, and support a healthy glow. Its lightweight formula glides on smoothly to leave your skin feeling velvety soft, hydrated, and refreshed.</p>', 0, '2026-12-16 11:00:04', '2026-12-16 11:21:09', '[]', 0),
 (143, 'La Vista Organic Vitamin C Serum', 'la-vista-organic-vitamin-c-serum', 14, 33, NULL, 'GGS-00111081', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797409303-whatsapp-image-2026-12-14-at-195942-2.jpeg', '<p>A professional-grade brightening serum blending 20% vitamin C, vitamin E, and hyaluronic acid for radiant, hydrated skin.</p>', '<p>Elevate your daily skincare routine with the La Vista Organic Vitamin C Brightening Serum. This professional facial formula combines 20% vitamin C with antioxidant-rich vitamin E and moisture-locking hyaluronic acid to deeply hydrate while visibly brightening your complexion. It helps fade uneven tone, smooth fine lines, and protect against environmental stressors for a plumper, glowing finish.</p>', 0, '2026-12-16 11:00:04', '2026-12-16 11:21:43', '[]', 0),
-(144, 'La Vista Organic Vitamin C Toner', 'la-vista-organic-vitamin-c-toner', 14, 30, NULL, 'GGS-00111082', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797409339-whatsapp-image-2026-12-14-at-195942-3.jpeg', '<p>A refreshing professional facial toner formulated with vitamin C and hyaluronic acid to hydrate, brighten, and prep the skin.</p>', '<p>Balance and revitalize your complexion with the La Vista Organic Brightening Facial Toner. Infused with energizing vitamin C and deeply hydrating hyaluronic acid, this gentle formula sweeps away lingering impurities while restoring essential moisture. It helps visibly brighten dull skin, refine uneven tone, and leave your face feeling clean, supple, and ready for the next steps in your skincare routine.</p>', 0, '2026-12-16 11:00:04', '2026-12-16 11:22:19', '[]', 0),
+(144, 'La Vista Organic Vitamin C Toner', 'la-vista-organic-vitamin-c-toner', 14, 30, NULL, 'GGS-00111082', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797409339-whatsapp-image-2026-12-14-at-195942-3.jpeg', '<p>A refreshing professional facial toner formulated with vitamin C and hyaluronic acid to hydrate, brighten, and prep the skin.</p>', '<p>Balance and revitalize your complexion with the La Vista Organic Brightening Facial Toner. Infused with energizing vitamin C and deeply hydrating hyaluronic acid, this gentle formula sweeps away lingering impurities while restoring essential moisture. It helps visibly brighten dull skin, refine uneven tone, and leave your face feeling clean, supple, and ready for the next steps in your skincare routine.</p>', 1, '2026-12-16 11:00:04', '2026-12-17 02:16:35', '[]', 0),
 (145, 'Saffron Fast Glow Serum', 'saffron-fast-glow-serum', 20, 33, NULL, 'GGS-00111083', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797409366-whatsapp-image-2026-12-14-at-195943.jpeg', '<p>A fast-acting facial serum designed to revive dull complexions and deliver a luminous, radiant glow.</p>', '<p>Achieve an instant boost of radiance with the Saffron Fast Glow Serum. Crafted to combat tired, lackluster skin, this lightweight treatment absorbs effortlessly to visibly brighten your complexion and promote a smoother, more even appearance. It delivers lasting hydration and luminosity, leaving your skin looking refreshed, healthy, and naturally glowing.</p>', 0, '2026-12-16 11:00:04', '2026-12-16 11:22:47', '[]', 0),
 (146, 'Vivida Anti Aging Serum', 'vivida-anti-aging-serum', 5, 33, NULL, 'GGS-00111084', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797409399-whatsapp-image-2026-12-14-at-195943-1.jpeg', '<p>A revitalizing anti-aging facial serum formulated to smooth fine lines, boost hydration, and restore a youthful-looking complexion.</p>', '<p>Target visible signs of aging with the Vivida Anti Aging Serum. This nourishing daily treatment works to soften the appearance of fine lines and wrinkles while supporting skin elasticity and firmness. Its hydrating formula replenishes lost moisture and revitalizes tired skin, helping you maintain a smoother, plumper, and more youthful radiance.</p>', 0, '2026-12-16 11:00:04', '2026-12-16 11:23:19', '[]', 0),
 (147, 'Speed Glow Vitamin C Serum', 'speed-glow-vitamin-c-serum', 8, 33, NULL, 'GGS-00111085', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797409428-whatsapp-image-2026-12-14-at-195944.jpeg', '<p>A high-potency 60% active vitamin C serum that brightens skin tone, fades dark spots, and calms redness.</p>', '<p>Transform dull and uneven skin with the Speed Glow Vitamin C Brightening and Anti Aging Serum. Powered by 60% active vitamin C, this intensive formula works to visibly fade dark spots, improve overall skin tone, and reduce the appearance of fine lines. It also helps calm redness and support a healthy skin barrier, leaving your complexion looking brighter, smoother, and younger.</p>', 0, '2026-12-16 11:00:04', '2026-12-16 11:23:49', '[]', 0),
-(148, 'Reet Glow Body Oil', 'reet-glow-body-oil', 21, 15, NULL, 'GGS-00111086', 3000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797410297-whatsapp-image-2026-12-14-at-194802.jpeg', '<p>A nourishing body essence oil designed to soften, smooth, and leave your skin with a healthy, radiant glow.</p>', '<p>Pamper your skin with the Reet Glow Body Oil from Reet Beauty Products. Crafted to condition and revitalize dry or dull skin, this silky essence oil locks in essential moisture to leave your body feeling noticeably softer, smoother, and supple. With regular care, it promotes a healthy, luminous complexion from head to toe.</p>', 0, '2026-12-16 11:31:32', '2026-12-16 11:38:17', '[]', 0),
-(149, 'Glow Plus Glutathione Vitamin C Oil', 'glow-plus-glutathione-vitamin-c-oil', 7, 15, NULL, 'GGS-00111087', 3000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797410317-whatsapp-image-2026-12-14-at-194803-1.jpeg', '<p>A brightening face and body serum oil formulated with glutathione and vitamin C to target dark spots, uneven areas, and dryness.</p>', '<p>Achieve a clearer, more luminous complexion with the Glow Plus Glutathione and Vitamin C Face &amp; Body Serum Oil. Infused with powerful antioxidants, this hydrating oil works to visibly brighten dull skin, fade dark spots, and improve the appearance of stubborn areas like knuckles, underarms, and stretch marks. It delivers lasting moisture for a smooth, dewy glass-skin finish.</p>', 0, '2026-12-16 11:31:32', '2026-12-16 11:38:37', '[]', 0),
+(148, 'Reet Glow Body Oil', 'reet-glow-body-oil', 21, 15, NULL, 'GGS-00111086', 3000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797410297-whatsapp-image-2026-12-14-at-194802.jpeg', '<p>A nourishing body essence oil designed to soften, smooth, and leave your skin with a healthy, radiant glow.</p>', '<p>Pamper your skin with the Reet Glow Body Oil from Reet Beauty Products. Crafted to condition and revitalize dry or dull skin, this silky essence oil locks in essential moisture to leave your body feeling noticeably softer, smoother, and supple. With regular care, it promotes a healthy, luminous complexion from head to toe.</p>', 1, '2026-12-16 11:31:32', '2026-12-17 08:39:48', '[]', 0),
+(149, 'Glow Plus Glutathione Vitamin C Oil', 'glow-plus-glutathione-vitamin-c-oil', 7, 15, NULL, 'GGS-00111087', 3000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797410317-whatsapp-image-2026-12-14-at-194803-1.jpeg', '<p>A brightening face and body serum oil formulated with glutathione and vitamin C to target dark spots, uneven areas, and dryness.</p>', '<p>Achieve a clearer, more luminous complexion with the Glow Plus Glutathione and Vitamin C Face &amp; Body Serum Oil. Infused with powerful antioxidants, this hydrating oil works to visibly brighten dull skin, fade dark spots, and improve the appearance of stubborn areas like knuckles, underarms, and stretch marks. It delivers lasting moisture for a smooth, dewy glass-skin finish.</p>', 2, '2026-12-16 11:31:32', '2026-12-17 07:39:50', '[]', 0),
 (150, 'RYN Essence Bikini and Body Oil', 'ryn-essence-bikini-and-body-oil', 13, 15, NULL, 'GGS-00111088', 3000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797410340-whatsapp-image-2026-12-14-at-194803.jpeg', '<p>A targeted moisturizing and brightening oil crafted to unify skin tone and clear dark spots on the bikini area, inner thighs, and body.</p>', '<p>Restore confidence and radiance to uneven skin with the RYN Essence Bikini &amp; Body Oil. Specially formulated to moisturize, brighten, and unify your complexion, this lightweight oil targets stubborn discoloration, dark underarms, inner thighs, and dark spots. It absorbs comfortably into the skin to leave sensitive and body areas feeling soft, balanced, and glowing.</p>', 0, '2026-12-16 11:31:32', '2026-12-16 11:39:00', '[]', 0),
-(151, 'Vivida Turmeric and Vitamin C Oil', 'vivida-turmeric-and-vitamin-c-oil', 5, 15, NULL, 'GGS-00111089', 3000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797410360-whatsapp-image-2026-12-14-at-194804.jpeg', '<p>A firming and brightening face and body oil enriched with turmeric and vitamin C to reduce pigmentation and boost skin elasticity.</p>', '<p>Revitalize and firm your complexion with the Vivida Turmeric &amp; Vitamin C Oil. Blending antioxidant-rich turmeric with brightening vitamin C, this certified organic face and body treatment works to visibly fade hyperpigmentation, smooth signs of aging, and enhance natural skin elasticity. It nourishes deeply to reveal a clearer, firmer, and more radiant glow.</p>', 0, '2026-12-16 11:31:32', '2026-12-16 11:39:20', '[]', 0),
-(152, 'Vivida Extra Glow Oil', 'vivida-extra-glow-oil', 5, 15, NULL, 'GGS-00111090', 3000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797410383-whatsapp-image-2026-12-14-at-194805-1.jpeg', '<p>A luxurious brightening body oil formulated to hydrate, soften, and illuminate dull skin for an effortless all-over glow.</p>', '<p>Elevate your daily body care routine with the Vivida Extra Glow Oil. Designed to replenish moisture and revive lackluster skin, this silky, fast-absorbing oil melts effortlessly onto the body to smooth rough texture and enhance natural luminosity. It leaves your skin feeling velvety soft, deeply nourished, and visibly glowing.</p>', 0, '2026-12-16 11:31:32', '2026-12-16 11:39:44', '[]', 0),
-(153, 'Pearl Essential Oil', 'pearl-essential-oil', 22, 15, NULL, 'GGS-00111091', 3000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797410404-whatsapp-image-2026-12-14-at-194805.jpeg', '<p>A nourishing face and body essential oil enriched with vitamins A and E for all skin types.</p>', '<p>Pamper your skin from head to toe with Pearl Essential Oil. Formulated with a conditioning blend of essential oils alongside antioxidant vitamins A and E, this versatile face and body oil deeply hydrates, softens rough texture, and enhances natural radiance. Gentle enough for all skin types, it absorbs comfortably to leave your complexion smooth, balanced, and healthy.</p>', 0, '2026-12-16 11:31:32', '2026-12-16 11:40:04', '[]', 0),
-(154, 'Manjano Premium Turmeric Oil', 'manjano-premium-turmeric-oil', 15, 15, NULL, 'GGS-00111092', 3000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797410425-whatsapp-image-2026-12-14-at-194806.jpeg', '<p>A pure turmeric and vitamin E infused oil designed to fade dark spots, smooth skin, and target signs of aging.</p>', '<p>Restore an even, youthful glow with Manjano Premium Turmeric Oil. Enriched with pure turmeric extract, vitamin E, and nutrient-rich plant oils, this restorative formula works to visibly brighten dullness, reduce dark spots, and soften signs of aging. It helps refine pore appearance while locking in essential moisture, leaving your skin feeling velvety soft and revitalized.</p>', 0, '2026-12-16 11:31:32', '2026-12-16 11:40:25', '[]', 0),
-(155, 'La Vista Whitening Turmeric Oil', 'la-vista-whitening-turmeric-oil', 14, 15, NULL, 'GGS-00111093', 3000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797410487-whatsapp-image-2026-12-14-at-194807.jpeg', '<p>An active-repair face and body turmeric oil formulated to brighten uneven skin tone and fade stubborn dark marks.</p>', '<p>Target discoloration and uneven areas with the La Vista Whitening Turmeric Oil. Crafted for both the face and body, this active-repair formula helps fade dark spots, brighten dark knuckles and underarms, and smooth visible signs of aging. It delivers lasting hydration to leave your complexion looking clearer, softer, and noticeably more radiant.</p>', 0, '2026-12-16 11:31:32', '2026-12-16 11:41:27', '[]', 0),
+(151, 'Vivida Turmeric and Vitamin C Oil', 'vivida-turmeric-and-vitamin-c-oil', 5, 15, NULL, 'GGS-00111089', 3000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797410360-whatsapp-image-2026-12-14-at-194804.jpeg', '<p>A firming and brightening face and body oil enriched with turmeric and vitamin C to reduce pigmentation and boost skin elasticity.</p>', '<p>Revitalize and firm your complexion with the Vivida Turmeric &amp; Vitamin C Oil. Blending antioxidant-rich turmeric with brightening vitamin C, this certified organic face and body treatment works to visibly fade hyperpigmentation, smooth signs of aging, and enhance natural skin elasticity. It nourishes deeply to reveal a clearer, firmer, and more radiant glow.</p>', 1, '2026-12-16 11:31:32', '2026-12-17 07:44:41', '[]', 0),
+(152, 'Vivida Extra Glow Oil', 'vivida-extra-glow-oil', 5, 15, NULL, 'GGS-00111090', 3000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797410383-whatsapp-image-2026-12-14-at-194805-1.jpeg', '<p>A luxurious brightening body oil formulated to hydrate, soften, and illuminate dull skin for an effortless all-over glow.</p>', '<p>Elevate your daily body care routine with the Vivida Extra Glow Oil. Designed to replenish moisture and revive lackluster skin, this silky, fast-absorbing oil melts effortlessly onto the body to smooth rough texture and enhance natural luminosity. It leaves your skin feeling velvety soft, deeply nourished, and visibly glowing.</p>', 2, '2026-12-16 11:31:32', '2026-12-18 10:15:53', '[]', 0),
+(153, 'Pearl Essential Oil', 'pearl-essential-oil', 22, 15, NULL, 'GGS-00111091', 3000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797410404-whatsapp-image-2026-12-14-at-194805.jpeg', '<p>A nourishing face and body essential oil enriched with vitamins A and E for all skin types.</p>', '<p>Pamper your skin from head to toe with Pearl Essential Oil. Formulated with a conditioning blend of essential oils alongside antioxidant vitamins A and E, this versatile face and body oil deeply hydrates, softens rough texture, and enhances natural radiance. Gentle enough for all skin types, it absorbs comfortably to leave your complexion smooth, balanced, and healthy.</p>', 2, '2026-12-16 11:31:32', '2026-12-17 01:34:07', '[]', 0),
+(154, 'Manjano Premium Turmeric Oil', 'manjano-premium-turmeric-oil', 15, 15, NULL, 'GGS-00111092', 2800.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797410425-whatsapp-image-2026-12-14-at-194806.jpeg', '<p>A pure turmeric and vitamin E infused oil designed to fade dark spots, smooth skin, and target signs of aging.</p>', '<p>Restore an even, youthful glow with Manjano Premium Turmeric Oil. Enriched with pure turmeric extract, vitamin E, and nutrient-rich plant oils, this restorative formula works to visibly brighten dullness, reduce dark spots, and soften signs of aging. It helps refine pore appearance while locking in essential moisture, leaving your skin feeling velvety soft and revitalized.</p>', 0, '2026-12-16 11:31:32', '2026-12-18 07:12:05', '[]', 0),
+(155, 'La Vista Whitening Turmeric Oil', 'la-vista-whitening-turmeric-oil', 14, 15, NULL, 'GGS-00111093', 3000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797410487-whatsapp-image-2026-12-14-at-194807.jpeg', '<p>An active-repair face and body turmeric oil formulated to brighten uneven skin tone and fade stubborn dark marks.</p>', '<p>Target discoloration and uneven areas with the La Vista Whitening Turmeric Oil. Crafted for both the face and body, this active-repair formula helps fade dark spots, brighten dark knuckles and underarms, and smooth visible signs of aging. It delivers lasting hydration to leave your complexion looking clearer, softer, and noticeably more radiant.</p>', 2, '2026-12-16 11:31:32', '2026-12-17 23:58:33', '[]', 0),
 (156, 'Marina Glow Oil', 'marina-glow-oil', 23, 15, NULL, 'GGS-00111094', 3000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797410510-whatsapp-image-2026-12-14-at-194809.jpeg', '<p>A brightening body oil infused with vitamins C and E to nourish, illuminate, and smooth the skin.</p>', '<p>Give your skin a luminous boost with Marina Glow Oil. Enriched with antioxidant vitamins C and E, this lightweight moisturizing oil works to lift dullness, improve overall skin tone, and lock in lasting hydration. It glides smoothly over the skin to leave your body feeling soft, refreshed, and naturally glowing.</p>', 0, '2026-12-16 11:31:32', '2026-12-16 11:41:50', '[]', 0),
-(157, 'Wix Advanced Youth Restoring Oil', 'wix-advanced-youth-restoring-oil', 3, 15, NULL, 'GGS-00111095', 3000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797410689-whatsapp-image-2026-12-11-at-184505.jpeg', '<p>A lightweight water-in-oil youth-restoring treatment that replumps, smooths, and illuminates the skin.</p>', '<p>Rejuvenate tired, aging skin with the Wix Advanced Youth Restoring Oil. Featuring a silky, fast-absorbing texture, this replenishing treatment works to plump fine lines, refine uneven texture, and restore natural luminosity without feeling heavy. It leaves your skin looking smoother, firmer, and visibly revitalized.</p>', 0, '2026-12-16 11:31:32', '2026-12-16 11:44:49', '[]', 0),
-(158, 'Serenite Body Oil', 'serenite-body-oil', 24, 15, NULL, 'GGS-00111096', 3000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797410741-whatsapp-image-2026-12-14-at-195056.jpeg', '<p>A brightening body oil infused with pomegranate, vitamin C, alpha arbutin, and glutathione to target pigmentation and discoloration.</p>', '<p>Reveal a clearer, more radiant complexion with Serenite Body Oil. Powered by a targeted blend of pomegranate, vitamin C oil, alpha arbutin, and glutathione, this nourishing formula works to fade dark spots, pigmentation, and uneven discoloration across the body. It leaves your skin feeling deeply hydrated, smooth, and luminous.</p>', 0, '2026-12-16 11:31:32', '2026-12-16 11:45:41', '[]', 0),
+(157, 'Wix Advanced Youth Restoring Oil', 'wix-advanced-youth-restoring-oil', 3, 15, NULL, 'GGS-00111095', 3000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797410689-whatsapp-image-2026-12-11-at-184505.jpeg', '<p>A lightweight water-in-oil youth-restoring treatment that replumps, smooths, and illuminates the skin.</p>', '<p>Rejuvenate tired, aging skin with the Wix Advanced Youth Restoring Oil. Featuring a silky, fast-absorbing texture, this replenishing treatment works to plump fine lines, refine uneven texture, and restore natural luminosity without feeling heavy. It leaves your skin looking smoother, firmer, and visibly revitalized.</p>', 1, '2026-12-16 11:31:32', '2026-12-17 13:05:47', '[]', 0),
+(158, 'Serenite Body Oil', 'serenite-body-oil', 24, 15, NULL, 'GGS-00111096', 3000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797410741-whatsapp-image-2026-12-14-at-195056.jpeg', '<p>A brightening body oil infused with pomegranate, vitamin C, alpha arbutin, and glutathione to target pigmentation and discoloration.</p>', '<p>Reveal a clearer, more radiant complexion with Serenite Body Oil. Powered by a targeted blend of pomegranate, vitamin C oil, alpha arbutin, and glutathione, this nourishing formula works to fade dark spots, pigmentation, and uneven discoloration across the body. It leaves your skin feeling deeply hydrated, smooth, and luminous.</p>', 2, '2026-12-16 11:31:32', '2026-12-17 07:03:50', '[]', 0),
 (159, 'Obby Aggy Radiant Glow Body Gel Oil', 'obby-aggy-radiant-glow-body-gel-oil', 18, 15, NULL, 'GGS-00111097', 3000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797410769-whatsapp-image-2026-12-14-at-195057-1.jpeg', '<p>A lightweight body gel-oil enriched with vitamins C and E to hydrate, brighten, and protect for visibly smoother skin.</p>', '<p>Lock in lasting moisture and luminosity with the Obby Aggy Radiant Glow Vitamin C and E Body Gel Oil. Combining the deep hydration of an oil with a smooth, cushiony gel texture, this conditioning formula helps brighten dull skin, protect against dryness, and refine uneven texture for visibly smoother, glowing skin.</p>', 0, '2026-12-16 11:31:32', '2026-12-16 11:46:10', '[]', 0),
-(160, 'RYN Essence Vitamin E Jelly Oil', 'ryn-essence-vitamin-e-jelly-oil', 13, 15, NULL, 'GGS-00111098', 3000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797410793-whatsapp-image-2026-12-14-at-195057.jpeg', '<p>A nourishing jelly body oil enriched with vitamin E to help improve stretch marks, firm, and enhance natural glow.</p>', '<p>Pamper and condition your skin with the RYN Essence Vitamin E Body Jelly Oil. Formulated to deeply moisturize and soften, this rich jelly oil helps reduce the appearance of stretch marks while working to firm and tone the skin. It absorbs comfortably to leave your body feeling smooth, supple, and naturally radiant.</p>', 0, '2026-12-16 11:31:32', '2026-12-16 11:46:33', '[]', 0),
-(161, 'De Blanche Mango Glow Body Oil', 'de-blanche-mango-glow-body-oil', 10, 15, NULL, 'GGS-00111099', 3000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797410818-whatsapp-image-2026-12-14-at-195058-1.jpeg', '<p>A brightening body oil blended with mango extract, niacinamide, glutathione, and ceramides to fade blemishes and improve stretch marks.</p>', '<p>Achieve an even, luminous glow with the De Blanche Mango Glow Body Oil. Enriched with mango extract, niacinamide, glutathione, ceramides, hyaluronic acid, and glycerin, this multi-action formula targets white spots, dark blemishes, and stretch marks while reinforcing your skin\'s moisture barrier. It leaves your body looking brighter, smoother, and deeply nourished.</p>', 0, '2026-12-16 11:31:32', '2026-12-16 11:46:59', '[]', 0);
+(160, 'RYN Essence Vitamin E Jelly Oil', 'ryn-essence-vitamin-e-jelly-oil', 13, 15, NULL, 'GGS-00111098', 3500.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797410793-whatsapp-image-2026-12-14-at-195057.jpeg', '<p>A nourishing jelly body oil enriched with vitamin E to help improve stretch marks, firm, and enhance natural glow.</p>', '<p>Pamper and condition your skin with the RYN Essence Vitamin E Body Jelly Oil. Formulated to deeply moisturize and soften, this rich jelly oil helps reduce the appearance of stretch marks while working to firm and tone the skin. It absorbs comfortably to leave your body feeling smooth, supple, and naturally radiant.</p>', 3, '2026-12-16 11:31:32', '2026-12-18 07:12:05', '[]', 0),
+(161, 'De Blanche Mango Glow Body Oil', 'de-blanche-mango-glow-body-oil', 10, 15, NULL, 'GGS-00111099', 3500.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797410818-whatsapp-image-2026-12-14-at-195058-1.jpeg', '<p>A brightening body oil blended with mango extract, niacinamide, glutathione, and ceramides to fade blemishes and improve stretch marks.</p>', '<p>Achieve an even, luminous glow with the De Blanche Mango Glow Body Oil. Enriched with mango extract, niacinamide, glutathione, ceramides, hyaluronic acid, and glycerin, this multi-action formula targets white spots, dark blemishes, and stretch marks while reinforcing your skin\'s moisture barrier. It leaves your body looking brighter, smoother, and deeply nourished.</p>', 0, '2026-12-16 11:31:32', '2026-12-18 07:12:05', '[]', 0);
 INSERT INTO `su_products` (`id`, `name`, `slug`, `brand_id`, `category_id`, `label_id`, `sku`, `price`, `sale_price`, `min_price`, `cost_price`, `price_ugx`, `sale_price_ugx`, `min_price_ugx`, `cost_price_ugx`, `currency`, `visibility`, `stock_quantity`, `track_stock`, `low_stock_threshold`, `is_variant`, `weight`, `length`, `width`, `height`, `condition`, `condition_notes`, `is_vat_exempt`, `is_active`, `thumbnail`, `short_description`, `detailed_description`, `views`, `created_at`, `updated_at`, `specifications`, `is_backorder`) VALUES
-(162, 'Goddess Glow Body Oil', 'goddess-glow-body-oil', 25, 15, NULL, 'GGS-00111100', 3000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797410226-whatsapp-image-2026-12-14-at-195058.jpeg', '<p>A silky, moisturizing body oil designed to nourish dry skin and leave you with a confident, luminous glow.</p>', '<p>Illuminate your skin from head to toe with Goddess Glow Body Oil. Crafted to replenish essential moisture and soften rough texture, this lightweight, fast-absorbing oil enhances your skin\'s natural radiance without feeling heavy. It leaves your body feeling velvety smooth, conditioned, and glowing with confidence.</p>', 0, '2026-12-16 11:31:32', '2026-12-16 11:37:06', '[]', 0),
+(162, 'Goddess Glow Body Oil', 'goddess-glow-body-oil', 25, 15, NULL, 'GGS-00111100', 3500.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797410226-whatsapp-image-2026-12-14-at-195058.jpeg', '<p>A silky, moisturizing body oil designed to nourish dry skin and leave you with a confident, luminous glow.</p>', '<p>Illuminate your skin from head to toe with Goddess Glow Body Oil. Crafted to replenish essential moisture and soften rough texture, this lightweight, fast-absorbing oil enhances your skin\'s natural radiance without feeling heavy. It leaves your body feeling velvety smooth, conditioned, and glowing with confidence.</p>', 0, '2026-12-16 11:31:32', '2026-12-18 07:12:05', '[]', 0),
 (163, 'Glowmol Super Whitening Serum', 'glowmol-super-whitening-serum', 2, 33, NULL, 'GGS-00111101', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797411277-whatsapp-image-2026-12-14-at-193645.jpeg', '<p>A concentrated lightening serum complex designed to brighten dull skin and promote a clearer, more even complexion.</p>', '<p>Reveal a visibly brighter, more luminous complexion with the Glowmol Super Whitening Serum. Formulated as a concentrated lightening complex, this targeted treatment works to lift dullness, fade uneven discoloration, and enhance natural clarity. Its lightweight texture absorbs smoothly into the skin to leave your face looking refreshed, balanced, and radiant.</p>', 0, '2026-12-16 11:53:20', '2026-12-16 11:54:38', '[]', 0),
 (164, 'Vivida Brightening and Glowing Serum', 'vivida-brightening-and-glowing-serum', 5, 33, NULL, 'GGS-00111102', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797411300-whatsapp-image-2026-12-14-at-193647.jpeg', '<p>A resurfacing brightening serum blending stabilized vitamin C with glycolic, ferulic, and lactic acids to smooth lines and fade dark spots.</p>', '<p>Target age spots, wrinkles, and expression lines with the Vivida Brightening and Glowing Serum. Enriched with stabilized vitamin C alongside an exfoliating complex of glycolic, ferulic, and lactic acids, this daily serum gently refines skin texture, evens out skin tone, and supports a firmer-looking appearance. With regular care, it promotes a smoother, healthier, and youthfully radiant complexion.</p>', 0, '2026-12-16 11:53:20', '2026-12-16 11:55:00', '[]', 0),
 (165, 'Nubiance Glow Whitening All | Areas Serum', 'nubiance-glow-whitening-all-areas-serum', 26, 33, NULL, 'GGS-00111103', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797411328-whatsapp-image-2026-12-14-at-193647-1.jpeg', '<p>A natural-extract brightening serum formulated to soften skin, clear blemishes, and even out tone across all areas.</p>', '<p>Achieve a uniform, luminous glow with the Nubiance Glow Whitening All | Areas Serum. Crafted with nourishing natural extracts, this multi-area treatment helps soften rough texture, fade stubborn blemishes and discoloration, and promote a balanced complexion. It absorbs cleanly without leaving a heavy residue, leaving your skin feeling smooth, refreshed, and radiant.</p>', 0, '2026-12-16 11:53:20', '2026-12-16 11:55:28', '[]', 0),
 (166, 'Manjano Extra Glow Whitening Serum', 'manjano-extra-glow-whitening-serum', 15, 33, NULL, 'GGS-00111104', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797411353-whatsapp-image-2026-12-14-at-193647-2.jpeg', '<p>An intensive brightening serum formulated to boost natural glow, fade discoloration, and promote an even complexion.</p>', '<p>Revitalize lackluster skin with the Manjano Extra Glow Whitening Serum. Designed to deliver targeted brightening care, this nourishing serum works to diminish uneven tone and dullness while locking in essential moisture. It helps restore clarity and smoothness, leaving your skin looking visibly brighter, softer, and radiant.</p>', 0, '2026-12-16 11:53:20', '2026-12-16 11:55:53', '[]', 0),
 (167, 'RYN Essence Lightening Serum', 'ryn-essence-lightening-serum', 13, 33, NULL, 'GGS-00111105', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797411427-whatsapp-image-2026-12-14-at-193648-1.jpeg', '<p>A concentrated lightening serum enriched with glutathione, vitamin C, and arbutin to brighten skin tone and fade dark spots.</p>', '<p>Enhance your skincare routine with the RYN Essence Lightening Serum. Powered by a proven trio of glutathione, vitamin C, and alpha arbutin, this targeted formula helps visibly reduce dark spots, hyperpigmentation, and uneven tone. Versatile enough for targeted care or blending into your favorite cream or lotion, it leaves your skin looking clearer, smoother, and naturally glowing.</p>', 0, '2026-12-16 11:53:20', '2026-12-16 11:57:08', '[]', 0),
 (168, 'Viera Whitening Serum', 'viera-whitening-serum', 27, 33, NULL, 'GGS-00111106', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797411448-whatsapp-image-2026-12-14-at-193648.jpeg', '<p>A rejuvenating and nourishing brightening serum designed to refresh dull skin and promote an even complexion.</p>', '<p>Restore vitality and clarity to your skin with the Viera Whitening Serum. Crafted as a rejuvenating and nourishing daily treatment, this lightweight formula works to visibly brighten dullness, support skin renewal, and promote a balanced, radiant tone. It absorbs smoothly into the skin to leave your complexion looking soft, refreshed, and luminous.</p>', 0, '2026-12-16 11:53:20', '2026-12-16 11:57:28', '[]', 0),
-(169, 'Blanche Papaya and Turmeric Serum', 'blanche-papaya-and-turmeric-serum', 17, 33, NULL, 'GGS-00111107', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797411471-whatsapp-image-2026-12-14-at-193650.jpeg', '<p>An extra-strong brightening concentrate infused with papaya and turmeric extracts to target dark spots, dark knuckles, and uneven tone.</p>', '<p>Target stubborn discoloration with the Blanche Super Whitening Serum with Papaya and Turmeric Extract. Formulated as an extra-strong brightening concentrate, this potent treatment helps visibly fade dark spots, lighten dark knuckles, and soothe skin discomfort while promoting a clearer complexion. It works to refine uneven areas and restore a smooth, radiant glow.</p>', 0, '2026-12-16 11:53:20', '2026-12-16 11:57:51', '[]', 0),
+(169, 'Blanche Papaya and Turmeric Serum', 'blanche-papaya-and-turmeric-serum', 17, 33, NULL, 'GGS-00111107', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797411471-whatsapp-image-2026-12-14-at-193650.jpeg', '<p>An extra-strong brightening concentrate infused with papaya and turmeric extracts to target dark spots, dark knuckles, and uneven tone.</p>', '<p>Target stubborn discoloration with the Blanche Super Whitening Serum with Papaya and Turmeric Extract. Formulated as an extra-strong brightening concentrate, this potent treatment helps visibly fade dark spots, lighten dark knuckles, and soothe skin discomfort while promoting a clearer complexion. It works to refine uneven areas and restore a smooth, radiant glow.</p>', 1, '2026-12-16 11:53:20', '2026-12-17 12:26:54', '[]', 0),
 (170, 'Royal Secret Carrot Serum', 'royal-secret-carrot-serum', 6, 33, NULL, 'GGS-00111108', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797411489-whatsapp-image-2026-12-14-at-193650-1.jpeg', '<p>A nourishing carrot-infused brightening serum designed to revitalize dull skin and enhance natural radiance.</p>', '<p>Achieve a vibrant, healthy-looking glow with the Royal Secret Super Whitening Carrot Serum. Enriched with skin-conditioning carrot extract, this silky treatment works to visibly brighten uneven skin tone, fade dark marks, and restore natural luminosity. Its lightweight formula absorbs effortlessly to leave your complexion feeling soft, hydrated, and refreshed.</p>', 0, '2026-12-16 11:53:20', '2026-12-16 11:58:09', '[]', 0),
-(171, 'Lemon Glow Ultimate Lightening Serum', 'lemon-glow-ultimate-lightening-serum', 28, 33, NULL, 'GGS-00111109', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797411512-whatsapp-image-2026-12-14-at-193651.jpeg', '<p>A brightening facial serum formulated with lemon peel and red lingonberry seed oil to clarify and illuminate the skin.</p>', '<p>Awaken tired, uneven skin with the Lemon Glow Ultimate Lightening Serum. Infused with energizing lemon peel extract and antioxidant-rich red lingonberry seed oil, this targeted formula helps lift dullness, fade discoloration, and promote a clearer, more uniform complexion. It delivers gentle nourishment while leaving your skin looking bright, smooth, and revitalized.</p>', 0, '2026-12-16 11:53:20', '2026-12-16 11:58:32', '[]', 0),
-(172, 'Dela Pure Glow Whitening Serum', 'dela-pure-glow-whitening-serum', 29, 33, NULL, 'GGS-00111110', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797411532-whatsapp-image-2026-12-14-at-193651-1.jpeg', '<p>A targeted brightening serum crafted to fade dark marks, even out skin tone, and boost natural radiance.</p>', '<p>Reveal a clearer, more luminous complexion with the Dela Pure Glow Whitening Serum. Designed to combat dullness and uneven pigmentation, this fast-absorbing serum works to visibly brighten your skin tone and enhance natural clarity. With consistent daily care, it leaves your face looking smooth, refreshed, and radiant.</p>', 0, '2026-12-16 11:53:20', '2026-12-16 11:58:53', '[]', 0),
-(173, 'De Blanche Mango Glow Serum', 'de-blanche-mango-glow-serum', 10, 33, NULL, 'GGS-00111111', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797411565-whatsapp-image-2026-12-14-at-193651-3.jpeg', '<p>A brightening and repairing serum enriched with glutathione, vitamin B3, mango extract, and snail extract for a smooth, radiant complexion.</p>', '<p>Nourish and revitalize your skin with the De Blanche Mango Glow Serum. Formulated with a potent blend of glutathione, vitamin B3, mango extract, and snail mucin, this multi-action treatment helps repair dull, stressed skin while visibly fading dark marks and uneven tone. It delivers deep hydration and antioxidant support to leave your complexion looking brighter, smoother, and refreshed.</p>', 0, '2026-12-16 11:53:20', '2026-12-16 11:59:25', '[]', 0),
+(171, 'Lemon Glow Ultimate Lightening Serum', 'lemon-glow-ultimate-lightening-serum', 28, 33, NULL, 'GGS-00111109', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797411512-whatsapp-image-2026-12-14-at-193651.jpeg', '<p>A brightening facial serum formulated with lemon peel and red lingonberry seed oil to clarify and illuminate the skin.</p>', '<p>Awaken tired, uneven skin with the Lemon Glow Ultimate Lightening Serum. Infused with energizing lemon peel extract and antioxidant-rich red lingonberry seed oil, this targeted formula helps lift dullness, fade discoloration, and promote a clearer, more uniform complexion. It delivers gentle nourishment while leaving your skin looking bright, smooth, and revitalized.</p>', 2, '2026-12-16 11:53:20', '2026-12-17 07:40:36', '[]', 0),
+(172, 'Dela Pure Glow Whitening Serum', 'dela-pure-glow-whitening-serum', 29, 33, NULL, 'GGS-00111110', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797411532-whatsapp-image-2026-12-14-at-193651-1.jpeg', '<p>A targeted brightening serum crafted to fade dark marks, even out skin tone, and boost natural radiance.</p>', '<p>Reveal a clearer, more luminous complexion with the Dela Pure Glow Whitening Serum. Designed to combat dullness and uneven pigmentation, this fast-absorbing serum works to visibly brighten your skin tone and enhance natural clarity. With consistent daily care, it leaves your face looking smooth, refreshed, and radiant.</p>', 1, '2026-12-16 11:53:20', '2026-12-17 14:52:45', '[]', 0),
+(173, 'De Blanche Mango Glow Serum', 'de-blanche-mango-glow-serum', 10, 33, NULL, 'GGS-00111111', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797411565-whatsapp-image-2026-12-14-at-193651-3.jpeg', '<p>A brightening and repairing serum enriched with glutathione, vitamin B3, mango extract, and snail extract for a smooth, radiant complexion.</p>', '<p>Nourish and revitalize your skin with the De Blanche Mango Glow Serum. Formulated with a potent blend of glutathione, vitamin B3, mango extract, and snail mucin, this multi-action treatment helps repair dull, stressed skin while visibly fading dark marks and uneven tone. It delivers deep hydration and antioxidant support to leave your complexion looking brighter, smoother, and refreshed.</p>', 0, '2026-12-16 11:53:20', '2026-12-18 07:12:05', '[]', 0),
 (174, 'Nubiani Active Serum', 'nubiani-active-serum', 30, 33, NULL, 'GGS-00111112', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797411600-whatsapp-image-2026-12-14-at-193652.jpeg', '<p>A targeted active serum formulated to fade dark spots, smooth uneven texture, and restore a clearer, glowing complexion.</p>', '<p>Achieve a visibly clearer and more balanced complexion with the Nubiani Active Serum. Crafted to target stubborn dark spots, blemishes, and uneven skin tone, this fast-absorbing formula works to refine skin texture and boost natural radiance. With consistent daily care, it leaves your skin looking smoother, brighter, and rejuvenated.</p>', 0, '2026-12-16 11:53:20', '2026-12-16 12:00:00', '[]', 0),
 (175, 'Pure Glow Maximum Strength Whitening Serum', 'pure-glow-maximum-strength-whitening-serum', 31, 33, NULL, 'GGS-00111113', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797411621-whatsapp-image-2026-12-14-at-193652-1.jpeg', '<p>A maximum-strength brightening serum infused with macadamia oil and curcumin extract to clarify and nourish uneven skin.</p>', '<p>Revitalize dull and discolored skin with the Pure Glow Maximum Strength Whitening Serum. Combining conditioning macadamia oil with antioxidant-rich curcumin extract, this intensive serum helps fade dark marks, even out skin tone, and support a healthy moisture barrier. It leaves your complexion feeling soft, nourished, and noticeably more luminous.</p>', 0, '2026-12-16 11:53:20', '2026-12-16 12:00:21', '[]', 0),
 (176, 'Wix Lemon Whitening Serum', 'wix-lemon-whitening-serum', 3, 33, NULL, 'GGS-00111114', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797411644-whatsapp-image-2026-12-14-at-193652-2.jpeg', '<p>A refreshing lemon-infused brightening serum designed to clarify dull skin and promote a luminous, even-toned glow.</p>', '<p>Awaken tired, lackluster skin with the Wix Lemon Whitening Serum. Enriched with energizing lemon extract, this lightweight daily serum works to lift dullness, fade minor discoloration, and refresh uneven skin tone. It absorbs cleanly without feeling heavy, leaving your complexion looking bright, balanced, and revitalized.</p>', 0, '2026-12-16 11:53:20', '2026-12-16 12:00:44', '[]', 0),
 (177, 'DrLolo Rapid Glow Anti | Marks Serum', 'drlolo-rapid-glow-anti-marks-serum', 9, 33, NULL, 'GGS-00111115', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797411690-whatsapp-image-2026-12-14-at-193654.jpeg', '<p>A fast-acting anti-marks serum enriched with natural extracts to brighten, moisturize, and promote an even skin tone.</p>', '<p>Target dark marks and uneven tone with the DrLolo Rapid Glow Anti-Marks Serum. Enriched with nourishing natural extracts, this rapid-action formula delivers lasting moisture while visibly brightening dull areas and fading stubborn blemishes. It absorbs comfortably into the skin to leave your complexion looking smoother, balanced, and radiant.</p>', 0, '2026-12-16 11:53:20', '2026-12-16 12:01:30', '[]', 0),
 (178, 'Pearl Essence Body Serum', 'pearl-essence-body-serum', 19, 26, NULL, 'GGS-00111116', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797411750-whatsapp-image-2026-12-14-at-193655.jpeg', '<p>An intensive lightening and unifying body serum designed to brighten skin, even out tone, and promote a smooth, radiant complexion.</p>', '<p>Achieve a flawless, luminous glow from head to toe with the Pearl Essence Body Serum. Formulated as an intensive lightening and tone-unifying treatment, this silky serum helps fade body discoloration, smooth rough texture, and restore natural radiance. It absorbs effortlessly to leave your skin feeling soft, hydrated, and visibly brighter.</p>', 0, '2026-12-16 11:53:20', '2026-12-16 12:02:30', '[]', 0),
-(179, 'KOEC Retinol Firming Eye Cream', 'koec-retinol-firming-eye-cream', 16, 25, NULL, 'GGS-00111117', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413158-whatsapp-image-2026-12-14-at-191955.jpeg', '<p>A firming eye cream formulated with retinol, niacinamide, collagen, and olive extract to reduce dark circles and under-eye puffiness.</p>', '<p>Revitalize tired eyes with the KOEC Retinol Firming Eye Cream. Infused with retinol serum, olea europaea (olive) extract, niacinamide, and collagen, this targeted eye treatment helps visibly reduce the appearance of dark circles, under-eye puffiness, and fine lines. Its smooth, nourishing formula absorbs gently around the delicate eye contour to leave skin looking firmer, brighter, and refreshed.</p>', 0, '2026-12-16 12:04:39', '2026-12-16 12:25:58', '[]', 0),
+(179, 'KOEC Retinol Firming Eye Cream', 'koec-retinol-firming-eye-cream', 16, 25, NULL, 'GGS-00111117', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413158-whatsapp-image-2026-12-14-at-191955.jpeg', '<p>A firming eye cream formulated with retinol, niacinamide, collagen, and olive extract to reduce dark circles and under-eye puffiness.</p>', '<p>Revitalize tired eyes with the KOEC Retinol Firming Eye Cream. Infused with retinol serum, olea europaea (olive) extract, niacinamide, and collagen, this targeted eye treatment helps visibly reduce the appearance of dark circles, under-eye puffiness, and fine lines. Its smooth, nourishing formula absorbs gently around the delicate eye contour to leave skin looking firmer, brighter, and refreshed.</p>', 1, '2026-12-16 12:04:39', '2026-12-17 10:50:57', '[]', 0),
 (180, 'KOEC Bomb Lifting Eye Gel', 'koec-bomb-lifting-eye-gel', 16, 25, NULL, 'GGS-00111118', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413181-whatsapp-image-2026-12-14-at-191955-1.jpeg', '<p>A lifting and firming eye gel powered by retinol, collagen, and niacinamide to revitalize and smooth the delicate eye area.</p>', '<p>Lift, firm, and awaken the look of your eyes with the KOEC Bomb Lifting Eye Gel. Blending retinol, collagen, and niacinamide, this lightweight gel formula comprehensively targets sagging, dullness, and fine lines around the eye contour. Equipped with a precision applicator tip, it delivers refreshing hydration to leave the eye area looking smoother, tighter, and revitalized.</p>', 0, '2026-12-16 12:04:39', '2026-12-16 12:26:21', '[]', 0),
 (181, 'Wix The Siren Anti | Aging Eye Cream', 'wix-the-siren-anti-aging-eye-cream', 3, 25, NULL, 'GGS-00111119', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413202-whatsapp-image-2026-12-14-at-191955-2.jpeg', '<p>A cooling roller-ball anti-aging eye cream designed to smooth fine lines, reduce puffiness, and refresh tired eyes.</p>', '<p>Target signs of aging and fatigue around the eyes with Wix The Siren Anti | Aging Eye Cream. Featuring a soothing metal roller-ball applicator, this nourishing eye treatment glides effortlessly over the skin to help de-puff, hydrate, and soften fine lines. It leaves the delicate under-eye area feeling refreshed, smooth, and youthfully radiant.</p>', 0, '2026-12-16 12:04:39', '2026-12-16 12:26:43', '[]', 0),
-(182, 'Manjano Eye Serum', 'manjano-eye-serum', 15, 25, NULL, 'GGS-00111120', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413222-whatsapp-image-2026-12-14-at-191956.jpeg', '<p>A 360-degree roller eye serum suitable for all skin types that visibly de-puffs, reduces dark circles, and smooths fine lines.</p>', '<p>Brighten and refresh your under-eye area with the Manjano Eye Serum. Designed with a cooling 360-degree roller applicator, this gentle formula works to visibly reduce puffiness, fade dark eye circles, and soften fine lines. Suitable for all skin types, it delivers lightweight hydration to leave the delicate skin around your eyes looking smooth, rested, and luminous.</p>', 0, '2026-12-16 12:04:39', '2026-12-16 12:27:03', '[]', 0),
-(183, 'Vivida Body Cream', 'vivida-body-cream', 5, 19, NULL, 'GGS-00111121', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413064-whatsapp-image-2026-12-14-at-151424-1.jpeg', '<p>A deeply moisturizing body cream formulated with vitamin C, vitamin E, and ginger to nourish, brighten, and soften the skin.</p>', '<p>Achieve healthy, radiant, and glowing skin with the Vivida Body Cream. Enriched with antioxidant vitamins C and E alongside revitalizing ginger extract, this rich daily cream delivers deep moisturization while helping brighten dullness and protect against dryness. It melts smoothly into the skin to soften rough texture and leave your body feeling supple and luminous.</p>', 0, '2026-12-16 12:09:13', '2026-12-16 12:24:24', '[]', 0),
-(184, 'Vita B3 Body Cream', 'vita-b3-body-cream', 32, 19, NULL, 'GGS-00111122', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413084-whatsapp-image-2026-12-14-at-151430-3.jpeg', '<p>A skin brightening and moisturizing face and body cream enriched with niacinamide, glutathione, alpha arbutin, shea butter, and hyaluronic acid.</p>', '<p>Nourish and brighten your complexion from head to toe with the Vita B3 Body Cream. Formulated with vitamin B3 (niacinamide), glutathione, alpha arbutin, jojoba oil, shea butter, vitamin E, glycerin, and hyaluronic acid, this gentle hypoallergenic cream helps brighten dull and uneven skin tone while fading the appearance of dark spots and blemishes. It reinforces your skin barrier for long-lasting hydration, leaving both face and body feeling smooth, soft, and radiant.</p>', 0, '2026-12-16 12:09:13', '2026-12-16 12:24:44', '[]', 0),
-(185, 'Glow Girl Body Cream', 'glow-girl-body-cream', 1, 19, NULL, 'GGS-00111123', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413108-whatsapp-image-2026-12-14-at-151424.jpeg', '<p>A rich, nourishing daily body cream designed to lock in moisture and leave your skin soft, smooth, and radiant.</p>', '<p>Treat your skin to everyday softness and luminosity with the Glow Girl Body Cream. Crafted to deeply hydrate and condition dry skin, this silky cream absorbs smoothly without leaving a heavy residue. With regular care, it helps maintain a supple, healthy, and naturally glowing complexion across your entire body.</p>', 0, '2026-12-16 12:09:13', '2026-12-16 12:25:08', '[]', 0),
-(186, 'La Vista Organic Turmeric Body Butter', 'la-vista-organic-turmeric-body-butter', 14, 19, NULL, 'GGS-00111124', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413132-whatsapp-image-2026-12-14-at-151432-1.jpeg', '<p>A rich, soothing turmeric body butter formulated to deeply nourish, soften dry skin, and calm irritation.</p>', '<p>Comfort and replenish dry, stressed skin with the La Vista Organic Turmeric Body Butter. Infused with pure, antioxidant-rich turmeric, this creamy body butter melts into the skin to deliver intense nourishment, calm sensitivity, and soften rough areas. It leaves your body feeling velvety smooth, balanced, and naturally radiant.</p>', 0, '2026-12-16 12:09:13', '2026-12-16 12:25:32', '[]', 0),
-(187, 'Vita B3 Face Cream', 'vita-b3-face-cream', 32, 20, NULL, 'GGS-00111125', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413022-whatsapp-image-2026-12-14-at-152237.jpeg', '<p>A brightening and anti-aging facial cream formulated with vitamin B3 to even skin tone, hydrate, and smooth fine lines.</p>', '<p>Revitalize dull and aging skin with the Vita B3 Face Cream. Enriched with vitamin B3 (niacinamide), this nourishing facial moisturizer works to visibly brighten uneven skin tone, soften early signs of aging, and lock in essential hydration. Its smooth, lightweight texture absorbs comfortably to leave your complexion looking clearer, firmer, and youthfully radiant.</p>', 0, '2026-12-16 12:21:53', '2026-12-16 12:23:42', '[]', 0),
-(188, 'Pearl Essence Cream', 'pearl-essence-cream', 19, 20, NULL, 'GGS-00111126', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413042-whatsapp-image-2026-12-14-at-152316.jpeg', '<p>A silky brightening and nourishing cream designed to hydrate, soften skin texture, and promote a luminous complexion.</p>', '<p>Indulge your skin with the Pearl Essence Cream from the Skin Silk, Whitening and Nourishing Series. Crafted to replenish moisture while visibly enhancing skin clarity, this velvety cream helps fade dullness, refine uneven tone, and leave your skin feeling supple and silky smooth. With consistent daily care, it promotes a healthy, radiant, and balanced glow.</p>', 0, '2026-12-16 12:21:53', '2026-12-16 12:24:02', '[]', 0),
-(189, 'Royal Secret Lightening Shower Gel', 'royal-secret-lightening-shower-gel', 6, 28, NULL, 'GGS-00111127', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413317-whatsapp-image-2026-12-14-at-161811.jpeg', '<p>A strong lightening shower gel enriched with carrot, glutathione, and turmeric to cleanse, brighten, and even out skin tone.</p>', '<p>Refresh and illuminate your skin with the Royal Secret Strong Lightening Shower Gel. Formulated with carrot extract, glutathione, and turmeric, this nourishing body wash gently cleanses away impurities while helping fade discoloration and promote a clearer, more radiant complexion. It leaves your skin feeling soft, hydrated, and smoothly balanced after every shower.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:28:38', '[]', 0),
-(190, 'Glowmol Exfoliating Shower Gel', 'glowmol-exfoliating-shower-gel', 2, 28, NULL, 'GGS-00111128', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413347-whatsapp-image-2026-12-14-at-161811-1.jpeg', '<p>A fruit-acid exfoliating shower gel designed to gently buff away dead skin, fade dark spots, and firm the skin.</p>', '<p>Reveal smoother, brighter-looking skin with the Glowmol Exfoliating Shower Gel. Powered by gentle fruit acids, this revitalizing wash exfoliates dull surface buildup while targeting dark spots and supporting a firmer appearance. Its rich lather cleanses deeply without over-drying, leaving your body feeling refreshed, soft, and luminous.</p>', 1, '2026-12-16 12:27:32', '2026-12-17 09:37:07', '[]', 0),
-(191, 'Nax Glow and Moisture Shower Gel', 'nax-glow-and-moisture-shower-gel', 11, 28, NULL, 'GGS-00111129', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413380-whatsapp-image-2026-12-14-at-161812.jpeg', '<p>A cleansing and nourishing body wash enriched with natural oils to soothe, soften, and rejuvenate all skin types.</p>', '<p>Elevate your daily shower routine with the Nax Glow &amp; Moisture Shower Gel. Infused with nourishing natural extracts and rich lathering cleansers, this rejuvenating body wash gently purifies the skin while helping calm irritation, clear blemishes, and restore lasting softness. Suitable for all skin types, it leaves your body feeling clean, hydrated, and delicately scented all day.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:29:41', '[]', 0),
-(192, 'Manjano Body Wash', 'manjano-body-wash', 15, 28, NULL, 'GGS-00111130', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413405-whatsapp-image-2026-12-14-at-161814.jpeg', '<p>A refreshing daily body wash crafted to cleanse, hydrate, and leave your skin feeling soft and revitalized.</p>', '<p>Cleanse and invigorate your skin from head to toe with the Manjano Body Wash. Designed to lift away daily dirt and excess oil without stripping essential moisture, this smooth-lathering wash helps maintain a healthy, supple complexion. It rinses clean to leave your body feeling fresh, smooth, and naturally radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:30:06', '[]', 0),
-(193, 'Pearl Essence Vitamin C Shower Gel', 'pearl-essence-vitamin-c-shower-gel', 19, 28, NULL, 'GGS-00111131', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413439-whatsapp-image-2026-12-14-at-161815.jpeg', '<p>A whitening exfoliating shower gel infused with vitamin C and glutathione to brighten dull skin and smooth rough texture.</p>', '<p>Brighten and polish your skin with the Pearl Essence Whitening Exfoliating Shower Gel with Vitamin C &amp; Glutathione. Combining gentle exfoliating beads with antioxidant-rich vitamin C and glutathione, this luxurious body wash buffs away dead skin cells while helping fade uneven tone. It leaves your body feeling silky soft, refreshed, and visibly glowing.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:30:39', '[]', 0),
-(195, 'Wix Pearl and Collagen Body Wash', 'wix-pearl-and-collagen-body-wash', 3, 28, NULL, 'GGS-00111133', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413542-whatsapp-image-2026-12-14-at-161816.jpeg', '<p>A cleansing and firming body wash formulated with pearl and collagen to refresh, tone, and smooth the skin.</p>', '<p>Invigorate your daily shower with the Wix Cleansing &amp; Firming Body Wash. Enriched with pearl extract and collagen, this rich-lathering wash gently cleanses away impurities while helping support skin firmness, elasticity, and hydration. It leaves your body feeling soft, refreshed, and luminous.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:32:23', '[]', 0),
-(196, 'Vivida Milk and Honey Shower Gel', 'vivida-milk-and-honey-shower-gel', 5, 28, NULL, 'GGS-00111134', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413611-whatsapp-image-2026-12-14-at-161816-1.jpeg', '<p>A nourishing shower gel blended with milk and honey to gently cleanse, soften, and leave your skin glowing.</p>', '<p>Indulge your senses with the Vivida Extra Glow Milk &amp; Honey Shower Gel. Infused with comforting milk proteins and moisturizing honey extract, this creamy wash lifts away daily buildup without drying out your skin. It helps smooth rough texture and restore natural radiance, leaving your body feeling velvety soft and refreshed.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:33:31', '[]', 0),
-(197, 'La Purrona Body Wash', 'la-purrona-body-wash', 12, 28, NULL, 'GGS-00111135', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413642-whatsapp-image-2026-12-14-at-161816-2.jpeg', '<p>A hydrating and smoothing body wash enriched with vitamin C, vitamin E, and jojoba to cleanse, firm, and brighten all skin types.</p>', '<p>Elevate your shower routine with the La Purrona Body Wash. Formulated with antioxidant vitamins C and E alongside nourishing jojoba, this deeply cleansing wash helps smooth, firm, and brighten your skin while leaving a long-lasting fragrance. Gentle enough for all skin types, it rinses clean to leave your body feeling supple and refreshed.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:34:03', '[]', 0),
-(198, 'Natural Coffee Scrub', 'natural-coffee-scrub', NULL, 28, NULL, 'GGS-00111136', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413669-whatsapp-image-2026-12-14-at-161817.jpeg', '<p>A gentle 100% natural coffee and raw sugar scrub designed to buff away dead skin, tone, and smooth uneven texture.</p>', '<p>Polish and revitalize your complexion with this 100% Natural Coffee Scrub. Crafted with fine-grain raw sugar, organic dark roast coffee powder, and raw honey, this exfoliating treatment gently buffs away dull surface buildup to promote skin renewal and an even tone. It deeply nourishes while refining rough texture, leaving your skin feeling smooth, soft, and energized.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:34:29', '[]', 0),
-(199, 'Wix Silky Coffee Scrub', 'wix-silky-coffee-scrub', 3, 28, NULL, 'GGS-00111137', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413697-whatsapp-image-2026-12-14-at-161817-1.jpeg', '<p>A face and body coffee scrub formulated to exfoliate dull skin, improve texture, and promote a smooth, radiant glow.</p>', '<p>Reveal velvety-soft skin from head to toe with the Wix Silky Original Coffee Scrub. Powered by exfoliating coffee bean particles and skin-conditioning ingredients, this enhanced face and body scrub gently sloughs away dead skin cells while helping improve the appearance of uneven texture, blemishes, and stretch marks. It leaves your skin feeling deeply nourished, smooth, and luminously radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:34:57', '[]', 0),
-(200, 'Molimix Glow Soap', 'molimix-glow-soap', 33, 28, NULL, 'GGS-00111138', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413868-whatsapp-image-2026-12-14-at-161817-2.jpeg', '<p>A whipped, rich-lathering bath soap designed to gently cleanse, exfoliate, and leave your skin with a healthy glow.</p>', '<p>Transform your shower routine with Molimix Glow Soap. Crafted with a lush, whipped texture that lathers richly upon contact with water, this nourishing wash lifts away surface buildup and dullness while softening rough skin. It rinses clean to leave your body feeling smooth, refreshed, and visibly radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:37:48', '[]', 0),
-(201, 'Elinna Glow Osha Prapra Moroccan Soap', 'elinna-glow-osha-prapra-moroccan-soap', 34, 28, NULL, 'GGS-00111139', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413896-whatsapp-image-2026-12-14-at-161817-3.jpeg', '<p>A traditional Moroccan-style black soap formulated to deeply cleanse, purify, and brighten uneven skin tone.</p>', '<p>Experience a spa-like cleanse with Elinna Glow Osha Prapra Moroccan Bleaching Soap. Inspired by classic Moroccan hammam rituals, this rich paste soap helps draw out impurities, soften dead skin for easy exfoliation, and fade uneven discoloration. With consistent care, it promotes a clearer, smoother, and more luminous complexion from head to toe.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:38:16', '[]', 0),
-(202, 'Lavender Glow Body Lotion', 'lavender-glow-body-lotion', 35, 19, NULL, 'GGS-00111140', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413922-whatsapp-image-2026-12-14-at-180632.jpeg', '<p>A soothing, moisturizing body lotion designed to hydrate dry skin and leave a soft, luminous finish.</p>', '<p>Comfort and replenish your skin with the Lavender Glow Body Lotion. Formulated to lock in lasting moisture while gently calming dryness, this silky lotion absorbs smoothly without feeling greasy. It helps soften rough texture and enhance your skin\'s natural radiance, leaving your body feeling supple and delicately scented.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:38:43', '[]', 0),
-(203, 'Marina Glow Super Lightening Lotion', 'marina-glow-super-lightening-lotion', 23, 19, NULL, 'GGS-00111141', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413945-whatsapp-image-2026-12-14-at-180634.jpeg', '<p>A fast-acting brightening beauty milk enriched with natural plant extracts and antioxidants to fade dark spots and even skin tone.</p>', '<p>Achieve a clearer, more radiant complexion with the Marina Glow Triple Fast Lightening Beauty Milk. Blended with nourishing botanical oils and brightening antioxidants, this daily body lotion works to visibly fade hyperpigmentation, sun patches, and uneven tone while delivering deep hydration. It absorbs effortlessly to leave your skin looking smooth, luminous, and revitalized.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:39:05', '[]', 0),
-(204, 'Miranda Glow Body Lotion', 'miranda-glow-body-lotion', 36, 19, NULL, 'GGS-00111142', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413971-whatsapp-image-2026-12-14-at-180634-1.jpeg', '<p>A nourishing daily body lotion crafted to hydrate, smooth, and promote a radiant, even-toned glow.</p>', '<p>Keep your skin soft, hydrated, and glowing with the Miranda Glow Body Lotion. Designed for everyday moisture replenishment, this lightweight lotion glides smoothly over the body to relieve dryness, refine uneven texture, and boost natural luminosity. It leaves your skin feeling velvety soft, refreshed, and healthy.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:39:31', '[]', 0),
-(205, 'Pure Glow Maximum Strength Beauty Milk', 'pure-glow-maximum-strength-beauty-milk', 31, 19, NULL, 'GGS-00111143', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413996-whatsapp-image-2026-12-14-at-180635.jpeg', '<p>A maximum-strength brightening beauty milk infused with macadamia oil and curcumin extract to hydrate and even out skin tone.</p>', '<p>Nourish and brighten your skin with the Pure Glow Maximum Strength Whitening Beauty Milk. Formulated with conditioning macadamia oil and antioxidant-rich curcumin extract, this silky body milk works to visibly fade dark marks, unify uneven skin tone, and replenish essential moisture. It absorbs smoothly to leave your body feeling soft, supple, and luminously radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:39:57', '[]', 0),
-(206, 'Opal Glow Face and Body Lotion', 'opal-glow-face-and-body-lotion', 37, 19, NULL, 'GGS-00111144', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414027-whatsapp-image-2026-12-14-at-180635-1.jpeg', '<p>A strong brightening lotion for face and body designed to fade dark spots and lighten stubborn areas like knuckles, toes, arms, and legs.</p>', '<p>Achieve a clearer, more uniform complexion from head to toe with the Opal Glow Strong Whitening Face &amp; Body Lotion. Specially formulated to target dark spots, uneven pigmentation, and stubborn discoloration on the face, knuckles, toes, arms, and legs, this moisturizing lotion delivers lasting hydration while enhancing overall skin clarity. It leaves your skin looking smoother, balanced, and radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:40:27', '[]', 0),
-(207, 'Royal Secret Half | Cast Body Cream', 'royal-secret-half-cast-body-cream', 6, 19, NULL, 'GGS-00111145', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414048-whatsapp-image-2026-12-14-at-180636.jpeg', '<p>A strong unifying and brightening body cream designed to smooth uneven tone and restore a luminous, radiant complexion.</p>', '<p>Unify and illuminate your skin with the Royal Secret Half | Cast Strong Lightening Body Cream. Crafted to target stubborn discoloration and uneven skin tone, this rich, conditioning cream deeply moisturizes while visibly brightening dull areas across the body. It melts smoothly into the skin to leave you feeling velvety soft, balanced, and glowing.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:40:49', '[]', 0),
-(208, 'Royal Secret Brightening Beauty Milk', 'royal-secret-brightening-beauty-milk', 6, 19, NULL, 'GGS-00111146', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414071-whatsapp-image-2026-12-14-at-180636-1.jpeg', '<p>A strong brightening beauty milk enriched with carrot, glutathione, and turmeric to nourish, hydrate, and even skin tone.</p>', '<p>Revitalize dull and uneven skin with the Royal Secret Strong Brightening Beauty Milk. Blending carrot extract, glutathione, and turmeric, this nourishing daily body milk helps fade dark spots, unify skin tone, and lock in lasting moisture. Its lightweight, creamy formula absorbs effortlessly to leave your body feeling soft, refreshed, and radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:41:11', '[]', 0),
-(209, 'Viera Whitening Carrot Body Cream', 'viera-whitening-carrot-body-cream', 27, 19, NULL, 'GGS-00111147', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414107-whatsapp-image-2026-12-14-at-180636-2.jpeg', '<p>A nourishing carrot-infused brightening cream formulated to hydrate dry skin, fade discoloration, and boost natural radiance.</p>', '<p>Pamper your skin with the Viera Whitening Carrot Cream. Enriched with revitalizing carrot extract, this rich moisturizing cream helps soften rough texture, fade uneven dark marks, and restore a healthy, luminous glow. It absorbs comfortably to keep your skin deeply hydrated, smooth, and radiant all day.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:41:47', '[]', 0),
-(210, 'Obby Aggy Body Butter Cream', 'obby-aggy-body-butter-cream', 18, 19, NULL, 'GGS-00111148', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414132-whatsapp-image-2026-12-14-at-180636-3.jpeg', '<p>A rich, whipped body butter cream designed to deeply moisturize, soften dry skin, and restore lasting smoothness.</p>', '<p>Nourish and pamper dry skin with the Obby Aggy Body Butter Cream. Crafted with a lush, creamy butter texture, this comforting formula melts effortlessly onto the body to lock in intense hydration and relieve rough patches. It leaves your skin feeling velvety soft, supple, and naturally radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:42:12', '[]', 0),
-(211, 'Nubiance Glow Body Cream', 'nubiance-glow-body-cream', 38, 19, NULL, 'GGS-00111149', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414158-whatsapp-image-2026-12-14-at-180637.jpeg', '<p>A nourishing brightening body cream enriched with allantoin and niacin to polish skin, fade dark blemishes, and even out tone.</p>', '<p>Achieve a clearer, more uniform complexion with the Nubiance Glow Body Cream. Formulated with skin-soothing allantoin and niacin, this intensive moisturizing cream helps refine skin texture, fade dark blemishes, and brighten uneven tone across the body. It absorbs smoothly to leave your skin looking soft, polished, and radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:42:39', '[]', 0),
-(212, 'Yellow Plus Strong Whitening Cream', 'yellow-plus-strong-whitening-cream', 39, 19, NULL, 'GGS-00111150', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414187-whatsapp-image-2026-12-14-at-180637-1.jpeg', '<p>A brightening face and body cream designed to moisturize, fade dark spots, and lighten stubborn dark knuckles.</p>', '<p>Target uneven discoloration from head to toe with the Yellow Plus Strong Whitening Cream. Formulated for both the face and body, this nourishing daily cream helps visibly fade dark spots, lighten dark knuckles, and soften early signs of aging while delivering essential moisture. It leaves your skin looking brighter, smoother, and more luminous.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:43:07', '[]', 0),
-(213, 'Pearl Essence Body Cream', 'pearl-essence-body-cream', 19, 19, NULL, 'GGS-00111151', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414215-whatsapp-image-2026-12-14-at-180637-2.jpeg', '<p>A silky body cream crafted to deeply nourish, soften rough texture, and promote a naturally glowing complexion.</p>', '<p>Indulge your skin in daily hydration with the Pearl Essence Body Cream. Designed to replenish moisture and condition dry skin, this smooth, comforting cream absorbs effortlessly without feeling heavy. With consistent care, it leaves your body feeling velvety soft, nourished, and naturally glowing.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:43:35', '[]', 0),
-(214, 'Viera Body Lightening Cream', 'viera-body-lightening-cream', 27, 19, NULL, 'GGS-00111152', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414242-whatsapp-image-2026-12-14-at-180638.jpeg', '<p>A deeply moisturizing body lightening cream formulated to brighten uneven skin tone and keep your skin smooth and radiant.</p>', '<p>Reveal a healthier, more luminous glow with the Viera Body Lightening Cream. Crafted to hydrate deeply while gently brightening dull and uneven areas, this rich daily body cream helps smooth rough texture and enhance overall clarity. It leaves your skin feeling supple, soft, and naturally radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:44:02', '[]', 0),
-(215, 'Dela Yellow Body Cream', 'dela-yellow-body-cream', 29, 19, NULL, 'GGS-00111153', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414271-whatsapp-image-2026-12-14-at-180638-1.jpeg', '<p>A nourishing brightening body cream designed to moisturize dry skin, soften texture, and restore a radiant glow.</p>', '<p>Pamper and illuminate your skin with the Dela Yellow Body Cream. Formulated to replenish essential moisture while gently brightening dull and uneven areas, this rich daily cream melts smoothly into the skin to refine rough texture. It leaves your body feeling soft, nourished, and visibly glowing.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:44:32', '[]', 0),
-(216, 'Lemon Glow Ultimate Lightening Beauty Milk', 'lemon-glow-ultimate-lightening-beauty-milk', 28, 19, NULL, 'GGS-00111154', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414298-whatsapp-image-2026-12-14-at-180639.jpeg', '<p>A brightening beauty milk infused with lemon peel and red lingonberry seed oil to hydrate and even out skin tone.</p>', '<p>Revitalize dull skin from head to toe with the Lemon Glow Ultimate Lightening Beauty Milk. Enriched with energizing lemon peel extract and antioxidant-rich red lingonberry seed oil, this silky body milk works to visibly fade dark marks, unify uneven skin tone, and lock in lasting moisture. It absorbs effortlessly to leave your body feeling smooth, refreshed, and radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:44:59', '[]', 0),
-(217, 'Elinna Glow Body Cream', 'elinna-glow-body-cream', 34, 19, NULL, 'GGS-00111155', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414351-whatsapp-image-2026-12-14-at-180639-1.jpeg', '<p>A smoothing whitening body cream formulated to deeply hydrate, soften skin tone, and reduce dark spots.</p>', '<p>Achieve a softer, more radiant complexion with the Elinna Glow Body Cream. Designed for daily skin rejuvenation, this deeply moisturizing cream helps smooth uneven texture, fade dark spots, and enhance natural luminosity. It leaves your skin feeling velvety soft, hydrated, and glowing with a rich, healthy sheen.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:45:51', '[]', 0),
-(219, 'Heavenly Body Oil Gel', 'heavenly-body-oil-gel', 40, 15, NULL, 'GGS-00111157', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414447-whatsapp-image-2026-12-14-at-180640.jpeg', '<p>A nourishing lightening body oil-gel designed to lock in moisture, smooth skin texture, and enhance natural radiance.</p>', '<p>Give your skin a supple, luminous sheen with the Heavenly Body Oil Gel. Combining the rich hydration of a body oil with a smooth, cushiony gel texture, this conditioning formula helps soften dry skin, improve uneven tone, and restore a healthy glow. It glides on effortlessly to leave your body feeling velvety soft and deeply moisturized.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:47:28', '[]', 0),
-(220, 'Princess Face and Body Cream', 'princess-face-and-body-cream', 41, 19, NULL, 'GGS-00111158', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414504-whatsapp-image-2026-12-14-at-181546.jpeg', '<p>A whitening face and body cream enriched with vitamin E to smooth skin, clear pimples, fade dark spots, and improve stretch marks.</p>', '<p>Care for your skin from head to toe with the Princess Whitening Face &amp; Body Cream. Infused with nourishing vitamin E, this multi-purpose cream helps smooth rough texture, target blemishes and pimples, fade dark spots, and improve the appearance of stretch marks. It absorbs comfortably to leave both your face and body feeling soft, balanced, and radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:48:24', '[]', 0),
-(221, 'Speed Glow Effective Whitening Body Cream', 'speed-glow-effective-whitening-body-cream', 8, 19, NULL, 'GGS-00111159', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414533-whatsapp-image-2026-12-14-at-181550.jpeg', '<p>A fast-acting brightening body cream designed to moisturize deeply, fade discoloration, and promote an even, luminous glow.</p>', '<p>Reveal clearer, brighter-looking skin with the Speed Glow Effective Whitening Body Cream. Crafted to target dullness and uneven tone while replenishing essential moisture, this rich daily cream smooths rough areas and enhances overall skin clarity. It leaves your body feeling soft, nourished, and radiantly glowing.</p>', 1, '2026-12-16 12:27:32', '2026-12-17 09:39:24', '[]', 0);
+(182, 'Manjano Eye Serum', 'manjano-eye-serum', 15, 25, NULL, 'GGS-00111120', 2499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413222-whatsapp-image-2026-12-14-at-191956.jpeg', '<p>A 360-degree roller eye serum suitable for all skin types that visibly de-puffs, reduces dark circles, and smooths fine lines.</p>', '<p>Brighten and refresh your under-eye area with the Manjano Eye Serum. Designed with a cooling 360-degree roller applicator, this gentle formula works to visibly reduce puffiness, fade dark eye circles, and soften fine lines. Suitable for all skin types, it delivers lightweight hydration to leave the delicate skin around your eyes looking smooth, rested, and luminous.</p>', 0, '2026-12-16 12:04:39', '2026-12-18 07:12:05', '[]', 0),
+(183, 'Vivida Body Cream', 'vivida-body-cream', 5, 19, NULL, 'GGS-00111121', 4499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413064-whatsapp-image-2026-12-14-at-151424-1.jpeg', '<p>A deeply moisturizing body cream formulated with vitamin C, vitamin E, and ginger to nourish, brighten, and soften the skin.</p>', '<p>Achieve healthy, radiant, and glowing skin with the Vivida Body Cream. Enriched with antioxidant vitamins C and E alongside revitalizing ginger extract, this rich daily cream delivers deep moisturization while helping brighten dullness and protect against dryness. It melts smoothly into the skin to soften rough texture and leave your body feeling supple and luminous.</p>', 1, '2026-12-16 12:09:13', '2026-12-18 07:12:05', '[]', 0),
+(184, 'Vita B3 Body Cream', 'vita-b3-body-cream', 32, 19, NULL, 'GGS-00111122', 5499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413084-whatsapp-image-2026-12-14-at-151430-3.jpeg', '<p>A skin brightening and moisturizing face and body cream enriched with niacinamide, glutathione, alpha arbutin, shea butter, and hyaluronic acid.</p>', '<p>Nourish and brighten your complexion from head to toe with the Vita B3 Body Cream. Formulated with vitamin B3 (niacinamide), glutathione, alpha arbutin, jojoba oil, shea butter, vitamin E, glycerin, and hyaluronic acid, this gentle hypoallergenic cream helps brighten dull and uneven skin tone while fading the appearance of dark spots and blemishes. It reinforces your skin barrier for long-lasting hydration, leaving both face and body feeling smooth, soft, and radiant.</p>', 0, '2026-12-16 12:09:13', '2026-12-18 07:12:05', '[]', 0),
+(185, 'Glow Girl Body Cream', 'glow-girl-body-cream', 1, 19, NULL, 'GGS-00111123', 5499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413108-whatsapp-image-2026-12-14-at-151424.jpeg', '<p>A rich, nourishing daily body cream designed to lock in moisture and leave your skin soft, smooth, and radiant.</p>', '<p>Treat your skin to everyday softness and luminosity with the Glow Girl Body Cream. Crafted to deeply hydrate and condition dry skin, this silky cream absorbs smoothly without leaving a heavy residue. With regular care, it helps maintain a supple, healthy, and naturally glowing complexion across your entire body.</p>', 0, '2026-12-16 12:09:13', '2026-12-18 07:12:05', '[]', 0),
+(186, 'La Vista Organic Turmeric Body Butter', 'la-vista-organic-turmeric-body-butter', 14, 19, NULL, 'GGS-00111124', 4799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413132-whatsapp-image-2026-12-14-at-151432-1.jpeg', '<p>A rich, soothing turmeric body butter formulated to deeply nourish, soften dry skin, and calm irritation.</p>', '<p>Comfort and replenish dry, stressed skin with the La Vista Organic Turmeric Body Butter. Infused with pure, antioxidant-rich turmeric, this creamy body butter melts into the skin to deliver intense nourishment, calm sensitivity, and soften rough areas. It leaves your body feeling velvety smooth, balanced, and naturally radiant.</p>', 0, '2026-12-16 12:09:13', '2026-12-18 07:12:05', '[]', 0),
+(187, 'Vita B3 Face Cream', 'vita-b3-face-cream', 32, 20, NULL, 'GGS-00111125', 3799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413022-whatsapp-image-2026-12-14-at-152237.jpeg', '<p>A brightening and anti-aging facial cream formulated with vitamin B3 to even skin tone, hydrate, and smooth fine lines.</p>', '<p>Revitalize dull and aging skin with the Vita B3 Face Cream. Enriched with vitamin B3 (niacinamide), this nourishing facial moisturizer works to visibly brighten uneven skin tone, soften early signs of aging, and lock in essential hydration. Its smooth, lightweight texture absorbs comfortably to leave your complexion looking clearer, firmer, and youthfully radiant.</p>', 0, '2026-12-16 12:21:53', '2026-12-18 07:12:05', '[]', 0),
+(188, 'Pearl Essence Cream', 'pearl-essence-cream', 19, 20, NULL, 'GGS-00111126', 3799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413042-whatsapp-image-2026-12-14-at-152316.jpeg', '<p>A silky brightening and nourishing cream designed to hydrate, soften skin texture, and promote a luminous complexion.</p>', '<p>Indulge your skin with the Pearl Essence Cream from the Skin Silk, Whitening and Nourishing Series. Crafted to replenish moisture while visibly enhancing skin clarity, this velvety cream helps fade dullness, refine uneven tone, and leave your skin feeling supple and silky smooth. With consistent daily care, it promotes a healthy, radiant, and balanced glow.</p>', 0, '2026-12-16 12:21:53', '2026-12-18 07:12:05', '[]', 0),
+(189, 'Royal Secret Lightening Shower Gel', 'royal-secret-lightening-shower-gel', 6, 21, NULL, 'GGS-00111127', 4499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413317-whatsapp-image-2026-12-14-at-161811.jpeg', '<p>A strong lightening shower gel enriched with carrot, glutathione, and turmeric to cleanse, brighten, and even out skin tone.</p>', '<p>Refresh and illuminate your skin with the Royal Secret Strong Lightening Shower Gel. Formulated with carrot extract, glutathione, and turmeric, this nourishing body wash gently cleanses away impurities while helping fade discoloration and promote a clearer, more radiant complexion. It leaves your skin feeling soft, hydrated, and smoothly balanced after every shower.</p>', 1, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(190, 'Glowmol Exfoliating Shower Gel', 'glowmol-exfoliating-shower-gel', 2, 28, NULL, 'GGS-00111128', 4499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413347-whatsapp-image-2026-12-14-at-161811-1.jpeg', '<p>A fruit-acid exfoliating shower gel designed to gently buff away dead skin, fade dark spots, and firm the skin.</p>', '<p>Reveal smoother, brighter-looking skin with the Glowmol Exfoliating Shower Gel. Powered by gentle fruit acids, this revitalizing wash exfoliates dull surface buildup while targeting dark spots and supporting a firmer appearance. Its rich lather cleanses deeply without over-drying, leaving your body feeling refreshed, soft, and luminous.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(191, 'Nax Glow and Moisture Shower Gel', 'nax-glow-and-moisture-shower-gel', 11, 28, NULL, 'GGS-00111129', 3999.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413380-whatsapp-image-2026-12-14-at-161812.jpeg', '<p>A cleansing and nourishing body wash enriched with natural oils to soothe, soften, and rejuvenate all skin types.</p>', '<p>Elevate your daily shower routine with the Nax Glow &amp; Moisture Shower Gel. Infused with nourishing natural extracts and rich lathering cleansers, this rejuvenating body wash gently purifies the skin while helping calm irritation, clear blemishes, and restore lasting softness. Suitable for all skin types, it leaves your body feeling clean, hydrated, and delicately scented all day.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(192, 'Manjano Body Wash', 'manjano-body-wash', 15, 21, NULL, 'GGS-00111130', 1999.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413405-whatsapp-image-2026-12-14-at-161814.jpeg', '<p>A refreshing daily body wash crafted to cleanse, hydrate, and leave your skin feeling soft and revitalized.</p>', '<p>Cleanse and invigorate your skin from head to toe with the Manjano Body Wash. Designed to lift away daily dirt and excess oil without stripping essential moisture, this smooth-lathering wash helps maintain a healthy, supple complexion. It rinses clean to leave your body feeling fresh, smooth, and naturally radiant.</p>', 2, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(193, 'Pearl Essence Vitamin C Shower Gel', 'pearl-essence-vitamin-c-shower-gel', 19, 28, NULL, 'GGS-00111131', 3799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413439-whatsapp-image-2026-12-14-at-161815.jpeg', '<p>A whitening exfoliating shower gel infused with vitamin C and glutathione to brighten dull skin and smooth rough texture.</p>', '<p>Brighten and polish your skin with the Pearl Essence Whitening Exfoliating Shower Gel with Vitamin C &amp; Glutathione. Combining gentle exfoliating beads with antioxidant-rich vitamin C and glutathione, this luxurious body wash buffs away dead skin cells while helping fade uneven tone. It leaves your body feeling silky soft, refreshed, and visibly glowing.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(195, 'Wix Pearl and Collagen Body Wash', 'wix-pearl-and-collagen-body-wash', 3, 28, NULL, 'GGS-00111133', 3799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413542-whatsapp-image-2026-12-14-at-161816.jpeg', '<p>A cleansing and firming body wash formulated with pearl and collagen to refresh, tone, and smooth the skin.</p>', '<p>Invigorate your daily shower with the Wix Cleansing &amp; Firming Body Wash. Enriched with pearl extract and collagen, this rich-lathering wash gently cleanses away impurities while helping support skin firmness, elasticity, and hydration. It leaves your body feeling soft, refreshed, and luminous.</p>', 1, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(196, 'Vivida Milk and Honey Shower Gel', 'vivida-milk-and-honey-shower-gel', 5, 28, NULL, 'GGS-00111134', 3799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413611-whatsapp-image-2026-12-14-at-161816-1.jpeg', '<p>A nourishing shower gel blended with milk and honey to gently cleanse, soften, and leave your skin glowing.</p>', '<p>Indulge your senses with the Vivida Extra Glow Milk &amp; Honey Shower Gel. Infused with comforting milk proteins and moisturizing honey extract, this creamy wash lifts away daily buildup without drying out your skin. It helps smooth rough texture and restore natural radiance, leaving your body feeling velvety soft and refreshed.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(197, 'La Purrona Body Wash', 'la-purrona-body-wash', 12, 28, NULL, 'GGS-00111135', 3499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413642-whatsapp-image-2026-12-14-at-161816-2.jpeg', '<p>A hydrating and smoothing body wash enriched with vitamin C, vitamin E, and jojoba to cleanse, firm, and brighten all skin types.</p>', '<p>Elevate your shower routine with the La Purrona Body Wash. Formulated with antioxidant vitamins C and E alongside nourishing jojoba, this deeply cleansing wash helps smooth, firm, and brighten your skin while leaving a long-lasting fragrance. Gentle enough for all skin types, it rinses clean to leave your body feeling supple and refreshed.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(198, 'Natural Coffee Scrub', 'natural-coffee-scrub', NULL, 28, NULL, 'GGS-00111136', 2999.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413669-whatsapp-image-2026-12-14-at-161817.jpeg', '<p>A gentle 100% natural coffee and raw sugar scrub designed to buff away dead skin, tone, and smooth uneven texture.</p>', '<p>Polish and revitalize your complexion with this 100% Natural Coffee Scrub. Crafted with fine-grain raw sugar, organic dark roast coffee powder, and raw honey, this exfoliating treatment gently buffs away dull surface buildup to promote skin renewal and an even tone. It deeply nourishes while refining rough texture, leaving your skin feeling smooth, soft, and energized.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(199, 'Wix Silky Coffee Scrub', 'wix-silky-coffee-scrub', 3, 28, NULL, 'GGS-00111137', 2999.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413697-whatsapp-image-2026-12-14-at-161817-1.jpeg', '<p>A face and body coffee scrub formulated to exfoliate dull skin, improve texture, and promote a smooth, radiant glow.</p>', '<p>Reveal velvety-soft skin from head to toe with the Wix Silky Original Coffee Scrub. Powered by exfoliating coffee bean particles and skin-conditioning ingredients, this enhanced face and body scrub gently sloughs away dead skin cells while helping improve the appearance of uneven texture, blemishes, and stretch marks. It leaves your skin feeling deeply nourished, smooth, and luminously radiant.</p>', 1, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(200, 'Molimix Glow Soap', 'molimix-glow-soap', 33, 28, NULL, 'GGS-00111138', 2999.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413868-whatsapp-image-2026-12-14-at-161817-2.jpeg', '<p>A whipped, rich-lathering bath soap designed to gently cleanse, exfoliate, and leave your skin with a healthy glow.</p>', '<p>Transform your shower routine with Molimix Glow Soap. Crafted with a lush, whipped texture that lathers richly upon contact with water, this nourishing wash lifts away surface buildup and dullness while softening rough skin. It rinses clean to leave your body feeling smooth, refreshed, and visibly radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(201, 'Elinna Glow Osha Prapra Moroccan Soap', 'elinna-glow-osha-prapra-moroccan-soap', 34, 28, NULL, 'GGS-00111139', 2999.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413896-whatsapp-image-2026-12-14-at-161817-3.jpeg', '<p>A traditional Moroccan-style black soap formulated to deeply cleanse, purify, and brighten uneven skin tone.</p>', '<p>Experience a spa-like cleanse with Elinna Glow Osha Prapra Moroccan Bleaching Soap. Inspired by classic Moroccan hammam rituals, this rich paste soap helps draw out impurities, soften dead skin for easy exfoliation, and fade uneven discoloration. With consistent care, it promotes a clearer, smoother, and more luminous complexion from head to toe.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(202, 'Lavender Glow Body Lotion', 'lavender-glow-body-lotion', 35, 19, NULL, 'GGS-00111140', 4799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413922-whatsapp-image-2026-12-14-at-180632.jpeg', '<p>A soothing, moisturizing body lotion designed to hydrate dry skin and leave a soft, luminous finish.</p>', '<p>Comfort and replenish your skin with the Lavender Glow Body Lotion. Formulated to lock in lasting moisture while gently calming dryness, this silky lotion absorbs smoothly without feeling greasy. It helps soften rough texture and enhance your skin\'s natural radiance, leaving your body feeling supple and delicately scented.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(203, 'Marina Glow Super Lightening Lotion', 'marina-glow-super-lightening-lotion', 23, 19, NULL, 'GGS-00111141', 4799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413945-whatsapp-image-2026-12-14-at-180634.jpeg', '<p>A fast-acting brightening beauty milk enriched with natural plant extracts and antioxidants to fade dark spots and even skin tone.</p>', '<p>Achieve a clearer, more radiant complexion with the Marina Glow Triple Fast Lightening Beauty Milk. Blended with nourishing botanical oils and brightening antioxidants, this daily body lotion works to visibly fade hyperpigmentation, sun patches, and uneven tone while delivering deep hydration. It absorbs effortlessly to leave your skin looking smooth, luminous, and revitalized.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(204, 'Miranda Glow Body Lotion', 'miranda-glow-body-lotion', 36, 19, NULL, 'GGS-00111142', 4799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413971-whatsapp-image-2026-12-14-at-180634-1.jpeg', '<p>A nourishing daily body lotion crafted to hydrate, smooth, and promote a radiant, even-toned glow.</p>', '<p>Keep your skin soft, hydrated, and glowing with the Miranda Glow Body Lotion. Designed for everyday moisture replenishment, this lightweight lotion glides smoothly over the body to relieve dryness, refine uneven texture, and boost natural luminosity. It leaves your skin feeling velvety soft, refreshed, and healthy.</p>', 1, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(205, 'Pure Glow Maximum Strength Beauty Milk', 'pure-glow-maximum-strength-beauty-milk', 31, 19, NULL, 'GGS-00111143', 4799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797413996-whatsapp-image-2026-12-14-at-180635.jpeg', '<p>A maximum-strength brightening beauty milk infused with macadamia oil and curcumin extract to hydrate and even out skin tone.</p>', '<p>Nourish and brighten your skin with the Pure Glow Maximum Strength Whitening Beauty Milk. Formulated with conditioning macadamia oil and antioxidant-rich curcumin extract, this silky body milk works to visibly fade dark marks, unify uneven skin tone, and replenish essential moisture. It absorbs smoothly to leave your body feeling soft, supple, and luminously radiant.</p>', 3, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(206, 'Opal Glow Face and Body Lotion', 'opal-glow-face-and-body-lotion', 37, 19, NULL, 'GGS-00111144', 4799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414027-whatsapp-image-2026-12-14-at-180635-1.jpeg', '<p>A strong brightening lotion for face and body designed to fade dark spots and lighten stubborn areas like knuckles, toes, arms, and legs.</p>', '<p>Achieve a clearer, more uniform complexion from head to toe with the Opal Glow Strong Whitening Face &amp; Body Lotion. Specially formulated to target dark spots, uneven pigmentation, and stubborn discoloration on the face, knuckles, toes, arms, and legs, this moisturizing lotion delivers lasting hydration while enhancing overall skin clarity. It leaves your skin looking smoother, balanced, and radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(207, 'Royal Secret Half | Cast Body Cream', 'royal-secret-half-cast-body-cream', 6, 19, NULL, 'GGS-00111145', 5799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414048-whatsapp-image-2026-12-14-at-180636.jpeg', '<p>A strong unifying and brightening body cream designed to smooth uneven tone and restore a luminous, radiant complexion.</p>', '<p>Unify and illuminate your skin with the Royal Secret Half | Cast Strong Lightening Body Cream. Crafted to target stubborn discoloration and uneven skin tone, this rich, conditioning cream deeply moisturizes while visibly brightening dull areas across the body. It melts smoothly into the skin to leave you feeling velvety soft, balanced, and glowing.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(208, 'Royal Secret Brightening Beauty Milk', 'royal-secret-brightening-beauty-milk', 6, 19, NULL, 'GGS-00111146', 4999.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414071-whatsapp-image-2026-12-14-at-180636-1.jpeg', '<p>A strong brightening beauty milk enriched with carrot, glutathione, and turmeric to nourish, hydrate, and even skin tone.</p>', '<p>Revitalize dull and uneven skin with the Royal Secret Strong Brightening Beauty Milk. Blending carrot extract, glutathione, and turmeric, this nourishing daily body milk helps fade dark spots, unify skin tone, and lock in lasting moisture. Its lightweight, creamy formula absorbs effortlessly to leave your body feeling soft, refreshed, and radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(209, 'Viera Whitening Carrot Body Cream', 'viera-whitening-carrot-body-cream', 27, 19, NULL, 'GGS-00111147', 5499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414107-whatsapp-image-2026-12-14-at-180636-2.jpeg', '<p>A nourishing carrot-infused brightening cream formulated to hydrate dry skin, fade discoloration, and boost natural radiance.</p>', '<p>Pamper your skin with the Viera Whitening Carrot Cream. Enriched with revitalizing carrot extract, this rich moisturizing cream helps soften rough texture, fade uneven dark marks, and restore a healthy, luminous glow. It absorbs comfortably to keep your skin deeply hydrated, smooth, and radiant all day.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(210, 'Obby Aggy Body Butter Cream', 'obby-aggy-body-butter-cream', 18, 19, NULL, 'GGS-00111148', 4799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414132-whatsapp-image-2026-12-14-at-180636-3.jpeg', '<p>A rich, whipped body butter cream designed to deeply moisturize, soften dry skin, and restore lasting smoothness.</p>', '<p>Nourish and pamper dry skin with the Obby Aggy Body Butter Cream. Crafted with a lush, creamy butter texture, this comforting formula melts effortlessly onto the body to lock in intense hydration and relieve rough patches. It leaves your skin feeling velvety soft, supple, and naturally radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(211, 'Nubiance Glow Body Cream', 'nubiance-glow-body-cream', 38, 19, NULL, 'GGS-00111149', 6999.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414158-whatsapp-image-2026-12-14-at-180637.jpeg', '<p>A nourishing brightening body cream enriched with allantoin and niacin to polish skin, fade dark blemishes, and even out tone.</p>', '<p>Achieve a clearer, more uniform complexion with the Nubiance Glow Body Cream. Formulated with skin-soothing allantoin and niacin, this intensive moisturizing cream helps refine skin texture, fade dark blemishes, and brighten uneven tone across the body. It absorbs smoothly to leave your skin looking soft, polished, and radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(212, 'Yellow Plus Strong Whitening Cream', 'yellow-plus-strong-whitening-cream', 39, 19, NULL, 'GGS-00111150', 4499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414187-whatsapp-image-2026-12-14-at-180637-1.jpeg', '<p>A brightening face and body cream designed to moisturize, fade dark spots, and lighten stubborn dark knuckles.</p>', '<p>Target uneven discoloration from head to toe with the Yellow Plus Strong Whitening Cream. Formulated for both the face and body, this nourishing daily cream helps visibly fade dark spots, lighten dark knuckles, and soften early signs of aging while delivering essential moisture. It leaves your skin looking brighter, smoother, and more luminous.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(213, 'Pearl Essence Body Cream', 'pearl-essence-body-cream', 19, 19, NULL, 'GGS-00111151', 5499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414215-whatsapp-image-2026-12-14-at-180637-2.jpeg', '<p>A silky body cream crafted to deeply nourish, soften rough texture, and promote a naturally glowing complexion.</p>', '<p>Indulge your skin in daily hydration with the Pearl Essence Body Cream. Designed to replenish moisture and condition dry skin, this smooth, comforting cream absorbs effortlessly without feeling heavy. With consistent care, it leaves your body feeling velvety soft, nourished, and naturally glowing.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(214, 'Viera Body Lightening Cream', 'viera-body-lightening-cream', 27, 19, NULL, 'GGS-00111152', 4999.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414242-whatsapp-image-2026-12-14-at-180638.jpeg', '<p>A deeply moisturizing body lightening cream formulated to brighten uneven skin tone and keep your skin smooth and radiant.</p>', '<p>Reveal a healthier, more luminous glow with the Viera Body Lightening Cream. Crafted to hydrate deeply while gently brightening dull and uneven areas, this rich daily body cream helps smooth rough texture and enhance overall clarity. It leaves your skin feeling supple, soft, and naturally radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(215, 'Dela Yellow Body Cream', 'dela-yellow-body-cream', 29, 19, NULL, 'GGS-00111153', 4499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414271-whatsapp-image-2026-12-14-at-180638-1.jpeg', '<p>A nourishing brightening body cream designed to moisturize dry skin, soften texture, and restore a radiant glow.</p>', '<p>Pamper and illuminate your skin with the Dela Yellow Body Cream. Formulated to replenish essential moisture while gently brightening dull and uneven areas, this rich daily cream melts smoothly into the skin to refine rough texture. It leaves your body feeling soft, nourished, and visibly glowing.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(216, 'Lemon Glow Ultimate Lightening Beauty Milk', 'lemon-glow-ultimate-lightening-beauty-milk', 28, 19, NULL, 'GGS-00111154', 4499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414298-whatsapp-image-2026-12-14-at-180639.jpeg', '<p>A brightening beauty milk infused with lemon peel and red lingonberry seed oil to hydrate and even out skin tone.</p>', '<p>Revitalize dull skin from head to toe with the Lemon Glow Ultimate Lightening Beauty Milk. Enriched with energizing lemon peel extract and antioxidant-rich red lingonberry seed oil, this silky body milk works to visibly fade dark marks, unify uneven skin tone, and lock in lasting moisture. It absorbs effortlessly to leave your body feeling smooth, refreshed, and radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(217, 'Elinna Glow Body Cream', 'elinna-glow-body-cream', 34, 19, NULL, 'GGS-00111155', 4499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414351-whatsapp-image-2026-12-14-at-180639-1.jpeg', '<p>A smoothing whitening body cream formulated to deeply hydrate, soften skin tone, and reduce dark spots.</p>', '<p>Achieve a softer, more radiant complexion with the Elinna Glow Body Cream. Designed for daily skin rejuvenation, this deeply moisturizing cream helps smooth uneven texture, fade dark spots, and enhance natural luminosity. It leaves your skin feeling velvety soft, hydrated, and glowing with a rich, healthy sheen.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(219, 'Heavenly Body Oil Gel', 'heavenly-body-oil-gel', 40, 15, NULL, 'GGS-00111157', 3499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414447-whatsapp-image-2026-12-14-at-180640.jpeg', '<p>A nourishing lightening body oil-gel designed to lock in moisture, smooth skin texture, and enhance natural radiance.</p>', '<p>Give your skin a supple, luminous sheen with the Heavenly Body Oil Gel. Combining the rich hydration of a body oil with a smooth, cushiony gel texture, this conditioning formula helps soften dry skin, improve uneven tone, and restore a healthy glow. It glides on effortlessly to leave your body feeling velvety soft and deeply moisturized.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(220, 'Princess Face and Body Cream', 'princess-face-and-body-cream', 41, 19, NULL, 'GGS-00111158', 4799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414504-whatsapp-image-2026-12-14-at-181546.jpeg', '<p>A whitening face and body cream enriched with vitamin E to smooth skin, clear pimples, fade dark spots, and improve stretch marks.</p>', '<p>Care for your skin from head to toe with the Princess Whitening Face &amp; Body Cream. Infused with nourishing vitamin E, this multi-purpose cream helps smooth rough texture, target blemishes and pimples, fade dark spots, and improve the appearance of stretch marks. It absorbs comfortably to leave both your face and body feeling soft, balanced, and radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(221, 'Speed Glow Effective Whitening Body Cream', 'speed-glow-effective-whitening-body-cream', 8, 19, NULL, 'GGS-00111159', 5799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414533-whatsapp-image-2026-12-14-at-181550.jpeg', '<p>A fast-acting brightening body cream designed to moisturize deeply, fade discoloration, and promote an even, luminous glow.</p>', '<p>Reveal clearer, brighter-looking skin with the Speed Glow Effective Whitening Body Cream. Crafted to target dullness and uneven tone while replenishing essential moisture, this rich daily cream smooths rough areas and enhances overall skin clarity. It leaves your body feeling soft, nourished, and radiantly glowing.</p>', 1, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0);
 INSERT INTO `su_products` (`id`, `name`, `slug`, `brand_id`, `category_id`, `label_id`, `sku`, `price`, `sale_price`, `min_price`, `cost_price`, `price_ugx`, `sale_price_ugx`, `min_price_ugx`, `cost_price_ugx`, `currency`, `visibility`, `stock_quantity`, `track_stock`, `low_stock_threshold`, `is_variant`, `weight`, `length`, `width`, `height`, `condition`, `condition_notes`, `is_vat_exempt`, `is_active`, `thumbnail`, `short_description`, `detailed_description`, `views`, `created_at`, `updated_at`, `specifications`, `is_backorder`) VALUES
-(222, 'La Purrona Whitening Face Cream', 'la-purrona-whitening-face-cream', 12, 20, NULL, 'GGS-00111160', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414564-whatsapp-image-2026-12-14-at-181921.jpeg', '<p>A brightening daily face cream designed to hydrate, reduce dark spots, and refine skin texture for a luminous glow.</p>', '<p>Reveal a clearer, more radiant complexion with the La Purrona Whitening Face Cream. Formulated to gently lighten and brighten uneven skin tone while delivering essential moisture, this smooth daily cream helps fade dark spots and refine rough texture. It absorbs comfortably to leave your face looking soft, youthful, and healthy.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:49:25', '[]', 0),
-(223, 'Speed Glow Brightening Face Cream', 'speed-glow-brightening-face-cream', 8, 20, NULL, 'GGS-00111161', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414603-whatsapp-image-2026-12-14-at-181923.jpeg', '<p>A targeted brightening face cream formulated to revive dull skin and promote a luminous, golden-toned glow.</p>', '<p>Awaken dull, uneven skin with the Speed Glow Brightening Face Cream. Crafted to boost natural radiance and encourage a warm, even complexion, this nourishing facial cream helps smooth uneven tone while locking in moisture. It leaves your face looking refreshed, soft, and vibrantly glowing.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:50:03', '[]', 0),
-(224, 'DrLolo Evert Glow Face Cream', 'drlolo-evert-glow-face-cream', 9, 20, NULL, 'GGS-00111162', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414632-whatsapp-image-2026-12-14-at-181923-1.jpeg', '<p>A clarifying brightening cream designed to target acne, melasma, dark spots, and uneven dark patches.</p>', '<p>Restore clarity and balance to troubled skin with the DrLolo Evert Glow Super Whiten Cream. Specially formulated to help calm acne blemishes, target stubborn melasma, and fade dark spots and patches, this daily facial treatment works to promote a smoother, more uniform complexion. It leaves your skin looking clearer, refreshed, and naturally radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:50:32', '[]', 0),
-(225, 'Viera Ageless Face Cream', 'viera-ageless-face-cream', 27, 20, NULL, 'GGS-00111163', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414685-whatsapp-image-2026-12-14-at-181923-2.jpeg', '<p>An anti-aging and brightening nutrition face cream that helps refine pores, reduce acne, and strengthen the skin barrier.</p>', '<p>Nourish and rejuvenate your complexion with the Viera Ageless Cream. This multi-benefit anti-aging nutrition face cream works to brighten uneven skin tone, minimize the appearance of pores, and calm blemishes while reinforcing your skin\'s natural moisture barrier. It hydrates deeply to leave your face looking smoother, firmer, and youthfully radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:51:25', '[]', 0),
-(226, 'Blanche Visible Whitening Cream', 'blanche-visible-whitening-cream', 17, 20, NULL, 'GGS-00111164', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414715-whatsapp-image-2026-12-14-at-181924.jpeg', '<p>An improved-formula brightening facial cream designed to fade dark spots, soften wrinkles, and reduce dark circles.</p>', '<p>Refresh and illuminate your complexion with the Blanche Visible Whitening Cream. Featuring an improved nourishing formula, this daily facial cream works to visibly fade dark spots, soften the look of fine lines and wrinkles, and brighten dark circles. It absorbs smoothly to leave your skin feeling fresh, hydrated, and youthfully radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:51:55', '[]', 0),
-(227, 'Rapha Glow Potion Face Cream', 'rapha-glow-potion-face-cream', 42, 20, NULL, 'GGS-00111165', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414742-whatsapp-image-2026-12-14-at-181925.jpeg', '<p>A 4x1 retinol and collagen face beauty cream set with soap designed to hydrate, brighten, and rejuvenate all skin types.</p>', '<p>Restore youthful radiance with the Rapha Glow Potion 4x1 Retinol &amp; Collagen Face Beauty Cream. Paired with a cleansing facial soap, this non-greasy daily cream deeply hydrates while targeting dullness, uneven tone, and visible signs of aging. Suitable for all skin types, it leaves your complexion feeling smooth, refreshed, and luminous.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:52:23', '[]', 0),
-(228, 'Kennite Pure Essence Cream', 'kennite-pure-essence-cream', 43, 20, NULL, 'GGS-00111166', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414846-whatsapp-image-2026-12-14-at-181925-1.jpeg', '<p>A gentle brightening face cream designed to clear hyperpigmentation, sunburn, blemishes, acne, and dark spots.</p>', '<p>Reveal a clearer, more balanced complexion with the Kennite Pure Essence Cream. Crafted as a safe daily lightening treatment, this nourishing cream works to fade dark spots, hyperpigmentation, sunburn marks, and blemishes while helping calm acne-prone skin. It absorbs smoothly to leave your face looking even-toned, soft, and radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:54:07', '[]', 0),
-(229, 'Marina Glow Whitening Face Cream', 'marina-glow-whitening-face-cream', 23, 20, NULL, 'GGS-00111167', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414881-whatsapp-image-2026-12-14-at-181925-2.jpeg', '<p>A brightening daily face cream formulated to treat acne, target melasma, and fade freckles and dark spots.</p>', '<p>Achieve a clearer, more luminous complexion with the Marina Glow Whitening Face Cream. Specially formulated to help calm acne blemishes, target stubborn melasma, and visibly reduce freckles and dark spots, this daily moisturizer promotes a smoother, more uniform skin tone. It leaves your face feeling hydrated, refreshed, and radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:54:41', '[]', 0),
-(230, 'DrLolo Rapid Glow Face Cream', 'drlolo-rapid-glow-face-cream', 9, 20, NULL, 'GGS-00111168', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414919-whatsapp-image-2026-12-14-at-181925-3.jpeg', '<p>A fast-acting brightening face cream crafted to calm acne, reduce melasma, and fade freckles and dark spots.</p>', '<p>Revitalize dull and blemish-prone skin with the DrLolo Rapid Glow Face Cream. Designed to target acne breakouts, stubborn melasma, and uneven dark spots or freckles, this nourishing facial cream works to restore clarity and smoothness. With consistent care, it leaves your complexion looking clearer, softer, and naturally glowing.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:55:20', '[]', 0),
-(231, 'DrLolo Lavenda Glow Face Cream', 'drlolo-lavenda-glow-face-cream', 9, 20, NULL, 'GGS-00111169', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414978-whatsapp-image-2026-12-14-at-181926.jpeg', '<p>A soothing brightening face cream designed to target acne, melasma, freckles, and dark spots for a clearer complexion.</p>', '<p>Calm and illuminate your skin with the DrLolo Lavenda Glow Face Cream. Formulated to help clear acne blemishes, reduce the look of melasma, and fade freckles and dark spots, this gentle daily moisturizer promotes an even, balanced skin tone. It absorbs comfortably to leave your face feeling refreshed, smooth, and radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:56:18', '[]', 0),
-(232, 'Elinna Altra Glow Cream', 'elinna-altra-glow-cream', 34, 20, NULL, 'GGS-00111170', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797415008-whatsapp-image-2026-12-14-at-181926-1.jpeg', '<p>A dark-spot correcting and brightening cream designed to even out skin tone and deliver a luminous glow.</p>', '<p>Brighten and unify your complexion with the Elinna Altra Glow Cream. Specially crafted for dark-spot correction, this nourishing facial cream works to visibly fade discoloration and dullness while locking in essential moisture. It leaves your skin feeling velvety soft, balanced, and radiantly glowing.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:56:48', '[]', 0),
-(233, 'Royal Secret Intensive Glow Cream', 'royal-secret-intensive-glow-cream', 6, 20, NULL, 'GGS-00111171', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797415270-whatsapp-image-2026-12-14-at-181927.jpeg', '<p>A brightening facial cream formulated to restore radiance, hydrate deeply, and promote youthful-looking skin.</p>', '<p>Reveal a luminous, refreshed complexion with the Royal Secret Intensive Glow Brightening Cream. Crafted to combat dullness and uneven tone, this rich daily cream delivers lasting moisture while helping soften early signs of aging. It absorbs smoothly to leave your skin feeling supple, balanced, and youthfully radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 13:01:10', '[]', 0),
-(234, 'Glow Plus SPF 50 Face Cream', 'glow-plus-spf-50-face-cream', 7, 20, NULL, 'GGS-00111172', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797415307-whatsapp-image-2026-12-14-at-181928.jpeg', '<p>A brightening SPF 50 face cream that fades dark spots, calms redness, targets melasma and wrinkles, and protects against sun damage.</p>', '<p>Brighten and shield your complexion with the Glow Plus Extra Whitening SPF 50 Face Cream. Formulated to fade acne marks, dark spots, and melasma while calming redness and softening fine lines, this multi-action daily moisturizer also provides broad SPF 50 sun protection. It helps support healthy skin renewal, leaving your face looking clearer, smoother, and radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 13:01:48', '[]', 0),
-(235, 'Obby Aggy Face Wash', 'obby-aggy-face-wash', 18, 14, NULL, 'GGS-00111173', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797415179-whatsapp-image-2026-12-14-at-185354.jpeg', '<p>A deeply cleansing and moisturizing facial wash infused with natural plant extracts and hyaluronic acid to help calm acne.</p>', '<p>Refresh and purify your skin with the Obby Aggy Face Wash. Enriched with soothing natural plant extracts and moisture-binding hyaluronic acid, this gentle daily cleanser lifts away dirt, excess oil, and impurities without over-drying. It helps keep blemishes and acne at bay while leaving your face feeling clean, hydrated, and soft.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 12:59:39', '[]', 0),
-(236, 'KOEC PDRN Peptide Gua Sha Cream', 'koec-pdrn-peptide-gua-sha-cream', 16, 20, NULL, 'GGS-00111174', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797415225-whatsapp-image-2026-12-14-at-185359.jpeg', '<p>A soothing and hydrating peptide massage cream formulated with PDRN to strengthen the skin barrier and smooth rough texture.</p>', '<p>Replenish moisture and refine uneven skin with the KOEC PDRN Peptide Hydrating Gua Sha Cream. Enriched with skin-conditioning peptides and PDRN, this silky, glide-friendly cream supports your skin\'s natural moisture barrier while smoothing out roughness and dryness. Ideal for facial sculpting and massage, it leaves your complexion feeling deeply hydrated, plump, and calm.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 13:00:25', '[]', 0),
-(237, 'Crocus Three | Head Fascia Massage Gun', 'crocus-three-head-fascia-massage-gun', 44, 28, NULL, 'GGS-00111175', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797415361-whatsapp-image-2026-12-14-at-185359-1.jpeg', '<p>A six-speed percussion fascia massage gun featuring a three-head massage design and interchangeable attachments for deep muscle relaxation.</p>', '<p>Relieve muscle tension and unwind with the Crocus Three | Head Fascia Massage Gun. Engineered with a unique three-head percussion system, six adjustable speed levels, and multiple interchangeable massage attachments, this ergonomic device targets sore muscles across the neck, shoulders, back, and limbs. It delivers soothing, customizable relief to help ease stiffness and promote full-body relaxation.</p>', 1, '2026-12-16 12:27:32', '2026-12-17 09:40:40', '[]', 0),
-(238, 'KOEC Hyaluronic Acid Serum', 'koec-hyaluronic-acid-serum', 16, 33, NULL, 'GGS-00111176', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797415407-whatsapp-image-2026-12-14-at-185403.jpeg', '<p>A 5% hyaluronic acid deep moisturizing serum ampoule set designed to hydrate, soothe, and plump the skin for a youthful glow.</p>', '<p>Replenish dehydrated skin with the KOEC 5% Hyaluronic Acid Deep Moisturizing Serum. Packaged in hygienic single-use vials, this concentrated hydrating formula penetrates deeply to soothe dryness, smooth fine lines, and plump the skin. It delivers lasting moisture to restore a supple, refreshed, and youthfully radiant complexion.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 13:03:27', '[]', 0),
-(239, 'KOEC White Truffle First Spray Serum', 'koec-white-truffle-first-spray-serum', 16, 33, NULL, 'GGS-00111177', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797415452-whatsapp-image-2026-12-14-at-185400-1.jpeg', '<p>A glowing and moisturizing mist serum infused with white truffle extract, hyaluronic acid, and natural plant extracts for brighter skin.</p>', '<p>Refresh and illuminate your complexion anytime with the KOEC White Truffle First Spray Serum. Blending nourishing white truffle extract, moisture-locking hyaluronic acid, and botanical extracts, this fine bi-phase mist delivers instant hydration and antioxidant care. It helps revive dull, tired skin, leaving your face looking brighter, smoother, and youthfully glowing.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 13:04:12', '[]', 0),
-(240, 'Arresal Time Frozen Age Beauty Set', 'arresal-time-frozen-age-beauty-set', 45, 14, NULL, 'GGS-00111178', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797415490-whatsapp-image-2026-12-14-at-185403-1.jpeg', '<p>A complete anti-aging skincare set designed to deeply moisturize, improve skin elasticity, reduce fine lines, and restore youthful radiance.</p>', '<p>Rejuvenate your daily skincare ritual with the Arresal Time Frozen Age Beauty Set. Formulated to work together to nourish and protect the skin, this multi-step anti-aging collection helps restore lost moisture, improve firmness and elasticity, and soften the appearance of fine lines. It leaves your complexion looking smoother, firmer, and luminously youthful.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 13:04:50', '[]', 0),
-(241, 'KOEC Collagen Repair Serum', 'koec-collagen-repair-serum', 16, 32, NULL, 'GGS-00111179', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797415521-whatsapp-image-2026-12-14-at-185403-2.jpeg', '<p>A triple-collagen and hyaluronic acid repair serum ampoule set that deeply moisturizes, boosts elasticity, and reduces fine lines.</p>', '<p>Restore firmness and vitality to tired skin with the KOEC Collagen Repair Serum. Powered by triple collagen and hyaluronic acid in convenient single-dose vials, this restorative treatment deeply hydrates while improving skin elasticity and smoothing fine lines. It helps strengthen and rejuvenate your complexion for a firmer, softer, and youthfully radiant look.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 13:05:21', '[]', 0),
-(242, 'KOEC VC Collagen Brightening Serum', 'koec-vc-collagen-brightening-serum', 16, 11, NULL, 'GGS-00111180', 0.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797415547-whatsapp-image-2026-12-14-at-185404.jpeg', '<p>A vitamin C and collagen brightening serum ampoule set formulated to fade dark spots, refine texture, and boost radiance.</p>', '<p>Achieve a clearer, firmer, and naturally glowing complexion with the KOEC VC Collagen Brightening Serum. Combining energizing vitamin C with skin-plumping collagen in fresh single-use vials, this brightening and hydrating formula helps fade dark spots, smooth uneven texture, and restore luminosity. It nourishes deeply to leave your skin looking radiant, refreshed, and healthy.</p>', 0, '2026-12-16 12:27:32', '2026-12-16 13:05:47', '[]', 0);
+(222, 'La Purrona Whitening Face Cream', 'la-purrona-whitening-face-cream', 12, 20, NULL, 'GGS-00111160', 3799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414564-whatsapp-image-2026-12-14-at-181921.jpeg', '<p>A brightening daily face cream designed to hydrate, reduce dark spots, and refine skin texture for a luminous glow.</p>', '<p>Reveal a clearer, more radiant complexion with the La Purrona Whitening Face Cream. Formulated to gently lighten and brighten uneven skin tone while delivering essential moisture, this smooth daily cream helps fade dark spots and refine rough texture. It absorbs comfortably to leave your face looking soft, youthful, and healthy.</p>', 2, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(223, 'Speed Glow Brightening Face Cream', 'speed-glow-brightening-face-cream', 8, 20, NULL, 'GGS-00111161', 3999.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414603-whatsapp-image-2026-12-14-at-181923.jpeg', '<p>A targeted brightening face cream formulated to revive dull skin and promote a luminous, golden-toned glow.</p>', '<p>Awaken dull, uneven skin with the Speed Glow Brightening Face Cream. Crafted to boost natural radiance and encourage a warm, even complexion, this nourishing facial cream helps smooth uneven tone while locking in moisture. It leaves your face looking refreshed, soft, and vibrantly glowing.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(224, 'DrLolo Evert Glow Face Cream', 'drlolo-evert-glow-face-cream', 9, 20, NULL, 'GGS-00111162', 2799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414632-whatsapp-image-2026-12-14-at-181923-1.jpeg', '<p>A clarifying brightening cream designed to target acne, melasma, dark spots, and uneven dark patches.</p>', '<p>Restore clarity and balance to troubled skin with the DrLolo Evert Glow Super Whiten Cream. Specially formulated to help calm acne blemishes, target stubborn melasma, and fade dark spots and patches, this daily facial treatment works to promote a smoother, more uniform complexion. It leaves your skin looking clearer, refreshed, and naturally radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(225, 'Viera Ageless Face Cream', 'viera-ageless-face-cream', 27, 20, NULL, 'GGS-00111163', 3999.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414685-whatsapp-image-2026-12-14-at-181923-2.jpeg', '<p>An anti-aging and brightening nutrition face cream that helps refine pores, reduce acne, and strengthen the skin barrier.</p>', '<p>Nourish and rejuvenate your complexion with the Viera Ageless Cream. This multi-benefit anti-aging nutrition face cream works to brighten uneven skin tone, minimize the appearance of pores, and calm blemishes while reinforcing your skin\'s natural moisture barrier. It hydrates deeply to leave your face looking smoother, firmer, and youthfully radiant.</p>', 1, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(226, 'Blanche Visible Whitening Cream', 'blanche-visible-whitening-cream', 17, 20, NULL, 'GGS-00111164', 3799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414715-whatsapp-image-2026-12-14-at-181924.jpeg', '<p>An improved-formula brightening facial cream designed to fade dark spots, soften wrinkles, and reduce dark circles.</p>', '<p>Refresh and illuminate your complexion with the Blanche Visible Whitening Cream. Featuring an improved nourishing formula, this daily facial cream works to visibly fade dark spots, soften the look of fine lines and wrinkles, and brighten dark circles. It absorbs smoothly to leave your skin feeling fresh, hydrated, and youthfully radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(227, 'Rapha Glow Potion Face Cream', 'rapha-glow-potion-face-cream', 42, 20, NULL, 'GGS-00111165', 3799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414742-whatsapp-image-2026-12-14-at-181925.jpeg', '<p>A 4x1 retinol and collagen face beauty cream set with soap designed to hydrate, brighten, and rejuvenate all skin types.</p>', '<p>Restore youthful radiance with the Rapha Glow Potion 4x1 Retinol &amp; Collagen Face Beauty Cream. Paired with a cleansing facial soap, this non-greasy daily cream deeply hydrates while targeting dullness, uneven tone, and visible signs of aging. Suitable for all skin types, it leaves your complexion feeling smooth, refreshed, and luminous.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(228, 'Kennite Pure Essence Cream', 'kennite-pure-essence-cream', 43, 20, NULL, 'GGS-00111166', 3999.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414846-whatsapp-image-2026-12-14-at-181925-1.jpeg', '<p>A gentle brightening face cream designed to clear hyperpigmentation, sunburn, blemishes, acne, and dark spots.</p>', '<p>Reveal a clearer, more balanced complexion with the Kennite Pure Essence Cream. Crafted as a safe daily lightening treatment, this nourishing cream works to fade dark spots, hyperpigmentation, sunburn marks, and blemishes while helping calm acne-prone skin. It absorbs smoothly to leave your face looking even-toned, soft, and radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(229, 'Marina Glow Whitening Face Cream', 'marina-glow-whitening-face-cream', 23, 20, NULL, 'GGS-00111167', 3799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414881-whatsapp-image-2026-12-14-at-181925-2.jpeg', '<p>A brightening daily face cream formulated to treat acne, target melasma, and fade freckles and dark spots.</p>', '<p>Achieve a clearer, more luminous complexion with the Marina Glow Whitening Face Cream. Specially formulated to help calm acne blemishes, target stubborn melasma, and visibly reduce freckles and dark spots, this daily moisturizer promotes a smoother, more uniform skin tone. It leaves your face feeling hydrated, refreshed, and radiant.</p>', 2, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(230, 'DrLolo Rapid Glow Face Cream', 'drlolo-rapid-glow-face-cream', 9, 20, NULL, 'GGS-00111168', 3799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414919-whatsapp-image-2026-12-14-at-181925-3.jpeg', '<p>A fast-acting brightening face cream crafted to calm acne, reduce melasma, and fade freckles and dark spots.</p>', '<p>Revitalize dull and blemish-prone skin with the DrLolo Rapid Glow Face Cream. Designed to target acne breakouts, stubborn melasma, and uneven dark spots or freckles, this nourishing facial cream works to restore clarity and smoothness. With consistent care, it leaves your complexion looking clearer, softer, and naturally glowing.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(231, 'DrLolo Lavenda Glow Face Cream', 'drlolo-lavenda-glow-face-cream', 9, 20, NULL, 'GGS-00111169', 3799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797414978-whatsapp-image-2026-12-14-at-181926.jpeg', '<p>A soothing brightening face cream designed to target acne, melasma, freckles, and dark spots for a clearer complexion.</p>', '<p>Calm and illuminate your skin with the DrLolo Lavenda Glow Face Cream. Formulated to help clear acne blemishes, reduce the look of melasma, and fade freckles and dark spots, this gentle daily moisturizer promotes an even, balanced skin tone. It absorbs comfortably to leave your face feeling refreshed, smooth, and radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(232, 'Elinna Altra Glow Cream', 'elinna-altra-glow-cream', 34, 20, NULL, 'GGS-00111170', 3499.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797415008-whatsapp-image-2026-12-14-at-181926-1.jpeg', '<p>A dark-spot correcting and brightening cream designed to even out skin tone and deliver a luminous glow.</p>', '<p>Brighten and unify your complexion with the Elinna Altra Glow Cream. Specially crafted for dark-spot correction, this nourishing facial cream works to visibly fade discoloration and dullness while locking in essential moisture. It leaves your skin feeling velvety soft, balanced, and radiantly glowing.</p>', 1, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(233, 'Royal Secret Intensive Glow Cream', 'royal-secret-intensive-glow-cream', 6, 20, NULL, 'GGS-00111171', 3799.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797415270-whatsapp-image-2026-12-14-at-181927.jpeg', '<p>A brightening facial cream formulated to restore radiance, hydrate deeply, and promote youthful-looking skin.</p>', '<p>Reveal a luminous, refreshed complexion with the Royal Secret Intensive Glow Brightening Cream. Crafted to combat dullness and uneven tone, this rich daily cream delivers lasting moisture while helping soften early signs of aging. It absorbs smoothly to leave your skin feeling supple, balanced, and youthfully radiant.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(234, 'Glow Plus SPF 50 Face Cream', 'glow-plus-spf-50-face-cream', 7, 20, NULL, 'GGS-00111172', 3800.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797415307-whatsapp-image-2026-12-14-at-181928.jpeg', '<p>A brightening SPF 50 face cream that fades dark spots, calms redness, targets melasma and wrinkles, and protects against sun damage.</p>', '<p>Brighten and shield your complexion with the Glow Plus Extra Whitening SPF 50 Face Cream. Formulated to fade acne marks, dark spots, and melasma while calming redness and softening fine lines, this multi-action daily moisturizer also provides broad SPF 50 sun protection. It helps support healthy skin renewal, leaving your face looking clearer, smoother, and radiant.</p>', 1, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(235, 'Obby Aggy Face Wash', 'obby-aggy-face-wash', 18, 14, NULL, 'GGS-00111173', 3000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797415179-whatsapp-image-2026-12-14-at-185354.jpeg', '<p>A deeply cleansing and moisturizing facial wash infused with natural plant extracts and hyaluronic acid to help calm acne.</p>', '<p>Refresh and purify your skin with the Obby Aggy Face Wash. Enriched with soothing natural plant extracts and moisture-binding hyaluronic acid, this gentle daily cleanser lifts away dirt, excess oil, and impurities without over-drying. It helps keep blemishes and acne at bay while leaving your face feeling clean, hydrated, and soft.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(236, 'KOEC PDRN Peptide Gua Sha Cream', 'koec-pdrn-peptide-gua-sha-cream', 16, 20, NULL, 'GGS-00111174', 3800.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797415225-whatsapp-image-2026-12-14-at-185359.jpeg', '<p>A soothing and hydrating peptide massage cream formulated with PDRN to strengthen the skin barrier and smooth rough texture.</p>', '<p>Replenish moisture and refine uneven skin with the KOEC PDRN Peptide Hydrating Gua Sha Cream. Enriched with skin-conditioning peptides and PDRN, this silky, glide-friendly cream supports your skin\'s natural moisture barrier while smoothing out roughness and dryness. Ideal for facial sculpting and massage, it leaves your complexion feeling deeply hydrated, plump, and calm.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(237, 'Crocus Three | Head Fascia Massage Gun', 'crocus-three-head-fascia-massage-gun', 44, 28, NULL, 'GGS-00111175', 5000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797415361-whatsapp-image-2026-12-14-at-185359-1.jpeg', '<p>A six-speed percussion fascia massage gun featuring a three-head massage design and interchangeable attachments for deep muscle relaxation.</p>', '<p>Relieve muscle tension and unwind with the Crocus Three | Head Fascia Massage Gun. Engineered with a unique three-head percussion system, six adjustable speed levels, and multiple interchangeable massage attachments, this ergonomic device targets sore muscles across the neck, shoulders, back, and limbs. It delivers soothing, customizable relief to help ease stiffness and promote full-body relaxation.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(238, 'KOEC Hyaluronic Acid Serum', 'koec-hyaluronic-acid-serum', 16, 33, NULL, 'GGS-00111176', 5800.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797415407-whatsapp-image-2026-12-14-at-185403.jpeg', '<p>A 5% hyaluronic acid deep moisturizing serum ampoule set designed to hydrate, soothe, and plump the skin for a youthful glow.</p>', '<p>Replenish dehydrated skin with the KOEC 5% Hyaluronic Acid Deep Moisturizing Serum. Packaged in hygienic single-use vials, this concentrated hydrating formula penetrates deeply to soothe dryness, smooth fine lines, and plump the skin. It delivers lasting moisture to restore a supple, refreshed, and youthfully radiant complexion.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(239, 'KOEC White Truffle First Spray Serum', 'koec-white-truffle-first-spray-serum', 16, 33, NULL, 'GGS-00111177', 3500.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797415452-whatsapp-image-2026-12-14-at-185400-1.jpeg', '<p>A glowing and moisturizing mist serum infused with white truffle extract, hyaluronic acid, and natural plant extracts for brighter skin.</p>', '<p>Refresh and illuminate your complexion anytime with the KOEC White Truffle First Spray Serum. Blending nourishing white truffle extract, moisture-locking hyaluronic acid, and botanical extracts, this fine bi-phase mist delivers instant hydration and antioxidant care. It helps revive dull, tired skin, leaving your face looking brighter, smoother, and youthfully glowing.</p>', 1, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(240, 'Arresal Time Frozen Age Beauty Set', 'arresal-time-frozen-age-beauty-set', 45, 14, NULL, 'GGS-00111178', 15000.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797415490-whatsapp-image-2026-12-14-at-185403-1.jpeg', '<p>A complete anti-aging skincare set designed to deeply moisturize, improve skin elasticity, reduce fine lines, and restore youthful radiance.</p>', '<p>Rejuvenate your daily skincare ritual with the Arresal Time Frozen Age Beauty Set. Formulated to work together to nourish and protect the skin, this multi-step anti-aging collection helps restore lost moisture, improve firmness and elasticity, and soften the appearance of fine lines. It leaves your complexion looking smoother, firmer, and luminously youthful.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(241, 'KOEC Collagen Repair Serum', 'koec-collagen-repair-serum', 16, 32, NULL, 'GGS-00111179', 5800.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797415521-whatsapp-image-2026-12-14-at-185403-2.jpeg', '<p>A triple-collagen and hyaluronic acid repair serum ampoule set that deeply moisturizes, boosts elasticity, and reduces fine lines.</p>', '<p>Restore firmness and vitality to tired skin with the KOEC Collagen Repair Serum. Powered by triple collagen and hyaluronic acid in convenient single-dose vials, this restorative treatment deeply hydrates while improving skin elasticity and smoothing fine lines. It helps strengthen and rejuvenate your complexion for a firmer, softer, and youthfully radiant look.</p>', 2, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0),
+(242, 'KOEC VC Collagen Brightening Serum', 'koec-vc-collagen-brightening-serum', 16, 11, NULL, 'GGS-00111180', 5800.00, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'KES', 'both', 100, 1, 5, 0, NULL, NULL, NULL, NULL, 'new', NULL, 0, 1, 'uploads/products/images/1797415547-whatsapp-image-2026-12-14-at-185404.jpeg', '<p>A vitamin C and collagen brightening serum ampoule set formulated to fade dark spots, refine texture, and boost radiance.</p>', '<p>Achieve a clearer, firmer, and naturally glowing complexion with the KOEC VC Collagen Brightening Serum. Combining energizing vitamin C with skin-plumping collagen in fresh single-use vials, this brightening and hydrating formula helps fade dark spots, smooth uneven texture, and restore luminosity. It nourishes deeply to leave your skin looking radiant, refreshed, and healthy.</p>', 0, '2026-12-16 12:27:32', '2026-12-18 07:12:05', '[]', 0);
 
 --
 -- Triggers `su_products`
@@ -2047,399 +2158,403 @@ CREATE TABLE `su_product_category` (
 --
 
 INSERT INTO `su_product_category` (`product_id`, `category_id`) VALUES
+(135, 11),
+(242, 11),
 (50, 12),
 (51, 12),
 (52, 12),
 (53, 13),
 (54, 13),
+(62, 13),
+(82, 13),
+(83, 13),
+(84, 13),
+(85, 13),
+(86, 13),
+(87, 13),
+(88, 13),
+(89, 13),
+(103, 13),
+(124, 13),
 (55, 14),
 (56, 14),
 (57, 14),
+(63, 14),
+(64, 14),
+(65, 14),
+(66, 14),
+(67, 14),
+(68, 14),
+(69, 14),
+(70, 14),
+(71, 14),
+(72, 14),
+(92, 14),
+(93, 14),
+(95, 14),
+(96, 14),
+(101, 14),
+(104, 14),
+(105, 14),
+(106, 14),
+(107, 14),
+(108, 14),
+(110, 14),
+(111, 14),
+(114, 14),
+(115, 14),
+(116, 14),
+(118, 14),
+(119, 14),
+(120, 14),
+(121, 14),
+(125, 14),
+(127, 14),
+(128, 14),
+(129, 14),
+(135, 14),
+(136, 14),
+(137, 14),
+(138, 14),
+(139, 14),
+(140, 14),
+(141, 14),
+(142, 14),
+(143, 14),
+(144, 14),
+(145, 14),
+(146, 14),
+(147, 14),
+(149, 14),
+(151, 14),
+(153, 14),
+(154, 14),
+(155, 14),
+(157, 14),
+(163, 14),
+(164, 14),
+(165, 14),
+(166, 14),
+(167, 14),
+(168, 14),
+(169, 14),
+(170, 14),
+(171, 14),
+(172, 14),
+(173, 14),
+(174, 14),
+(175, 14),
+(176, 14),
+(177, 14),
+(179, 14),
+(180, 14),
+(181, 14),
+(182, 14),
+(184, 14),
+(187, 14),
+(188, 14),
+(198, 14),
+(199, 14),
+(206, 14),
+(212, 14),
+(220, 14),
+(222, 14),
+(223, 14),
+(224, 14),
+(225, 14),
+(226, 14),
+(227, 14),
+(228, 14),
+(229, 14),
+(230, 14),
+(231, 14),
+(232, 14),
+(233, 14),
+(234, 14),
+(235, 14),
+(236, 14),
+(238, 14),
+(239, 14),
+(240, 14),
+(241, 14),
+(242, 14),
+(244, 14),
+(245, 14),
+(246, 14),
 (58, 15),
 (59, 15),
+(100, 15),
+(113, 15),
+(123, 15),
+(148, 15),
+(149, 15),
+(150, 15),
+(151, 15),
+(152, 15),
+(153, 15),
+(154, 15),
+(155, 15),
+(156, 15),
+(157, 15),
+(158, 15),
+(159, 15),
+(160, 15),
+(161, 15),
+(162, 15),
+(219, 15),
 (60, 16),
 (61, 16),
-(62, 13),
-(62, 18),
-(63, 14),
-(63, 17),
-(63, 20),
-(64, 14),
-(64, 17),
-(64, 20),
-(65, 14),
-(65, 18),
-(65, 20),
-(66, 14),
-(66, 18),
-(66, 20),
-(67, 14),
-(67, 20),
-(68, 14),
-(68, 20),
-(69, 14),
 (69, 16),
-(69, 17),
-(69, 20),
-(70, 14),
-(70, 17),
-(70, 18),
-(70, 20),
-(71, 14),
-(71, 20),
-(72, 14),
-(72, 18),
-(72, 20),
 (73, 16),
-(73, 18),
 (74, 16),
-(74, 17),
-(74, 18),
 (75, 16),
-(75, 18),
 (76, 16),
 (77, 16),
-(77, 18),
 (78, 16),
 (79, 16),
 (80, 16),
 (81, 16),
+(63, 17),
+(64, 17),
+(69, 17),
+(70, 17),
+(74, 17),
 (81, 17),
-(82, 13),
-(82, 18),
-(83, 13),
-(84, 13),
-(84, 18),
-(85, 13),
 (85, 17),
-(85, 18),
-(86, 13),
-(86, 18),
-(87, 13),
 (87, 17),
-(88, 13),
+(62, 18),
+(65, 18),
+(66, 18),
+(70, 18),
+(72, 18),
+(73, 18),
+(74, 18),
+(75, 18),
+(77, 18),
+(82, 18),
+(84, 18),
+(85, 18),
+(86, 18),
 (88, 18),
-(89, 13),
 (90, 19),
-(90, 28),
 (91, 19),
-(91, 28),
-(92, 14),
-(92, 33),
-(93, 14),
 (93, 19),
-(93, 20),
-(93, 28),
 (94, 19),
-(94, 28),
-(95, 14),
 (95, 19),
-(95, 20),
-(95, 28),
-(96, 14),
 (96, 19),
-(96, 20),
-(96, 28),
 (97, 19),
-(97, 28),
 (98, 19),
-(98, 28),
 (99, 19),
-(99, 28),
-(100, 15),
-(100, 28),
-(101, 14),
-(101, 33),
-(102, 28),
-(102, 34),
-(103, 13),
-(104, 14),
-(104, 33),
-(105, 14),
-(105, 20),
-(106, 14),
-(106, 29),
-(107, 14),
-(107, 31),
-(108, 14),
-(108, 33),
 (109, 19),
-(109, 28),
-(110, 14),
-(110, 20),
-(111, 14),
-(111, 20),
-(112, 28),
-(113, 15),
-(113, 28),
-(114, 14),
-(114, 28),
-(115, 14),
-(115, 30),
-(116, 14),
-(116, 31),
 (117, 19),
-(117, 28),
-(118, 14),
-(118, 33),
-(119, 14),
-(119, 33),
-(120, 14),
-(120, 33),
-(121, 14),
-(121, 33),
 (122, 19),
-(122, 28),
-(123, 15),
-(123, 28),
-(124, 13),
-(125, 14),
-(125, 20),
-(126, 28),
-(126, 34),
-(127, 14),
-(127, 29),
-(128, 14),
-(128, 31),
-(129, 14),
-(129, 30),
 (130, 19),
-(130, 28),
 (131, 19),
-(131, 27),
-(131, 28),
 (132, 19),
-(132, 28),
 (133, 19),
-(133, 28),
 (134, 19),
-(134, 28),
-(135, 11),
-(135, 14),
-(135, 33),
-(136, 14),
-(136, 33),
-(137, 14),
-(137, 32),
-(137, 33),
-(138, 14),
-(138, 33),
-(139, 14),
-(139, 33),
-(140, 14),
-(140, 33),
-(141, 14),
-(141, 33),
-(142, 14),
-(142, 33),
-(143, 14),
-(143, 33),
-(144, 14),
-(144, 30),
-(145, 14),
-(145, 33),
-(146, 14),
-(146, 33),
-(147, 14),
-(147, 33),
-(148, 15),
-(148, 28),
-(149, 14),
-(149, 15),
-(149, 28),
-(150, 15),
-(150, 28),
-(151, 14),
-(151, 15),
-(151, 28),
-(152, 15),
-(152, 28),
-(153, 14),
-(153, 15),
-(153, 28),
-(154, 14),
-(154, 15),
-(154, 28),
-(155, 14),
-(155, 15),
-(155, 28),
-(156, 15),
-(156, 28),
-(157, 14),
-(157, 15),
-(157, 28),
-(158, 15),
-(158, 28),
-(159, 15),
-(159, 28),
-(160, 15),
-(160, 28),
-(161, 15),
-(161, 28),
-(162, 15),
-(162, 28),
-(163, 14),
-(163, 33),
-(164, 14),
-(164, 33),
-(165, 14),
-(165, 26),
-(165, 28),
-(165, 33),
-(166, 14),
-(166, 33),
-(167, 14),
-(167, 26),
-(167, 28),
-(167, 33),
-(168, 14),
-(168, 33),
-(169, 14),
-(169, 33),
-(170, 14),
-(170, 33),
-(171, 14),
-(171, 33),
-(172, 14),
-(172, 33),
-(173, 14),
-(173, 33),
-(174, 14),
-(174, 33),
-(175, 14),
-(175, 33),
-(176, 14),
-(176, 33),
-(177, 14),
-(177, 33),
-(178, 26),
-(178, 28),
-(179, 14),
-(179, 25),
-(180, 14),
-(180, 25),
-(181, 14),
-(181, 25),
-(182, 14),
-(182, 25),
-(182, 33),
 (183, 19),
-(183, 28),
-(184, 14),
 (184, 19),
-(184, 20),
-(184, 28),
 (185, 19),
-(185, 28),
 (186, 19),
-(186, 28),
-(187, 14),
+(202, 19),
+(203, 19),
+(204, 19),
+(205, 19),
+(206, 19),
+(207, 19),
+(208, 19),
+(209, 19),
+(210, 19),
+(211, 19),
+(212, 19),
+(213, 19),
+(214, 19),
+(215, 19),
+(216, 19),
+(217, 19),
+(218, 19),
+(220, 19),
+(221, 19),
+(63, 20),
+(64, 20),
+(65, 20),
+(66, 20),
+(67, 20),
+(68, 20),
+(69, 20),
+(70, 20),
+(71, 20),
+(72, 20),
+(93, 20),
+(95, 20),
+(96, 20),
+(105, 20),
+(110, 20),
+(111, 20),
+(125, 20),
+(184, 20),
 (187, 20),
-(188, 14),
 (188, 20),
-(189, 28),
+(212, 20),
+(220, 20),
+(222, 20),
+(223, 20),
+(224, 20),
+(225, 20),
+(226, 20),
+(227, 20),
+(228, 20),
+(229, 20),
+(230, 20),
+(231, 20),
+(232, 20),
+(233, 20),
+(234, 20),
+(236, 20),
+(240, 20),
+(189, 21),
+(192, 21),
+(179, 25),
+(180, 25),
+(181, 25),
+(182, 25),
+(165, 26),
+(167, 26),
+(178, 26),
+(131, 27),
+(90, 28),
+(91, 28),
+(93, 28),
+(94, 28),
+(95, 28),
+(96, 28),
+(97, 28),
+(98, 28),
+(99, 28),
+(100, 28),
+(102, 28),
+(109, 28),
+(112, 28),
+(113, 28),
+(114, 28),
+(117, 28),
+(122, 28),
+(123, 28),
+(126, 28),
+(130, 28),
+(131, 28),
+(132, 28),
+(133, 28),
+(134, 28),
+(148, 28),
+(149, 28),
+(150, 28),
+(151, 28),
+(152, 28),
+(153, 28),
+(154, 28),
+(155, 28),
+(156, 28),
+(157, 28),
+(158, 28),
+(159, 28),
+(160, 28),
+(161, 28),
+(162, 28),
+(165, 28),
+(167, 28),
+(178, 28),
+(183, 28),
+(184, 28),
+(185, 28),
+(186, 28),
 (190, 28),
 (191, 28),
-(192, 28),
 (193, 28),
 (194, 28),
 (195, 28),
 (196, 28),
 (197, 28),
-(198, 14),
 (198, 28),
-(199, 14),
 (199, 28),
 (200, 28),
 (201, 28),
-(202, 19),
 (202, 28),
-(203, 19),
 (203, 28),
-(204, 19),
 (204, 28),
-(205, 19),
 (205, 28),
-(206, 14),
-(206, 19),
 (206, 28),
-(207, 19),
 (207, 28),
-(208, 19),
 (208, 28),
-(209, 19),
 (209, 28),
-(210, 19),
 (210, 28),
-(211, 19),
 (211, 28),
-(212, 14),
-(212, 19),
-(212, 20),
 (212, 28),
-(213, 19),
 (213, 28),
-(214, 19),
 (214, 28),
-(215, 19),
 (215, 28),
-(216, 19),
 (216, 28),
-(217, 19),
 (217, 28),
-(218, 19),
 (218, 28),
-(219, 15),
 (219, 28),
-(220, 14),
-(220, 19),
-(220, 20),
 (220, 28),
-(221, 19),
 (221, 28),
-(222, 14),
-(222, 20),
-(223, 14),
-(223, 20),
-(224, 14),
-(224, 20),
-(225, 14),
-(225, 20),
-(226, 14),
-(226, 20),
-(227, 14),
-(227, 20),
-(228, 14),
-(228, 20),
-(229, 14),
-(229, 20),
-(230, 14),
-(230, 20),
-(231, 14),
-(231, 20),
-(232, 14),
-(232, 20),
-(233, 14),
-(233, 20),
-(234, 14),
-(234, 20),
-(235, 14),
-(236, 14),
-(236, 20),
 (237, 28),
-(238, 14),
-(238, 33),
-(239, 14),
-(239, 33),
-(240, 14),
-(240, 20),
-(240, 33),
-(241, 14),
+(106, 29),
+(127, 29),
+(115, 30),
+(129, 30),
+(144, 30),
+(107, 31),
+(116, 31),
+(128, 31),
+(137, 32),
 (241, 32),
+(92, 33),
+(101, 33),
+(104, 33),
+(108, 33),
+(118, 33),
+(119, 33),
+(120, 33),
+(121, 33),
+(135, 33),
+(136, 33),
+(137, 33),
+(138, 33),
+(139, 33),
+(140, 33),
+(141, 33),
+(142, 33),
+(143, 33),
+(145, 33),
+(146, 33),
+(147, 33),
+(163, 33),
+(164, 33),
+(165, 33),
+(166, 33),
+(167, 33),
+(168, 33),
+(169, 33),
+(170, 33),
+(171, 33),
+(172, 33),
+(173, 33),
+(174, 33),
+(175, 33),
+(176, 33),
+(177, 33),
+(182, 33),
+(238, 33),
+(239, 33),
+(240, 33),
 (241, 33),
-(242, 11),
-(242, 14),
-(242, 33);
+(242, 33),
+(102, 34),
+(126, 34),
+(243, 34);
 
 -- --------------------------------------------------------
 
@@ -2503,34 +2618,17 @@ INSERT INTO `su_product_purpose` (`product_id`, `purpose_id`) VALUES
 (145, 1),
 (146, 1),
 (147, 1),
-(148, 2),
 (149, 1),
-(149, 2),
-(150, 2),
 (151, 1),
-(151, 2),
-(152, 2),
 (153, 1),
-(153, 2),
 (154, 1),
-(154, 2),
 (155, 1),
-(155, 2),
-(156, 2),
 (157, 1),
-(157, 2),
-(158, 2),
-(159, 2),
-(160, 2),
-(161, 2),
-(162, 2),
 (163, 1),
 (164, 1),
 (165, 1),
-(165, 2),
 (166, 1),
 (167, 1),
-(167, 2),
 (168, 1),
 (169, 1),
 (170, 1),
@@ -2541,58 +2639,18 @@ INSERT INTO `su_product_purpose` (`product_id`, `purpose_id`) VALUES
 (175, 1),
 (176, 1),
 (177, 1),
-(178, 2),
 (179, 1),
-(179, 4),
 (180, 1),
-(180, 4),
 (181, 1),
-(181, 4),
 (182, 1),
-(182, 4),
-(183, 2),
 (184, 1),
-(184, 2),
-(185, 2),
-(186, 2),
 (187, 1),
 (188, 1),
-(189, 2),
-(190, 2),
-(191, 2),
-(192, 2),
-(193, 2),
-(195, 2),
-(196, 2),
-(197, 2),
 (198, 1),
-(198, 2),
 (199, 1),
-(199, 2),
-(200, 2),
-(201, 2),
-(202, 2),
-(203, 2),
-(204, 2),
-(205, 2),
 (206, 1),
-(206, 2),
-(207, 2),
-(208, 2),
-(209, 2),
-(210, 2),
-(211, 2),
 (212, 1),
-(212, 2),
-(213, 2),
-(214, 2),
-(215, 2),
-(216, 2),
-(217, 2),
-(219, 2),
 (220, 1),
-(220, 2),
-(221, 2),
 (222, 1),
 (223, 1),
 (224, 1),
@@ -2608,12 +2666,69 @@ INSERT INTO `su_product_purpose` (`product_id`, `purpose_id`) VALUES
 (234, 1),
 (235, 1),
 (236, 1),
-(237, 2),
 (238, 1),
 (239, 1),
 (240, 1),
 (241, 1),
-(242, 1);
+(242, 1),
+(148, 2),
+(149, 2),
+(150, 2),
+(151, 2),
+(152, 2),
+(153, 2),
+(154, 2),
+(155, 2),
+(156, 2),
+(157, 2),
+(158, 2),
+(159, 2),
+(160, 2),
+(161, 2),
+(162, 2),
+(165, 2),
+(167, 2),
+(178, 2),
+(183, 2),
+(184, 2),
+(185, 2),
+(186, 2),
+(189, 2),
+(190, 2),
+(191, 2),
+(192, 2),
+(193, 2),
+(195, 2),
+(196, 2),
+(197, 2),
+(198, 2),
+(199, 2),
+(200, 2),
+(201, 2),
+(202, 2),
+(203, 2),
+(204, 2),
+(205, 2),
+(206, 2),
+(207, 2),
+(208, 2),
+(209, 2),
+(210, 2),
+(211, 2),
+(212, 2),
+(213, 2),
+(214, 2),
+(215, 2),
+(216, 2),
+(217, 2),
+(219, 2),
+(220, 2),
+(221, 2),
+(237, 2),
+(179, 4),
+(180, 4),
+(181, 4),
+(182, 4);
 
 -- --------------------------------------------------------
 
@@ -2890,116 +3005,116 @@ CREATE TABLE `su_role_permissions` (
 INSERT INTO `su_role_permissions` (`role_id`, `permission_id`) VALUES
 (1, 1),
 (1, 2),
+(2, 2),
 (1, 3),
+(2, 3),
 (1, 4),
 (1, 5),
 (1, 6),
 (1, 7),
+(2, 7),
+(5, 7),
+(6, 7),
 (1, 8),
+(2, 8),
 (1, 9),
+(2, 9),
 (1, 10),
+(2, 10),
 (1, 11),
+(2, 11),
 (1, 12),
+(2, 12),
+(5, 12),
 (1, 13),
+(2, 13),
+(5, 13),
 (1, 14),
+(2, 14),
 (1, 15),
+(2, 15),
 (1, 16),
+(2, 16),
 (1, 17),
 (1, 18),
+(2, 18),
 (1, 19),
+(2, 19),
 (1, 20),
+(2, 20),
 (1, 21),
+(2, 21),
 (1, 22),
+(2, 22),
 (1, 23),
+(2, 23),
 (1, 24),
+(2, 24),
 (1, 25),
+(2, 25),
 (1, 26),
+(2, 26),
 (1, 27),
 (1, 28),
+(2, 28),
 (1, 29),
+(2, 29),
 (1, 30),
+(2, 30),
 (1, 31),
+(2, 31),
 (1, 32),
+(2, 32),
 (1, 33),
+(2, 33),
+(5, 33),
 (1, 34),
+(2, 34),
+(5, 34),
 (1, 35),
 (1, 36),
-(1, 37),
-(1, 38),
-(1, 39),
-(1, 40),
-(1, 41),
-(1, 42),
-(1, 43),
-(1, 44),
-(1, 45),
-(1, 46),
-(1, 47),
-(1, 48),
-(1, 49),
-(2, 2),
-(2, 3),
-(2, 7),
-(2, 8),
-(2, 9),
-(2, 10),
-(2, 11),
-(2, 12),
-(2, 13),
-(2, 14),
-(2, 15),
-(2, 16),
-(2, 18),
-(2, 19),
-(2, 20),
-(2, 21),
-(2, 22),
-(2, 23),
-(2, 24),
-(2, 25),
-(2, 26),
-(2, 28),
-(2, 29),
-(2, 30),
-(2, 31),
-(2, 32),
-(2, 33),
-(2, 34),
 (2, 36),
-(2, 37),
-(2, 38),
-(2, 39),
-(2, 40),
-(2, 41),
-(2, 42),
-(2, 43),
-(2, 44),
-(2, 45),
-(2, 46),
-(2, 47),
-(2, 48),
-(2, 49),
-(5, 7),
-(5, 12),
-(5, 13),
-(5, 33),
-(5, 34),
 (5, 36),
+(1, 37),
+(2, 37),
 (5, 37),
+(1, 38),
+(2, 38),
 (5, 38),
-(5, 39),
-(5, 40),
-(5, 41),
-(5, 42),
-(5, 43),
-(5, 46),
-(5, 47),
-(5, 48),
-(5, 49),
-(6, 7),
 (6, 38),
+(1, 39),
+(2, 39),
+(5, 39),
 (6, 39),
-(6, 40);
+(1, 40),
+(2, 40),
+(5, 40),
+(6, 40),
+(1, 41),
+(2, 41),
+(5, 41),
+(1, 42),
+(2, 42),
+(5, 42),
+(1, 43),
+(2, 43),
+(5, 43),
+(1, 44),
+(2, 44),
+(1, 45),
+(2, 45),
+(1, 46),
+(2, 46),
+(5, 46),
+(1, 47),
+(2, 47),
+(5, 47),
+(1, 48),
+(2, 48),
+(5, 48),
+(1, 49),
+(2, 49),
+(5, 49);
 
 -- --------------------------------------------------------
 
@@ -3058,7 +3173,7 @@ CREATE TABLE `su_settings` (
 
 INSERT INTO `su_settings` (`id`, `setting_key`, `setting_value`, `description`, `updated_at`) VALUES
 (1, 'company_name', 'Glowgirl Skincare Kenya', 'Registered company name', '2026-12-10 08:11:18'),
-(2, 'site_name', 'Glowgirl Skincare Kenya', 'Display name shown across the site', '2026-12-10 08:11:18'),
+(2, 'site_name', 'Glowgirl Skincare Kenya', 'Display name shown across the site', '2026-12-17 13:09:57'),
 (3, 'contact_email', '', 'Public support email shown in the header, footer and contact page', '2026-12-10 08:11:18'),
 (4, 'contact_phone', '0793830182', 'Public phone number shown in the header, footer and contact page', '2026-12-10 08:40:47'),
 (5, 'contact_whatsapp', '254793830182', 'WhatsApp number in international format without a plus sign, used for wa.me links', '2026-12-10 08:40:47'),
@@ -3087,7 +3202,7 @@ INSERT INTO `su_settings` (`id`, `setting_key`, `setting_value`, `description`, 
 (28, 'exchange_rate_set_by', '', 'User id of the admin who last set the rate', '2026-09-30 09:31:55'),
 (29, 'exchange_rate_updated_at', '', 'When the rate was last changed', '2026-09-30 09:31:55'),
 (30, 'logo_dark', '', NULL, '2026-12-10 08:11:18'),
-(31, 'google_login_enabled', '1', 'Google sign-in switched on', '2026-12-16 10:11:35'),
+(31, 'google_login_enabled', '1', 'Google sign-in switched on', '2026-12-16 10:11:27'),
 (32, 'google_client_id', '309195840279-fbredfkpfhf0357ou0rqpj1db7usoqil.apps.googleusercontent.com', 'Google OAuth client ID', '2026-12-15 05:54:19'),
 (33, 'google_client_secret', 'eyJpdiI6Ik8wSkU3cGQ4b3NTaU9lQ0JUM1lJR3c9PSIsInZhbHVlIjoiRzBrZTAyQkFnRC9iakdJc2V4NFl6dURmb2xkeE1JRGw2cWNXVU5xK3ZvT21tbTdQRFJJaTQrcHkwRTF2V2pzSiIsIm1hYyI6IjgxYWQ1ZmM4ODY0MGQxNjEzZTIwYzI0M2UzMWNjZDBmYjhkOGIxNGY0ZTM1NjI1OTZmZTUwZGNiMzIxMmZjNTkiLCJ0YWciOiIifQ==', 'Google OAuth client secret (encrypted)', '2026-12-16 10:07:19'),
 (34, 'contact_map_query', 'Njengi House, Tom Mboya Street, Nairobi', NULL, '2026-12-10 08:40:47'),
@@ -3101,8 +3216,8 @@ INSERT INTO `su_settings` (`id`, `setting_key`, `setting_value`, `description`, 
 (48, 'contact_location_2_map', '', NULL, '2026-12-11 12:43:11'),
 (49, 'contact_phone_alt', '0713182054', NULL, '2026-12-14 11:53:46'),
 (50, 'coming_soon_preview_key', 'bQiNXSCoK3mxyqhVfbdRgdocz51JNMqA', NULL, '2026-12-15 06:13:48'),
-(51, 'coming_soon_enabled', '1', NULL, '2026-12-15 06:14:17'),
-(52, 'coming_soon_launch_at', '2026-12-17 09:13:00', NULL, '2026-12-15 06:14:17'),
+(51, 'coming_soon_enabled', '0', NULL, '2026-12-17 13:11:40'),
+(52, 'coming_soon_launch_at', '2026-12-31 09:13:00', NULL, '2026-12-17 13:11:15'),
 (53, 'coming_soon_title', 'Something radiant is on its way', NULL, '2026-12-15 06:14:17'),
 (54, 'coming_soon_message', 'We are putting the finishing touches on our new online store. Leave your email and be the first to know when we open.', NULL, '2026-12-15 06:14:17');
 
@@ -3447,6 +3562,14 @@ CREATE TABLE `su_system_messages` (
   `is_read` tinyint(1) NOT NULL DEFAULT 0,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `su_system_messages`
+--
+
+INSERT INTO `su_system_messages` (`id`, `sender_id`, `recipient_id`, `subject`, `message`, `related_url`, `is_read`, `created_at`) VALUES
+(4, 11, NULL, 'New Order Received - GGS00111000', 'A new order has been placed by Dana Katisya. Delivery address: CBD, Nairobi.', 'https://glowgirlskincare.co.ke/manage/ecommerce/orders/8', 1, '2026-12-17 14:57:12'),
+(5, 4, NULL, 'New Order Received - GGS00111001', 'A new order has been placed by Dana Katisya. Delivery address: CBD, Nairobi.', 'https://glowgirlskincare.co.ke/manage/ecommerce/orders/9', 0, '2026-12-17 16:27:41');
 
 -- --------------------------------------------------------
 
@@ -4080,7 +4203,8 @@ CREATE TABLE `su_users` (
 INSERT INTO `su_users` (`id`, `first_name`, `last_name`, `email`, `google_id`, `phone`, `password`, `email_verified_at`, `status`, `last_login_at`, `last_activity_at`, `login_ip`, `remember_token`, `password_reset_code`, `password_reset_expires_at`, `twofa_code`, `twofa_expires_at`, `is_active`, `created_at`, `updated_at`, `deleted_at`) VALUES
 (2, 'Sifuna', 'Godfrey', 'sifuna.godfreyw@gmail.com', NULL, NULL, '$2y$12$eN264V6PbgOKjMsdiLzSu.BIblabGfKMKrR6c/nPRr1RRMvbtWnp6', '2026-09-17 07:13:16', 'active', NULL, NULL, NULL, 'Ehw0uYu6Z3hXgnPbBV9VtAiww7lAI28ppzEXIisllJX5TFzIni8wdnyOns6f', NULL, NULL, NULL, NULL, 1, '2026-09-17 07:13:16', '2026-12-05 05:37:12', NULL),
 (4, 'Dana', 'Katisya', 'katisyadana@gmail.com', '103551328750487165356', '+254758926969', '$2y$12$G4YKKkjb80xEfdg2ELdZfei2hHjC3H9sO.r9cJLj.w.E93tUORJlu', '2026-11-27 17:08:14', 'active', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, '2026-09-18 11:40:10', '2026-12-04 08:53:46', NULL),
-(7, 'Humphrey', 'Waihenya', 'motorolastorekenya@gmail.com', NULL, '+254 720 671 261', '$2y$12$dOMs475upcxKL0nw0B/Sb.E9XEKGqjrAme9NBrmHajHYzlJKkxrdW', NULL, 'active', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, '2026-11-17 11:10:54', '2026-12-04 08:53:46', NULL);
+(7, 'Humphrey', 'Waihenya', 'motorolastorekenya@gmail.com', NULL, '+254 720 671 261', '$2y$12$dOMs475upcxKL0nw0B/Sb.E9XEKGqjrAme9NBrmHajHYzlJKkxrdW', NULL, 'active', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, '2026-11-17 11:10:54', '2026-12-04 08:53:46', NULL),
+(11, 'Dana', 'Katisya', 'danakatisya@gmail.com', '109814758920945591713', NULL, NULL, '2026-12-17 14:56:57', 'active', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, '2026-12-17 14:56:57', '2026-12-17 14:56:57', NULL);
 
 -- --------------------------------------------------------
 
@@ -4165,7 +4289,8 @@ CREATE TABLE `su_user_roles` (
 INSERT INTO `su_user_roles` (`id`, `user_id`, `role_id`, `created_at`) VALUES
 (13, 2, 1, '2026-12-04 08:53:46'),
 (14, 4, 1, '2026-12-04 08:53:46'),
-(15, 7, 1, '2026-12-04 08:53:46');
+(15, 7, 1, '2026-12-04 08:53:46'),
+(16, 11, 3, '2026-12-17 14:56:57');
 
 -- --------------------------------------------------------
 
@@ -4402,7 +4527,136 @@ INSERT INTO `su_visitors_logs` (`id`, `ip_address`, `user_agent`, `visited_url`,
 (3699, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'http://localhost/glowgirlskincare', 'http://localhost/glowgirlskincare/products', 'aR2lbJ682ZIUskofGkikxAQRH4fH8I7tDAItMOoh', 2, NULL, '2026-12-10 17:04:24', NULL, NULL, NULL, NULL, NULL, NULL),
 (3700, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'http://localhost/glowgirlskincare', 'http://localhost/glowgirlskincare/products', 'aR2lbJ682ZIUskofGkikxAQRH4fH8I7tDAItMOoh', 2, NULL, '2026-12-10 17:10:17', NULL, NULL, NULL, NULL, NULL, NULL),
 (3701, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'http://localhost/glowgirlskincare/product/collagen-night-wrapping-mask', 'http://localhost/glowgirlskincare/', 'aR2lbJ682ZIUskofGkikxAQRH4fH8I7tDAItMOoh', 2, NULL, '2026-12-10 17:15:06', NULL, NULL, NULL, NULL, NULL, NULL),
-(3702, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'http://localhost/glowgirlskincare', 'http://localhost/glowgirlskincare/product/collagen-night-wrapping-mask', 'aR2lbJ682ZIUskofGkikxAQRH4fH8I7tDAItMOoh', 2, NULL, '2026-12-10 17:17:55', NULL, NULL, NULL, NULL, NULL, NULL);
+(3702, '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'http://localhost/glowgirlskincare', 'http://localhost/glowgirlskincare/product/collagen-night-wrapping-mask', 'aR2lbJ682ZIUskofGkikxAQRH4fH8I7tDAItMOoh', 2, NULL, '2026-12-10 17:17:55', NULL, NULL, NULL, NULL, NULL, NULL),
+(3703, '102.210.40.66', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke', NULL, 'MwbQvZTnDswZEeXVCwGRnzx0T84W0un12a8pn2Yg', NULL, NULL, '2026-12-16 15:27:38', NULL, NULL, NULL, NULL, NULL, NULL),
+(3704, '102.210.40.66', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke/categories/body-care', 'https://glowgirlskincare.co.ke/', 'MwbQvZTnDswZEeXVCwGRnzx0T84W0un12a8pn2Yg', NULL, NULL, '2026-12-16 15:27:46', NULL, NULL, NULL, NULL, NULL, NULL),
+(3705, '102.210.40.66', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke/categories/best-sellers', 'https://glowgirlskincare.co.ke/', 'MwbQvZTnDswZEeXVCwGRnzx0T84W0un12a8pn2Yg', NULL, NULL, '2026-12-16 15:27:49', NULL, NULL, NULL, NULL, NULL, NULL),
+(3706, '102.210.40.66', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke/product/smooth-collagen-diamond-brightening-soap-with-collagen-natural-extracts', 'https://glowgirlskincare.co.ke/categories/best-sellers', 'MwbQvZTnDswZEeXVCwGRnzx0T84W0un12a8pn2Yg', NULL, NULL, '2026-12-16 15:37:22', NULL, NULL, NULL, NULL, NULL, NULL),
+(3707, '41.80.118.145', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke', NULL, 'MwbQvZTnDswZEeXVCwGRnzx0T84W0un12a8pn2Yg', NULL, NULL, '2026-12-16 16:14:53', NULL, NULL, NULL, NULL, NULL, NULL),
+(3708, '41.80.118.145', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke', NULL, 'MwbQvZTnDswZEeXVCwGRnzx0T84W0un12a8pn2Yg', NULL, NULL, '2026-12-16 16:15:12', NULL, NULL, NULL, NULL, NULL, NULL),
+(3709, '41.80.118.145', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/', 'MwbQvZTnDswZEeXVCwGRnzx0T84W0un12a8pn2Yg', NULL, NULL, '2026-12-16 16:15:42', NULL, NULL, NULL, NULL, NULL, NULL),
+(3710, '196.96.215.165', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/products', 'https://glowgirlskincare.co.ke/', 'DPTEg2rNSitgL5zDsMcgpm7rkJ8RczpjoJZuCk8r', NULL, NULL, '2026-12-16 17:12:21', NULL, NULL, NULL, NULL, NULL, NULL),
+(3711, '196.96.215.165', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/products', 'DPTEg2rNSitgL5zDsMcgpm7rkJ8RczpjoJZuCk8r', NULL, NULL, '2026-12-16 17:12:23', NULL, NULL, NULL, NULL, NULL, NULL),
+(3712, '196.96.215.165', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/manage/products/all/192/edit', 'mCd22PibsBiCFiyI1SW70vy404J0Z2ORE5NxO4Ph', 2, NULL, '2026-12-16 17:19:16', NULL, NULL, NULL, NULL, NULL, NULL),
+(3713, '196.96.215.165', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/manjano-body-wash', 'https://glowgirlskincare.co.ke/', 'mCd22PibsBiCFiyI1SW70vy404J0Z2ORE5NxO4Ph', 2, NULL, '2026-12-16 17:19:33', NULL, NULL, NULL, NULL, NULL, NULL),
+(3714, '196.96.215.165', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/promotional-offers', 'https://glowgirlskincare.co.ke/product/manjano-body-wash', 'mCd22PibsBiCFiyI1SW70vy404J0Z2ORE5NxO4Ph', 2, NULL, '2026-12-16 17:19:49', NULL, NULL, NULL, NULL, NULL, NULL),
+(3715, '196.96.215.165', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/manjano-body-wash', 'https://glowgirlskincare.co.ke/promotional-offers', 'mCd22PibsBiCFiyI1SW70vy404J0Z2ORE5NxO4Ph', 2, NULL, '2026-12-16 17:23:16', NULL, NULL, NULL, NULL, NULL, NULL),
+(3716, '196.96.215.165', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/wix-pop-handcream', 'https://glowgirlskincare.co.ke/product/manjano-body-wash', 'mCd22PibsBiCFiyI1SW70vy404J0Z2ORE5NxO4Ph', 2, NULL, '2026-12-16 17:24:39', NULL, NULL, NULL, NULL, NULL, NULL),
+(3717, '196.96.215.165', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/product/wix-pop-handcream', 'mCd22PibsBiCFiyI1SW70vy404J0Z2ORE5NxO4Ph', 2, NULL, '2026-12-16 17:26:31', NULL, NULL, NULL, NULL, NULL, NULL),
+(3718, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/products', 'https://glowgirlskincare.co.ke/', 'vtvbgY68IOTXIQEJqELqC0mdecb9Ipa4AwjtBMBn', NULL, NULL, '2026-12-17 08:32:48', NULL, NULL, NULL, NULL, NULL, NULL),
+(3719, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/wix-pop-handcream', 'https://glowgirlskincare.co.ke/products', 'vtvbgY68IOTXIQEJqELqC0mdecb9Ipa4AwjtBMBn', NULL, NULL, '2026-12-17 08:32:54', NULL, NULL, NULL, NULL, NULL, NULL),
+(3720, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/product/wix-pop-handcream', 'vtvbgY68IOTXIQEJqELqC0mdecb9Ipa4AwjtBMBn', NULL, NULL, '2026-12-17 08:32:57', NULL, NULL, NULL, NULL, NULL, NULL),
+(3721, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/manjano-body-wash', 'https://glowgirlskincare.co.ke/', 'vtvbgY68IOTXIQEJqELqC0mdecb9Ipa4AwjtBMBn', NULL, NULL, '2026-12-17 08:33:14', NULL, NULL, NULL, NULL, NULL, NULL),
+(3722, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/cart', 'https://glowgirlskincare.co.ke/product/manjano-body-wash', 'vtvbgY68IOTXIQEJqELqC0mdecb9Ipa4AwjtBMBn', NULL, NULL, '2026-12-17 08:33:30', NULL, NULL, NULL, NULL, NULL, NULL),
+(3723, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/cart', 'vtvbgY68IOTXIQEJqELqC0mdecb9Ipa4AwjtBMBn', NULL, NULL, '2026-12-17 08:33:39', NULL, NULL, NULL, NULL, NULL, NULL),
+(3724, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/royal-secret-tinted-sunscreen-spf-50-pa-with-niacinamide-vitamin-e-50ml', 'https://glowgirlskincare.co.ke/', 'vtvbgY68IOTXIQEJqELqC0mdecb9Ipa4AwjtBMBn', NULL, NULL, '2026-12-17 08:34:06', NULL, NULL, NULL, NULL, NULL, NULL),
+(3725, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/product/royal-secret-tinted-sunscreen-spf-50-pa-with-niacinamide-vitamin-e-50ml', 'vtvbgY68IOTXIQEJqELqC0mdecb9Ipa4AwjtBMBn', NULL, NULL, '2026-12-17 08:34:22', NULL, NULL, NULL, NULL, NULL, NULL),
+(3726, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/glow-girl-collagen-face-essence-cream-50ml', 'https://glowgirlskincare.co.ke/', 'vtvbgY68IOTXIQEJqELqC0mdecb9Ipa4AwjtBMBn', NULL, NULL, '2026-12-17 08:34:58', NULL, NULL, NULL, NULL, NULL, NULL),
+(3727, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/glow-girl-collagen-face-essence-cream-50ml', 'https://www.google.com/', 'vtvbgY68IOTXIQEJqELqC0mdecb9Ipa4AwjtBMBn', NULL, NULL, '2026-12-17 08:35:29', NULL, NULL, NULL, NULL, NULL, NULL),
+(3728, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/product/glow-girl-collagen-face-essence-cream-50ml', 'vtvbgY68IOTXIQEJqELqC0mdecb9Ipa4AwjtBMBn', NULL, NULL, '2026-12-17 08:37:20', NULL, NULL, NULL, NULL, NULL, NULL),
+(3729, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/categories/trending-on-social', 'https://glowgirlskincare.co.ke/', 'vtvbgY68IOTXIQEJqELqC0mdecb9Ipa4AwjtBMBn', NULL, NULL, '2026-12-17 08:37:36', NULL, NULL, NULL, NULL, NULL, NULL),
+(3730, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/categories/trending-on-social', 'vtvbgY68IOTXIQEJqELqC0mdecb9Ipa4AwjtBMBn', NULL, NULL, '2026-12-17 08:37:55', NULL, NULL, NULL, NULL, NULL, NULL),
+(3731, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/glow-plus-face-cream-spf-50-for-glowing-and-extra-whitening-50g', 'https://glowgirlskincare.co.ke/', 'vtvbgY68IOTXIQEJqELqC0mdecb9Ipa4AwjtBMBn', NULL, NULL, '2026-12-17 08:39:29', NULL, NULL, NULL, NULL, NULL, NULL),
+(3732, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/koec-collagen-repair-serum', 'https://glowgirlskincare.co.ke/product/glow-plus-face-cream-spf-50-for-glowing-and-extra-whitening-50g', 'vtvbgY68IOTXIQEJqELqC0mdecb9Ipa4AwjtBMBn', NULL, NULL, '2026-12-17 08:39:45', NULL, NULL, NULL, NULL, NULL, NULL),
+(3733, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/product/koec-collagen-repair-serum', 'vtvbgY68IOTXIQEJqELqC0mdecb9Ipa4AwjtBMBn', NULL, NULL, '2026-12-17 08:39:51', NULL, NULL, NULL, NULL, NULL, NULL),
+(3734, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/la-purrona-sun-protection-spf-50-pa-high-uv-protection-all-day-sun-shield-50ml', 'https://glowgirlskincare.co.ke/', 'vtvbgY68IOTXIQEJqELqC0mdecb9Ipa4AwjtBMBn', NULL, NULL, '2026-12-17 08:41:31', NULL, NULL, NULL, NULL, NULL, NULL),
+(3735, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/product/la-purrona-sun-protection-spf-50-pa-high-uv-protection-all-day-sun-shield-50ml', 'vtvbgY68IOTXIQEJqELqC0mdecb9Ipa4AwjtBMBn', NULL, NULL, '2026-12-17 08:42:25', NULL, NULL, NULL, NULL, NULL, NULL),
+(3736, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/ryn-essence-vitamin-e-jelly-oil', 'https://glowgirlskincare.co.ke/', 'vtvbgY68IOTXIQEJqELqC0mdecb9Ipa4AwjtBMBn', NULL, NULL, '2026-12-17 08:42:36', NULL, NULL, NULL, NULL, NULL, NULL),
+(3737, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/product/ryn-essence-vitamin-e-jelly-oil', 'vtvbgY68IOTXIQEJqELqC0mdecb9Ipa4AwjtBMBn', NULL, NULL, '2026-12-17 08:42:39', NULL, NULL, NULL, NULL, NULL, NULL),
+(3738, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/promotional-offers', 'https://glowgirlskincare.co.ke/', 'vtvbgY68IOTXIQEJqELqC0mdecb9Ipa4AwjtBMBn', NULL, NULL, '2026-12-17 08:43:35', NULL, NULL, NULL, NULL, NULL, NULL),
+(3739, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/manjano-body-wash', 'https://glowgirlskincare.co.ke/promotional-offers', 'vtvbgY68IOTXIQEJqELqC0mdecb9Ipa4AwjtBMBn', NULL, NULL, '2026-12-17 08:43:41', NULL, NULL, NULL, NULL, NULL, NULL),
+(3740, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/product/manjano-body-wash', 'vtvbgY68IOTXIQEJqELqC0mdecb9Ipa4AwjtBMBn', NULL, NULL, '2026-12-17 08:44:29', NULL, NULL, NULL, NULL, NULL, NULL),
+(3741, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/glow-plus-spf-50-face-cream', 'https://glowgirlskincare.co.ke/', 'vtvbgY68IOTXIQEJqELqC0mdecb9Ipa4AwjtBMBn', NULL, NULL, '2026-12-17 08:48:16', NULL, NULL, NULL, NULL, NULL, NULL),
+(3742, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', NULL, 'vtvbgY68IOTXIQEJqELqC0mdecb9Ipa4AwjtBMBn', NULL, NULL, '2026-12-17 08:49:00', NULL, NULL, NULL, NULL, NULL, NULL),
+(3743, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/product/glow-plus-spf-50-face-cream', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 08:52:24', NULL, NULL, NULL, NULL, NULL, NULL),
+(3744, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/product/glow-plus-spf-50-face-cream', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 09:08:17', NULL, NULL, NULL, NULL, NULL, NULL),
+(3745, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/product/glow-plus-spf-50-face-cream', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:47:57', NULL, NULL, NULL, NULL, NULL, NULL),
+(3746, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/ryn-essence-perfect-sunscreen-spf-50-uvauvb-high-protection-50ml-170-oz', 'https://glowgirlskincare.co.ke/', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:48:20', NULL, NULL, NULL, NULL, NULL, NULL),
+(3747, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/product/ryn-essence-perfect-sunscreen-spf-50-uvauvb-high-protection-50ml-170-oz', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:48:30', NULL, NULL, NULL, NULL, NULL, NULL),
+(3748, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/categories/trending-on-social', 'https://glowgirlskincare.co.ke/', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:49:39', NULL, NULL, NULL, NULL, NULL, NULL),
+(3749, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/categories/trending-on-social', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:50:15', NULL, NULL, NULL, NULL, NULL, NULL),
+(3750, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/products', 'https://glowgirlskincare.co.ke/', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:50:24', NULL, NULL, NULL, NULL, NULL, NULL),
+(3751, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/wix-pop-handcream', 'https://glowgirlskincare.co.ke/products', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:50:28', NULL, NULL, NULL, NULL, NULL, NULL),
+(3752, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/categories/body-care', 'https://glowgirlskincare.co.ke/product/wix-pop-handcream', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:50:34', NULL, NULL, NULL, NULL, NULL, NULL),
+(3753, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/categories/eye-care', 'https://glowgirlskincare.co.ke/categories/body-care', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:50:48', NULL, NULL, NULL, NULL, NULL, NULL),
+(3754, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/koec-retinol-firming-eye-cream', 'https://glowgirlskincare.co.ke/categories/eye-care', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:50:57', NULL, NULL, NULL, NULL, NULL, NULL),
+(3755, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/koec-collagen-repair-serum', 'https://glowgirlskincare.co.ke/product/koec-retinol-firming-eye-cream', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:51:13', NULL, NULL, NULL, NULL, NULL, NULL),
+(3756, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/product/koec-collagen-repair-serum', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:51:20', NULL, NULL, NULL, NULL, NULL, NULL),
+(3757, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:51:34', NULL, NULL, NULL, NULL, NULL, NULL),
+(3758, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/account/wishlist', 'https://glowgirlskincare.co.ke/', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:51:55', NULL, NULL, NULL, NULL, NULL, NULL),
+(3759, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/products', 'https://glowgirlskincare.co.ke/account/wishlist', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:51:58', NULL, NULL, NULL, NULL, NULL, NULL),
+(3760, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/manage/dashboard', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:52:33', NULL, NULL, NULL, NULL, NULL, NULL),
+(3761, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/manage/products/all', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:54:46', NULL, NULL, NULL, NULL, NULL, NULL),
+(3762, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/account/dashboard', 'https://glowgirlskincare.co.ke/', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:55:06', NULL, NULL, NULL, NULL, NULL, NULL),
+(3763, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/account/dashboard', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:55:09', NULL, NULL, NULL, NULL, NULL, NULL),
+(3764, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/vita-b3-face-serum', 'https://glowgirlskincare.co.ke/', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:55:14', NULL, NULL, NULL, NULL, NULL, NULL),
+(3765, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/product/vita-b3-face-serum', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:56:05', NULL, NULL, NULL, NULL, NULL, NULL),
+(3766, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/categories/best-sellers', 'https://glowgirlskincare.co.ke/', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:56:15', NULL, NULL, NULL, NULL, NULL, NULL),
+(3767, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/vivida-sunscreen-spray-spf-50-pa-brighten-skin-100ml-352-fl-oz', 'https://glowgirlskincare.co.ke/categories/best-sellers', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:56:21', NULL, NULL, NULL, NULL, NULL, NULL),
+(3768, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/cart', 'https://glowgirlskincare.co.ke/product/vivida-sunscreen-spray-spf-50-pa-brighten-skin-100ml-352-fl-oz', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:56:37', NULL, NULL, NULL, NULL, NULL, NULL),
+(3769, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/checkout', 'https://glowgirlskincare.co.ke/cart', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:56:40', NULL, NULL, NULL, NULL, NULL, NULL),
+(3770, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/checkout/locations?county_id=47', 'https://glowgirlskincare.co.ke/checkout', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:56:41', NULL, NULL, NULL, NULL, NULL, NULL),
+(3771, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/checkout/locations?county_id=5', 'https://glowgirlskincare.co.ke/checkout', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:56:47', NULL, NULL, NULL, NULL, NULL, NULL),
+(3772, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/checkout/payment', 'https://glowgirlskincare.co.ke/checkout', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:56:51', NULL, NULL, NULL, NULL, NULL, NULL),
+(3773, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/checkout/payment', '7eWPn15aD9LJTTV3ptryn4WJSykOzncUTynaitrS', 2, NULL, '2026-12-17 10:56:59', NULL, NULL, NULL, NULL, NULL, NULL),
+(3774, '102.204.12.74', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke', NULL, 'AFceP8h7XRGfumgsFYkDGswCrHZ8kgKn7nqwT1ej', NULL, NULL, '2026-12-17 12:05:28', NULL, NULL, NULL, NULL, NULL, NULL),
+(3775, '102.204.12.74', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke/product/vivida-extra-glow-oil', 'https://glowgirlskincare.co.ke/', 'AFceP8h7XRGfumgsFYkDGswCrHZ8kgKn7nqwT1ej', NULL, NULL, '2026-12-17 12:06:46', NULL, NULL, NULL, NULL, NULL, NULL),
+(3776, '102.204.12.74', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/product/vivida-extra-glow-oil', 'AFceP8h7XRGfumgsFYkDGswCrHZ8kgKn7nqwT1ej', NULL, NULL, '2026-12-17 12:07:14', NULL, NULL, NULL, NULL, NULL, NULL),
+(3777, '102.204.12.74', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke/categories/trending-on-social', 'https://glowgirlskincare.co.ke/', 'AFceP8h7XRGfumgsFYkDGswCrHZ8kgKn7nqwT1ej', NULL, NULL, '2026-12-17 12:08:10', NULL, NULL, NULL, NULL, NULL, NULL),
+(3778, '102.204.12.74', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke/categories/trending-on-social', 'https://glowgirlskincare.co.ke/', 'AFceP8h7XRGfumgsFYkDGswCrHZ8kgKn7nqwT1ej', NULL, NULL, '2026-12-17 12:08:20', NULL, NULL, NULL, NULL, NULL, NULL),
+(3779, '102.204.12.74', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/categories/trending-on-social', 'AFceP8h7XRGfumgsFYkDGswCrHZ8kgKn7nqwT1ej', NULL, NULL, '2026-12-17 12:09:46', NULL, NULL, NULL, NULL, NULL, NULL),
+(3780, '102.204.12.74', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke/categories/trending-on-social', 'https://glowgirlskincare.co.ke/', 'AFceP8h7XRGfumgsFYkDGswCrHZ8kgKn7nqwT1ej', NULL, NULL, '2026-12-17 12:09:54', NULL, NULL, NULL, NULL, NULL, NULL),
+(3781, '102.204.12.74', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke/privacy-policy', 'https://glowgirlskincare.co.ke/categories/trending-on-social', 'AFceP8h7XRGfumgsFYkDGswCrHZ8kgKn7nqwT1ej', NULL, NULL, '2026-12-17 12:10:24', NULL, NULL, NULL, NULL, NULL, NULL),
+(3782, '102.204.12.74', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke/faq', 'https://glowgirlskincare.co.ke/privacy-policy', 'AFceP8h7XRGfumgsFYkDGswCrHZ8kgKn7nqwT1ej', NULL, NULL, '2026-12-17 12:10:38', NULL, NULL, NULL, NULL, NULL, NULL),
+(3783, '102.204.12.74', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke/privacy-policy', 'https://glowgirlskincare.co.ke/faq', 'AFceP8h7XRGfumgsFYkDGswCrHZ8kgKn7nqwT1ej', NULL, NULL, '2026-12-17 12:11:04', NULL, NULL, NULL, NULL, NULL, NULL),
+(3784, '102.204.12.74', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/privacy-policy', 'AFceP8h7XRGfumgsFYkDGswCrHZ8kgKn7nqwT1ej', NULL, NULL, '2026-12-17 12:11:25', NULL, NULL, NULL, NULL, NULL, NULL),
+(3785, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', NULL, 'p9rT47SiXtelrT8yk7JpgM9VzvXOloEotEFvuh0Z', NULL, NULL, '2026-12-17 13:51:20', NULL, NULL, NULL, NULL, NULL, NULL),
+(3786, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/login', 'https://glowgirlskincare.co.ke/', 'p9rT47SiXtelrT8yk7JpgM9VzvXOloEotEFvuh0Z', NULL, NULL, '2026-12-17 13:52:10', NULL, NULL, NULL, NULL, NULL, NULL),
+(3787, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/login', 'p9rT47SiXtelrT8yk7JpgM9VzvXOloEotEFvuh0Z', NULL, NULL, '2026-12-17 14:52:24', NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `su_visitors_logs` (`id`, `ip_address`, `user_agent`, `visited_url`, `referrer_url`, `session_id`, `user_id`, `country`, `visit_time`, `latitude`, `longitude`, `county_id`, `town_id`, `location_source`, `country_override`) VALUES
+(3788, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/dela-pure-glow-whitening-serum', 'https://glowgirlskincare.co.ke/', 'p9rT47SiXtelrT8yk7JpgM9VzvXOloEotEFvuh0Z', NULL, NULL, '2026-12-17 14:52:45', NULL, NULL, NULL, NULL, NULL, NULL),
+(3789, '102.204.12.74', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/', 'WdJ5zyUhDCrTQiVqiJaC4QOI2Z9cIeWw9fNn6XpH', NULL, NULL, '2026-12-18 08:46:44', NULL, NULL, NULL, NULL, NULL, NULL),
+(3790, '102.204.12.74', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/', 'WdJ5zyUhDCrTQiVqiJaC4QOI2Z9cIeWw9fNn6XpH', NULL, NULL, '2026-12-18 08:46:50', NULL, NULL, NULL, NULL, NULL, NULL),
+(3791, '102.204.12.74', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke/product/glow-girl-collagen-face-essence-cream-50ml', 'https://glowgirlskincare.co.ke/', 'WdJ5zyUhDCrTQiVqiJaC4QOI2Z9cIeWw9fNn6XpH', NULL, NULL, '2026-12-18 08:46:58', NULL, NULL, NULL, NULL, NULL, NULL),
+(3792, '102.204.12.74', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke/cart', 'https://glowgirlskincare.co.ke/product/glow-girl-collagen-face-essence-cream-50ml', 'WdJ5zyUhDCrTQiVqiJaC4QOI2Z9cIeWw9fNn6XpH', NULL, NULL, '2026-12-18 08:48:06', NULL, NULL, NULL, NULL, NULL, NULL),
+(3793, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/pure-glow-maximum-strength-beauty-milk', 'https://glowgirlskincare.co.ke/', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 08:57:18', NULL, NULL, NULL, NULL, NULL, NULL),
+(3794, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/product/pure-glow-maximum-strength-beauty-milk', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 08:57:27', NULL, NULL, NULL, NULL, NULL, NULL),
+(3795, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/royal-secret-lightening-shower-gel', 'https://glowgirlskincare.co.ke/', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 08:59:58', NULL, NULL, NULL, NULL, NULL, NULL),
+(3796, '102.204.12.74', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/cart', 'WdJ5zyUhDCrTQiVqiJaC4QOI2Z9cIeWw9fNn6XpH', NULL, NULL, '2026-12-18 09:00:11', NULL, NULL, NULL, NULL, NULL, NULL),
+(3797, '102.204.12.74', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke/product/vivida-body-cream', 'https://glowgirlskincare.co.ke/', 'WdJ5zyUhDCrTQiVqiJaC4QOI2Z9cIeWw9fNn6XpH', NULL, NULL, '2026-12-18 09:00:18', NULL, NULL, NULL, NULL, NULL, NULL),
+(3798, '102.204.12.74', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke/cart', 'https://glowgirlskincare.co.ke/product/vivida-body-cream', 'WdJ5zyUhDCrTQiVqiJaC4QOI2Z9cIeWw9fNn6XpH', NULL, NULL, '2026-12-18 09:00:57', NULL, NULL, NULL, NULL, NULL, NULL),
+(3799, '102.204.12.74', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke/cart', 'https://glowgirlskincare.co.ke/cart', 'WdJ5zyUhDCrTQiVqiJaC4QOI2Z9cIeWw9fNn6XpH', NULL, NULL, '2026-12-18 09:01:05', NULL, NULL, NULL, NULL, NULL, NULL),
+(3800, '102.204.12.74', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/cart', 'WdJ5zyUhDCrTQiVqiJaC4QOI2Z9cIeWw9fNn6XpH', NULL, NULL, '2026-12-18 09:01:15', NULL, NULL, NULL, NULL, NULL, NULL),
+(3801, '102.204.12.74', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke/cart', 'https://glowgirlskincare.co.ke/', 'WdJ5zyUhDCrTQiVqiJaC4QOI2Z9cIeWw9fNn6XpH', NULL, NULL, '2026-12-18 09:01:17', NULL, NULL, NULL, NULL, NULL, NULL),
+(3802, '102.204.12.74', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Mobile Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/cart', 'WdJ5zyUhDCrTQiVqiJaC4QOI2Z9cIeWw9fNn6XpH', NULL, NULL, '2026-12-18 09:01:20', NULL, NULL, NULL, NULL, NULL, NULL),
+(3803, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/categories/eye-care', 'https://glowgirlskincare.co.ke/product/royal-secret-lightening-shower-gel', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 09:17:03', NULL, NULL, NULL, NULL, NULL, NULL),
+(3804, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/categories/body-care', 'https://glowgirlskincare.co.ke/categories/eye-care', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 09:17:09', NULL, NULL, NULL, NULL, NULL, NULL),
+(3805, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/pure-glow-maximum-strength-beauty-milk', 'https://glowgirlskincare.co.ke/categories/body-care', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 09:18:48', NULL, NULL, NULL, NULL, NULL, NULL),
+(3806, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/speed-glow-effective-whitening-body-cream', 'https://glowgirlskincare.co.ke/product/pure-glow-maximum-strength-beauty-milk', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 09:19:05', NULL, NULL, NULL, NULL, NULL, NULL),
+(3807, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/categories/body-care', 'https://glowgirlskincare.co.ke/product/speed-glow-effective-whitening-body-cream', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 09:20:24', NULL, NULL, NULL, NULL, NULL, NULL),
+(3808, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/categories/body-care', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 09:20:36', NULL, NULL, NULL, NULL, NULL, NULL),
+(3809, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/products', 'https://glowgirlskincare.co.ke/', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 09:21:31', NULL, NULL, NULL, NULL, NULL, NULL),
+(3810, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/products', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 09:22:00', NULL, NULL, NULL, NULL, NULL, NULL),
+(3811, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 09:26:39', NULL, NULL, NULL, NULL, NULL, NULL),
+(3812, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/pearl-essence-soap-skin-silk-whitening-and-nourish-series', 'https://glowgirlskincare.co.ke/', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 09:28:54', NULL, NULL, NULL, NULL, NULL, NULL),
+(3813, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/nax-anti-acne-soap', 'https://glowgirlskincare.co.ke/product/pearl-essence-soap-skin-silk-whitening-and-nourish-series', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 09:29:06', NULL, NULL, NULL, NULL, NULL, NULL),
+(3814, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/manjano-soap-enriched-with-turmeric-anti-dark-spots-anti-aging', 'https://glowgirlskincare.co.ke/product/nax-anti-acne-soap', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 09:29:14', NULL, NULL, NULL, NULL, NULL, NULL),
+(3815, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/nax-anti-acne-soap', 'https://glowgirlskincare.co.ke/product/manjano-soap-enriched-with-turmeric-anti-dark-spots-anti-aging', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 09:53:05', NULL, NULL, NULL, NULL, NULL, NULL),
+(3816, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/categories/best-sellers', 'https://glowgirlskincare.co.ke/product/nax-anti-acne-soap', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 09:53:18', NULL, NULL, NULL, NULL, NULL, NULL),
+(3817, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/categories/body-care', 'https://glowgirlskincare.co.ke/categories/best-sellers', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 09:53:31', NULL, NULL, NULL, NULL, NULL, NULL),
+(3818, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/categories/eye-care', 'https://glowgirlskincare.co.ke/categories/body-care', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 09:53:36', NULL, NULL, NULL, NULL, NULL, NULL),
+(3819, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/categories/face-care', 'https://glowgirlskincare.co.ke/categories/eye-care', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 09:53:41', NULL, NULL, NULL, NULL, NULL, NULL),
+(3820, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/categories/face-care', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 10:00:28', NULL, NULL, NULL, NULL, NULL, NULL),
+(3821, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/vivida-extra-glow-brightening-lotion', 'https://glowgirlskincare.co.ke/', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 10:08:08', NULL, NULL, NULL, NULL, NULL, NULL),
+(3822, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/product/vivida-extra-glow-brightening-lotion', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 10:08:55', NULL, NULL, NULL, NULL, NULL, NULL),
+(3823, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 10:10:06', NULL, NULL, NULL, NULL, NULL, NULL),
+(3824, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 10:13:03', NULL, NULL, NULL, NULL, NULL, NULL),
+(3825, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/wix-natural-essence-bamboo-charcoal-soap-cleaning-and-moisturizing-3-x-100g', 'https://glowgirlskincare.co.ke/', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 10:13:19', NULL, NULL, NULL, NULL, NULL, NULL),
+(3826, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/product/wix-natural-essence-bamboo-charcoal-soap-cleaning-and-moisturizing-3-x-100g', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 10:13:37', NULL, NULL, NULL, NULL, NULL, NULL),
+(3827, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/about', 'https://glowgirlskincare.co.ke/', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 10:13:48', NULL, NULL, NULL, NULL, NULL, NULL),
+(3828, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/about', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 10:14:04', NULL, NULL, NULL, NULL, NULL, NULL),
+(3829, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke/product/vivida-extra-glow-oil', 'https://glowgirlskincare.co.ke/', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 10:15:53', NULL, NULL, NULL, NULL, NULL, NULL),
+(3830, '102.204.12.74', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36', 'https://glowgirlskincare.co.ke', 'https://glowgirlskincare.co.ke/product/vivida-extra-glow-oil', 'FHjUYJ7oGW24L7WECFW6FvpQWzvJaX1rU7EvkCff', NULL, NULL, '2026-12-18 10:16:09', NULL, NULL, NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -4476,6 +4730,22 @@ ALTER TABLE `su_banners`
 -- Indexes for table `su_blog_categories`
 --
 ALTER TABLE `su_blog_categories`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `slug` (`slug`);
+
+--
+-- Indexes for table `su_blog_posts`
+--
+ALTER TABLE `su_blog_posts`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `slug` (`slug`),
+  ADD KEY `author_id` (`author_id`),
+  ADD KEY `category_id` (`category_id`);
+
+--
+-- Indexes for table `su_blog_tags`
+--
+ALTER TABLE `su_blog_tags`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `slug` (`slug`);
 
@@ -4795,6 +5065,13 @@ ALTER TABLE `su_pending_users`
 ALTER TABLE `su_permissions`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `slug` (`slug`);
+
+--
+-- Indexes for table `su_post_tag`
+--
+ALTER TABLE `su_post_tag`
+  ADD PRIMARY KEY (`post_id`,`tag_id`),
+  ADD KEY `tag_id` (`tag_id`);
 
 --
 -- Indexes for table `su_products`
@@ -5245,19 +5522,19 @@ ALTER TABLE `su_wishlists`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- AUTO_INCREMENT for table `su_abandoned_carts`
 --
 ALTER TABLE `su_abandoned_carts`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
 -- AUTO_INCREMENT for table `su_abandoned_cart_logs`
 --
 ALTER TABLE `su_abandoned_cart_logs`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- AUTO_INCREMENT for table `su_agent_stock`
@@ -5284,6 +5561,18 @@ ALTER TABLE `su_blog_categories`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
+-- AUTO_INCREMENT for table `su_blog_posts`
+--
+ALTER TABLE `su_blog_posts`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `su_blog_tags`
+--
+ALTER TABLE `su_blog_tags`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
 -- AUTO_INCREMENT for table `su_brands`
 --
 ALTER TABLE `su_brands`
@@ -5293,13 +5582,13 @@ ALTER TABLE `su_brands`
 -- AUTO_INCREMENT for table `su_carts`
 --
 ALTER TABLE `su_carts`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `su_cart_items`
 --
 ALTER TABLE `su_cart_items`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
 
 --
 -- AUTO_INCREMENT for table `su_contact_messages`
@@ -5455,13 +5744,13 @@ ALTER TABLE `su_notifications`
 -- AUTO_INCREMENT for table `su_orders`
 --
 ALTER TABLE `su_orders`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `su_order_items`
 --
 ALTER TABLE `su_order_items`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `su_order_loyalty`
@@ -5473,13 +5762,13 @@ ALTER TABLE `su_order_loyalty`
 -- AUTO_INCREMENT for table `su_order_returns`
 --
 ALTER TABLE `su_order_returns`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `su_order_status_history`
 --
 ALTER TABLE `su_order_status_history`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- AUTO_INCREMENT for table `su_pages`
@@ -5491,7 +5780,7 @@ ALTER TABLE `su_pages`
 -- AUTO_INCREMENT for table `su_payments`
 --
 ALTER TABLE `su_payments`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `su_payment_logs`
@@ -5527,7 +5816,7 @@ ALTER TABLE `su_permissions`
 -- AUTO_INCREMENT for table `su_products`
 --
 ALTER TABLE `su_products`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=243;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=247;
 
 --
 -- AUTO_INCREMENT for table `su_product_attributes`
@@ -5545,7 +5834,7 @@ ALTER TABLE `su_product_attribute_values`
 -- AUTO_INCREMENT for table `su_product_categories`
 --
 ALTER TABLE `su_product_categories`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=36;
 
 --
 -- AUTO_INCREMENT for table `su_product_labels`
@@ -5743,7 +6032,7 @@ ALTER TABLE `su_system_logs`
 -- AUTO_INCREMENT for table `su_system_messages`
 --
 ALTER TABLE `su_system_messages`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `su_tax_settings`
@@ -5767,7 +6056,7 @@ ALTER TABLE `su_two_factor_authentications`
 -- AUTO_INCREMENT for table `su_users`
 --
 ALTER TABLE `su_users`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `su_user_devices`
@@ -5791,13 +6080,13 @@ ALTER TABLE `su_user_profiles`
 -- AUTO_INCREMENT for table `su_user_roles`
 --
 ALTER TABLE `su_user_roles`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
 -- AUTO_INCREMENT for table `su_visitors_logs`
 --
 ALTER TABLE `su_visitors_logs`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3703;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3831;
 
 --
 -- AUTO_INCREMENT for table `su_wishlists`
@@ -5835,6 +6124,13 @@ ALTER TABLE `su_agent_stock`
 ALTER TABLE `su_attendance`
   ADD CONSTRAINT `fk_attendance_store` FOREIGN KEY (`store_id`) REFERENCES `su_stores` (`id`),
   ADD CONSTRAINT `fk_attendance_user` FOREIGN KEY (`user_id`) REFERENCES `su_users` (`id`);
+
+--
+-- Constraints for table `su_blog_posts`
+--
+ALTER TABLE `su_blog_posts`
+  ADD CONSTRAINT `fk_blog_posts_author` FOREIGN KEY (`author_id`) REFERENCES `su_users` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_blog_posts_category` FOREIGN KEY (`category_id`) REFERENCES `su_blog_categories` (`id`) ON DELETE SET NULL;
 
 --
 -- Constraints for table `su_carts`
